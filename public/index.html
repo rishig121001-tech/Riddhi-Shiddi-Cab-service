@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071022" />
+  <title>Riddhi Siddhi Cab Service — On Time Express | Book Local, Airport &amp; Outstation Cabs</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Accents matching the poster's navy & flame-orange swoosh -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-swoosh bg-swoosh-top"></div>
+    <div class="bg-glow bg-glow-right"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#book" class="brand" id="brandHomeBtn" aria-label="Riddhi Siddhi Cab Service Home">
+        <!-- Faithful Winged Car Emblem SVG from Riddhi Siddhi Cab Service Flyer -->
+        <svg class="brand-emblem" viewBox="0 0 120 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="rsOrangeGrad" x1="0" y1="0" x2="120" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF6B00" />
+              <stop offset="55%" stop-color="#FF9500" />
+              <stop offset="100%" stop-color="#FFB800" />
+            </linearGradient>
+          </defs>
+          <!-- Left Wing -->
+          <path d="M4 10C15 15 26 17 39 19L34 25C22 22 12 18 4 10Z" fill="#FFFFFF"/>
+          <path d="M8 20C18 23 27 24 37 25L34 29.5C24 28 15 25 8 20Z" fill="url(#rsOrangeGrad)"/>
+          <path d="M14 29C22 30.5 28 31 35 31.5L33 35C25 34.5 19 32.5 14 29Z" fill="url(#rsOrangeGrad)"/>
+          <!-- Right Wing -->
+          <path d="M116 10C105 15 94 17 81 19L86 25C98 22 108 18 116 10Z" fill="#FFFFFF"/>
+          <path d="M112 20C102 23 93 24 83 25L86 29.5C96 28 105 25 112 20Z" fill="url(#rsOrangeGrad)"/>
+          <path d="M106 29C98 30.5 92 31 85 31.5L87 35C95 34.5 101 32.5 106 29Z" fill="url(#rsOrangeGrad)"/>
+          <!-- Car Body Silhouette -->
+          <path d="M31 36C32 29 39 23 49 19C58 15.5 69 15.5 78 20L90 28C92 29.5 93 32 92 35L90 38H32L31 36Z" fill="#FFFFFF"/>
+          <!-- Windows & Speed Flame Cutout -->
+          <path d="M46 23C54 19.5 65 19.5 74 23L80 27.5H43L46 23Z" fill="#0B162C"/>
+          <path d="M58 20.5L56 27.5" stroke="#FFFFFF" stroke-width="1.6"/>
+          <path d="M51 32.5C56 31 61 32.5 67 30.5C64 33.5 58 34.5 51 32.5Z" fill="url(#rsOrangeGrad)"/>
+          <!-- Orange Wheels -->
+          <circle cx="43" cy="39" r="7.5" fill="#0B162C" stroke="url(#rsOrangeGrad)" stroke-width="3"/>
+          <circle cx="43" cy="39" r="2.6" fill="url(#rsOrangeGrad)"/>
+          <circle cx="79" cy="39" r="7.5" fill="#0B162C" stroke="url(#rsOrangeGrad)" stroke-width="3"/>
+          <circle cx="79" cy="39" r="2.6" fill="url(#rsOrangeGrad)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">RIDDHI SIDDHI</span>
+          <span class="brand-sub"><span class="sub-line"></span> CAB SERVICE <span class="sub-line"></span></span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-view="book" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 12l1.5-5A2 2 0 0 1 9.4 5.5h5.2a2 2 0 0 1 1.9 1.5L18 12M4 12h16v5H4v-5Z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+          <span data-i18n="navBook">Book Cab</span>
+        </button>
+        <button class="nav-tab" data-view="rides" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span data-i18n="navRides">My Rides</span>
+          <span class="nav-badge" id="activeRidesBadge" hidden>0</span>
+        </button>
+        <button class="nav-tab" data-view="tariff" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span data-i18n="navTariff">Tariff &amp; Contact</span>
+        </button>
+        <button class="nav-tab" data-view="admin" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span data-i18n="navAdmin">Dispatcher</span>
+          <span class="nav-badge nav-badge-orange" id="adminActiveBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="installAppBtn" type="button" title="Install App on Mobile or Desktop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span class="hide-sm">Install</span>
+        </button>
+        <button class="lang-toggle" id="langToggleBtn" type="button" title="Switch Language (English / Hinglish)">
+          <span class="lang-pill active" data-lang="en">EN</span>
+          <span class="lang-pill" data-lang="hi">Hinglish</span>
+        </button>
+        <button class="icon-pill-btn poster-trigger" id="openPosterBtn" type="button" title="View Official Poster">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span class="hide-sm">Poster</span>
+        </button>
+        <a class="cta-call-pill" href="tel:+919810248288" title="Call 24x7 Helpline +91 9810248288">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+          <span class="hide-md">+91 9810248288</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== VIEW 1: BOOK CAB ==================== -->
+    <section class="view-section active" id="view-book">
+      <!-- Hero Banner featuring the white Maruti Suzuki Ertiga taxi from the poster -->
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-bg-wrap">
+            <img src="/assets/hero-cab.jpg" alt="Riddhi Siddhi Cab Service White Maruti Suzuki Ertiga Taxi" class="hero-bg-img" />
+            <div class="hero-gradient-overlay"></div>
+          </div>
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="live-dot"></span>
+              <span data-i18n="heroEyebrow">ON TIME EXPRESS · FARIDABAD ↔ GREATER NOIDA · 24×7</span>
+            </div>
+            <h1 class="hero-title">
+              <span data-i18n="heroTitle1">Faridabad → Greater Noida</span>
+              <span class="text-gradient" data-i18n="heroTitle2">All Colleges &amp; Knowledge Park</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Riddhi Siddhi Cab Service — Direct Express Cabs from Faridabad to Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU &amp; Delhi NCR.
+            </p>
+            <div class="hero-metrics">
+              <div class="metric-chip">
+                <strong>4.9 ★</strong>
+                <span data-i18n="metricRated">Verified Drivers</span>
+              </div>
+              <div class="metric-chip">
+                <strong>3 min</strong>
+                <span data-i18n="metricPickup">Avg Pickup ETA</span>
+              </div>
+              <div class="metric-chip">
+                <strong>₹0</strong>
+                <span data-i18n="metricHidden">Hidden Charges</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-quick-contact">
+            <a href="https://wa.me/918860518404?text=Hi%20Riddhi%20Siddhi%20Cab%20Service%2C%20I%20would%20like%20to%20book%20a%20cab." target="_blank" rel="noopener noreferrer" class="hero-wa-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.94 9.94 0 0 0-8.57 15.02L2 22l5.13-1.35A9.96 9.96 0 1 0 12.03 2Zm5.82 14.12c-.24.68-1.42 1.3-1.98 1.38-.51.07-1.15.1-1.86-.12a16.9 16.9 0 0 1-1.68-.62c-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/></svg>
+              <span>WhatsApp Booking</span>
+              <strong class="tabular">+91 8860518404</strong>
+            </a>
+          </div>
+        </div>
+
+        <!-- ACTIVE LIVE TRACKING PANEL (Hidden until user books or clicks Track Live) -->
+        <div class="live-tracking-card" id="liveTrackingPanel" hidden>
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- SPLIT-PANE BOOKING WORKSPACE -->
+        <div class="booking-workspace" id="bookingWorkspace">
+          <!-- LEFT COLUMN: Interactive Booking Flow -->
+          <div class="booking-studio">
+            <!-- Step 1: Trip Type & Locations Card -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <span class="step-tag">STEP 1</span>
+                  <h2 data-i18n="step1Title">Choose Trip &amp; Route</h2>
+                </div>
+                <span class="guarantee-pill" data-i18n="onTimeBadge">⚡ On Time Guarantee</span>
+              </div>
+
+              <!-- 4 Trip Modes -->
+              <div class="trip-modes" role="tablist" aria-label="Trip Type">
+                <button class="trip-mode-btn active" data-trip="local" type="button" role="tab" aria-selected="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+                  <span data-i18n="modeLocal">Local City</span>
+                </button>
+                <button class="trip-mode-btn" data-trip="airport" type="button" role="tab" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg>
+                  <span data-i18n="modeAirport">Airport</span>
+                </button>
+                <button class="trip-mode-btn" data-trip="outstation" type="button" role="tab" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19 8 5M16 5l4 14M12 6v2M12 11v2M12 16v2"/></svg>
+                  <span data-i18n="modeOutstation">Outstation</span>
+                </button>
+                <button class="trip-mode-btn" data-trip="rental" type="button" role="tab" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span data-i18n="modeRental">Hourly Rental</span>
+                </button>
+              </div>
+
+              <!-- Contextual Mode Bar (Airport quick drop / Outstation One-Way vs RoundTrip / Rental packages) -->
+              <div class="contextual-bar" id="contextualBar" hidden></div>
+
+              <!-- Route Inputs -->
+              <div class="route-inputs-box">
+                <div class="route-dots-track" aria-hidden="true">
+                  <span class="dot-pickup"></span>
+                  <span class="dot-line"></span>
+                  <span class="dot-drop"></span>
+                </div>
+
+                <div class="route-fields">
+                  <div class="field-wrap autocomplete-wrap">
+                    <label for="pickupInput" data-i18n="labelPickup">PICKUP LOCATION</label>
+                    <div class="input-with-actions">
+                      <input
+                        type="text"
+                        id="pickupInput"
+                        placeholder="Enter pickup address, airport, station or area..."
+                        autocomplete="off"
+                      />
+                      <button class="gps-btn" id="useGpsBtn" type="button" title="Use Current GPS Location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+                        <span>GPS</span>
+                      </button>
+                    </div>
+                    <div class="autocomplete-menu" id="pickupMenu" hidden></div>
+                  </div>
+
+                  <div class="field-divider"></div>
+
+                  <div class="field-wrap autocomplete-wrap">
+                    <label for="dropInput" data-i18n="labelDrop">DROP DESTINATION</label>
+                    <div class="input-with-actions">
+                      <input
+                        type="text"
+                        id="dropInput"
+                        placeholder="Where do you want to go?"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <div class="autocomplete-menu" id="dropMenu" hidden></div>
+                  </div>
+                </div>
+
+                <button class="swap-btn" id="swapRouteBtn" type="button" title="Swap Pickup & Drop" aria-label="Swap Pickup and Drop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+                </button>
+              </div>
+
+              <!-- Quick Popular Routes -->
+              <div class="quick-routes-row">
+                <span class="quick-label" data-i18n="popularRoutes">Popular:</span>
+                <div class="quick-chips" id="popularRoutesChips"></div>
+              </div>
+
+              <!-- Dedicated Faridabad -> Greater Noida All Colleges & Knowledge Park Picker -->
+              <div class="colleges-strip">
+                <div class="colleges-strip-head">
+                  <span class="colleges-title">🎓 Greater Noida — All Colleges &amp; Knowledge Park (1-Tap Select)</span>
+                  <span class="colleges-sub">Direct from Faridabad</span>
+                </div>
+                <div class="colleges-chips" id="collegeQuickChips"></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Choose Your Ride & Transparent Fare -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <span class="step-tag">STEP 2</span>
+                  <h2 data-i18n="step2Title">Select Your Cab</h2>
+                </div>
+                <div class="route-estimate-pills" id="routeMetaPills">
+                  <span class="meta-pill" id="metaDistance">-- km</span>
+                  <span class="meta-pill" id="metaDuration">-- min</span>
+                </div>
+              </div>
+
+              <div class="fleet-list" id="fleetList">
+                <!-- Vehicle cards rendered dynamically -->
+              </div>
+
+              <!-- Expandable Transparent Fare Breakdown -->
+              <div class="fare-breakdown-box" id="fareBreakdownBox">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Step 3: Passenger Details, Schedule & Confirm -->
+            <form class="panel-card" id="checkoutForm" novalidate>
+              <div class="panel-header">
+                <div>
+                  <span class="step-tag">STEP 3</span>
+                  <h2 data-i18n="step3Title">Passenger &amp; Payment</h2>
+                </div>
+                <div class="schedule-toggle">
+                  <button type="button" class="sched-btn active" data-sched="now" data-i18n="schedNow">Pick Up Now</button>
+                  <button type="button" class="sched-btn" data-sched="scheduled" data-i18n="schedLater">Schedule Later</button>
+                </div>
+              </div>
+
+              <div class="schedule-picker" id="schedulePicker" hidden>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="schedDate">Pickup Date</label>
+                    <input type="date" id="schedDate" />
+                  </div>
+                  <div class="form-field">
+                    <label for="schedTime">Pickup Time</label>
+                    <input type="time" id="schedTime" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="customerName" data-i18n="labelName">Passenger Full Name *</label>
+                  <input type="text" id="customerName" placeholder="e.g., Rahul Sharma" required />
+                </div>
+                <div class="form-field">
+                  <label for="customerPhone" data-i18n="labelPhone">Mobile Number (WhatsApp / Call) *</label>
+                  <div class="phone-input-wrap">
+                    <span class="country-code">+91</span>
+                    <input type="tel" id="customerPhone" placeholder="98102 XXXXX" maxlength="10" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="passengerCount" data-i18n="labelPassengers">Passengers</label>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="paxMinus" aria-label="Decrease passengers">−</button>
+                    <span id="passengerCountDisplay" class="tabular">2</span>
+                    <button type="button" class="step-btn" id="paxPlus" aria-label="Increase passengers">+</button>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label data-i18n="labelPayment">Payment Method</label>
+                  <div class="payment-pills" id="paymentPills">
+                    <button type="button" class="pay-pill active" data-pay="cash">Cash</button>
+                    <button type="button" class="pay-pill" data-pay="upi">UPI</button>
+                    <button type="button" class="pay-pill" data-pay="corporate">Bill</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Promo Codes -->
+              <div class="promo-section">
+                <div class="promo-input-row">
+                  <input type="text" id="promoInput" placeholder="Promo code (e.g. ONTIME10)" />
+                  <button type="button" class="btn-secondary" id="applyPromoBtn" data-i18n="applyBtn">Apply</button>
+                </div>
+                <div class="promo-chips" id="promoChips"></div>
+              </div>
+
+              <div class="form-field">
+                <label for="tripNotes" data-i18n="labelNotes">Driver Instructions / Flight No. (Optional)</label>
+                <input type="text" id="tripNotes" placeholder="e.g., Flight AI-402, 2 bags, arrive at Gate 3" />
+              </div>
+
+              <div class="form-error" id="formError" hidden></div>
+
+              <!-- Primary CTA -->
+              <div class="checkout-footer">
+                <div class="total-preview">
+                  <span class="total-label" data-i18n="estTotal">Estimated Total</span>
+                  <strong class="total-amount tabular" id="checkoutTotalAmount">₹0</strong>
+                  <span class="total-note" id="checkoutTotalNote">All inclusive · Pay after ride</span>
+                </div>
+                <button type="submit" class="btn-primary btn-book-submit" id="confirmBookingBtn">
+                  <span data-i18n="confirmCta">Confirm Cab Booking</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: Interactive Live Route Map & Instant Dispatch Sidebar -->
+          <aside class="map-sidebar">
+            <div class="panel-card map-card">
+              <div class="map-card-header">
+                <div class="map-live-title">
+                  <span class="live-dot"></span>
+                  <span data-i18n="liveMapTitle">Live Fleet &amp; Route Map</span>
+                </div>
+                <span class="nearby-pill" id="nearbyCabsPill">4 Cabs Nearby</span>
+              </div>
+
+              <!-- Custom Interactive SVG Map -->
+              <div class="map-viewport" id="mapViewport">
+                <svg id="liveRouteMap" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interactive Riddhi Siddhi Cab Service Route Map">
+                  <defs>
+                    <linearGradient id="routeGlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#FF6B00" />
+                      <stop offset="50%" stop-color="#FF9900" />
+                      <stop offset="100%" stop-color="#FFC300" />
+                    </linearGradient>
+                    <filter id="orangeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+
+                  <!-- Base Navy Map Canvas -->
+                  <rect width="600" height="380" fill="#081327" />
+                  <rect width="600" height="380" fill="url(#mapGrid)" />
+
+                  <!-- Stylized Yamuna River Ribbon -->
+                  <path d="M 380 0 C 370 70, 405 120, 385 190 C 365 250, 415 310, 410 380" fill="none" stroke="#0F274A" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+                  <path d="M 380 0 C 370 70, 405 120, 385 190 C 365 250, 415 310, 410 380" fill="none" stroke="#163A6B" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+                  <!-- Arterial Highways & Ring Roads -->
+                  <g stroke="#162B52" stroke-width="5" fill="none" stroke-linecap="round">
+                    <!-- Delhi Ring Road -->
+                    <ellipse cx="295" cy="175" rx="145" ry="95" />
+                    <!-- Faridabad -> Badarpur -> Noida Sec 18 -> Pari Chowk -> Knowledge Park Corridor -->
+                    <path d="M 228 356 L 215 320 L 265 288 L 332 222 L 392 196 L 468 254 L 506 270 L 525 248 L 554 268" />
+                    <path d="M 468 254 L 486 282 L 546 306 L 565 350" />
+                    <!-- Faridabad -> IGI Airport / Gurugram -->
+                    <path d="M 215 320 L 158 264 L 130 240 L 135 315 L 52 345" />
+                    <!-- Noida -> Delhi / Noida 62 -->
+                    <path d="M 295 165 L 392 196 L 412 138 L 335 105" />
+                    <!-- North-South Spine -->
+                    <path d="M 295 165 L 318 150 L 335 105" />
+                    <path d="M 295 165 L 332 222" />
+                  </g>
+
+                  <!-- Highlighted Faridabad <-> Knowledge Park Express Corridor Glow -->
+                  <path d="M 215 320 L 265 288 L 332 222 L 392 196 L 468 254 L 525 248" fill="none" stroke="rgba(255,153,0,0.22)" stroke-width="6" stroke-linecap="round" />
+
+                  <!-- Subtle Highway Center Dashes -->
+                  <g stroke="rgba(255,165,0,0.18)" stroke-width="1.2" stroke-dasharray="6 8" fill="none">
+                    <path d="M 215 320 L 392 196 L 525 248" />
+                    <path d="M 215 320 L 130 240" />
+                    <path d="M 392 196 L 546 306" />
+                  </g>
+
+                  <!-- Zone Labels -->
+                  <g class="map-zone-labels" fill="rgba(148,163,184,0.42)" font-size="10" font-weight="700" letter-spacing="1.2">
+                    <text x="248" y="130">NEW DELHI</text>
+                    <text x="54" y="255">IGI AIRPORT</text>
+                    <text x="86" y="336">GURUGRAM</text>
+                    <text x="162" y="372" fill="rgba(255,184,0,0.72)">FARIDABAD</text>
+                    <text x="368" y="178">NOIDA</text>
+                    <text x="430" y="242" fill="rgba(255,184,0,0.72)">GREATER NOIDA</text>
+                    <text x="472" y="325" fill="rgba(255,184,0,0.68)">KNOWLEDGE PARK I–V</text>
+                    <text x="44" y="365">JAIPUR ←</text>
+                    <text x="515" y="368">AGRA EXPY →</text>
+                  </g>
+
+                  <!-- Dynamic Active Route Path -->
+                  <path id="mapRouteGlow" d="" fill="none" stroke="url(#routeGlowGrad)" stroke-width="8" stroke-linecap="round" opacity="0.28" filter="url(#orangeGlow)"/>
+                  <path id="mapRouteLine" d="" fill="none" stroke="url(#routeGlowGrad)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="8 6" class="route-dash-anim"/>
+
+                  <!-- Floating Nearby Fleet Cabs Layer -->
+                  <g id="mapNearbyCabs"></g>
+
+                  <!-- Pickup & Drop Markers Layer -->
+                  <g id="mapActivePins"></g>
+
+                  <!-- Live Tracking Moving Cab Marker Layer -->
+                  <g id="mapLiveTracker"></g>
+                </svg>
+
+                <!-- Map Overlay Telemetry Bar -->
+                <div class="map-overlay-top">
+                  <div class="map-telemetry-chip">
+                    <span class="chip-k">DIST</span>
+                    <strong class="tabular" id="mapDistVal">21.4 km</strong>
+                  </div>
+                  <div class="map-telemetry-chip">
+                    <span class="chip-k">ETA</span>
+                    <strong class="tabular" id="mapEtaVal">38 min</strong>
+                  </div>
+                </div>
+
+                <!-- Selected Cab Hover Tooltip -->
+                <div class="map-cab-tooltip" id="mapCabTooltip" hidden></div>
+              </div>
+
+              <!-- Selected Route Summary Card -->
+              <div class="map-route-summary">
+                <div class="summary-row">
+                  <span class="s-dot s-pickup"></span>
+                  <div class="s-text">
+                    <small>Pickup</small>
+                    <strong id="summaryPickupText">Connaught Place (Rajiv Chowk)</strong>
+                  </div>
+                </div>
+                <div class="summary-row">
+                  <span class="s-dot s-drop"></span>
+                  <div class="s-text">
+                    <small>Destination</small>
+                    <strong id="summaryDropText">IGI Airport Terminal 3</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Instant Direct Support Box -->
+              <div class="instant-assist-box">
+                <div class="assist-head">
+                  <strong data-i18n="needInstantCab">Need Instant Dispatch by Phone?</strong>
+                  <span data-i18n="dispatchSub">Direct Riddhi Siddhi 24×7 Control Room</span>
+                </div>
+                <div class="assist-btns">
+                  <a href="tel:+919810248288" class="assist-btn assist-call">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                    <span>Call +91 9810248288</span>
+                  </a>
+                  <button type="button" class="assist-btn assist-wa" id="quickWaQuoteBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.94 9.94 0 0 0-8.57 15.02L2 22l5.13-1.35A9.96 9.96 0 1 0 12.03 2Zm5.82 14.12c-.24.68-1.42 1.3-1.98 1.38-.51.07-1.15.1-1.86-.12a16.9 16.9 0 0 1-1.68-.62c-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/></svg>
+                    <span>WhatsApp Quote</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MY RIDES ==================== -->
+    <section class="view-section" id="view-rides" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="step-tag">BOOKING HISTORY</span>
+            <h2 data-i18n="ridesTitle">My Bookings &amp; Live Rides</h2>
+          </div>
+          <div class="filter-bar" id="ridesFilterBar">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="active" type="button">Active</button>
+            <button class="filter-pill" data-filter="completed" type="button">Completed</button>
+            <button class="filter-pill" data-filter="cancelled" type="button">Cancelled</button>
+          </div>
+        </div>
+        <div class="rides-grid" id="myRidesGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TARIFF & CONTACT ==================== -->
+    <section class="view-section" id="view-tariff" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="step-tag">TRANSPARENT PRICING</span>
+            <h2 data-i18n="tariffTitle">Official Tariff &amp; 24×7 Contact</h2>
+          </div>
+          <button class="btn-primary" type="button" id="tariffBookNowBtn" data-i18n="bookNowBtn">Book a Cab Now →</button>
+        </div>
+
+        <!-- Trust Pillars -->
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">⚡</div>
+            <h3>On Time Express</h3>
+            <p>Punctual doorstep &amp; airport pickups with live ETA tracking and zero last-minute cancellations.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🛡️</div>
+            <h3>Verified Drivers &amp; OTP</h3>
+            <p>Background-verified commercial badge drivers with 4-digit Ride Start OTP for every booking.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">💎</div>
+            <h3>Clean AC Fleet</h3>
+            <p>Sanitized Hatchbacks, Swift Dzire Sedans, Maruti Ertiga SUVs, and Innova Crysta MPVs.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">₹</div>
+            <h3>Transparent Billing</h3>
+            <p>Upfront fares before you ride — zero hidden surge, GST-ready corporate bills available.</p>
+          </div>
+        </div>
+
+        <!-- Rate Table -->
+        <div class="panel-card tariff-table-card">
+          <h3>Complete Fleet Rate Card</h3>
+          <div class="table-scroll">
+            <table class="tariff-table">
+              <thead>
+                <tr>
+                  <th>Vehicle Class</th>
+                  <th>Capacity</th>
+                  <th>Local Base (2 km)</th>
+                  <th>Local / km</th>
+                  <th>Airport Fixed</th>
+                  <th>Outstation / km</th>
+                  <th>8hr / 80km Rental</th>
+                </tr>
+              </thead>
+              <tbody id="tariffTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <p class="tariff-footnote">
+            * Night charges (11:00 PM – 5:00 AM): ₹100–₹250 depending on trip type. Outstation toll/state taxes extra at actuals. Driver night allowance included transparently in estimates.
+          </p>
+        </div>
+
+        <!-- Official Contact & Brand Poster Grid -->
+        <div class="contact-poster-grid">
+          <div class="panel-card contact-card">
+            <span class="step-tag">24×7 HELPLINE</span>
+            <h3>Direct Booking &amp; Support</h3>
+            <p>Book instantly via our app or connect directly with our Riddhi Siddhi Cab Service dispatch desk anytime, day or night.</p>
+
+            <div class="contact-lines">
+              <a class="contact-line contact-wa" href="https://wa.me/918860518404?text=Hello%20Riddhi%20Siddhi%20Cab%20Service%2C%20I%20want%20to%20book%20a%20cab." target="_blank" rel="noopener noreferrer">
+                <div class="c-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.94 9.94 0 0 0-8.57 15.02L2 22l5.13-1.35A9.96 9.96 0 1 0 12.03 2Zm5.82 14.12c-.24.68-1.42 1.3-1.98 1.38-.51.07-1.15.1-1.86-.12a16.9 16.9 0 0 1-1.68-.62c-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/></svg>
+                </div>
+                <div>
+                  <small>WhatsApp Booking Desk</small>
+                  <strong class="tabular">+91 8860518404</strong>
+                </div>
+                <span class="c-arrow">→</span>
+              </a>
+
+              <a class="contact-line contact-call" href="tel:+919810248288">
+                <div class="c-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </div>
+                <div>
+                  <small>24×7 Express Helpline</small>
+                  <strong class="tabular">+91 9810248288</strong>
+                </div>
+                <span class="c-arrow">→</span>
+              </a>
+            </div>
+
+            <div class="tagline-banner">
+              <span>ON TIME EXPRESS</span>
+              <strong>YOUR TRUSTED TRAVEL PARTNER</strong>
+            </div>
+          </div>
+
+          <div class="panel-card poster-showcase-card">
+            <div class="poster-frame">
+              <img src="/assets/poster.jpg" alt="Riddhi Siddhi Cab Service Official Poster" id="tariffPosterImg" />
+            </div>
+            <div class="poster-meta">
+              <div>
+                <strong>Official Service Card</strong>
+                <small>Tap to zoom or share with family &amp; friends</small>
+              </div>
+              <button type="button" class="btn-secondary" id="zoomPosterBtn">View Full Poster</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: DISPATCHER / OWNER CONSOLE ==================== -->
+    <section class="view-section" id="view-admin" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="step-tag">OPERATIONS &amp; FLEET DESK</span>
+            <h2 data-i18n="adminTitle">Riddhi Siddhi Dispatcher Panel</h2>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="btn-secondary" id="refreshAdminBtn">↻ Refresh Live Data</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="adminKpiGrid">
+          <div class="kpi-card">
+            <small>Total Bookings</small>
+            <strong class="tabular" id="kpiTotal">0</strong>
+            <span class="kpi-sub">All recorded rides</span>
+          </div>
+          <div class="kpi-card kpi-orange">
+            <small>Active Rides</small>
+            <strong class="tabular" id="kpiActive">0</strong>
+            <span class="kpi-sub">Live / Dispatched</span>
+          </div>
+          <div class="kpi-card">
+            <small>Total Value</small>
+            <strong class="tabular" id="kpiRevenue">₹0</strong>
+            <span class="kpi-sub">Confirmed fare volume</span>
+          </div>
+          <div class="kpi-card kpi-green">
+            <small>Fleet Available</small>
+            <strong class="tabular" id="kpiFleet">18 / 18</strong>
+            <span class="kpi-sub">Ready for dispatch</span>
+          </div>
+        </div>
+
+        <!-- Dispatcher Filters & Search -->
+        <div class="panel-card admin-controls-card">
+          <div class="admin-toolbar">
+            <div class="filter-bar" id="adminFilterBar">
+              <button class="filter-pill active" data-filter="all" type="button">All</button>
+              <button class="filter-pill" data-filter="active" type="button">Active</button>
+              <button class="filter-pill" data-filter="completed" type="button">Completed</button>
+              <button class="filter-pill" data-filter="cancelled" type="button">Cancelled</button>
+            </div>
+            <div class="admin-search-wrap">
+              <input type="search" id="adminSearchInput" placeholder="Search ID, customer, phone or route..." />
+            </div>
+          </div>
+
+          <div class="admin-bookings-list" id="adminBookingsList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>RIDDHI SIDDHI CAB SERVICE</strong>
+        <span>ON TIME EXPRESS · YOUR TRUSTED TRAVEL PARTNER</span>
+      </div>
+      <div class="footer-contacts">
+        <a href="https://wa.me/918860518404" target="_blank" rel="noopener noreferrer">WhatsApp: +91 8860518404</a>
+        <span class="sep">·</span>
+        <a href="tel:+919810248288">Call: +91 9810248288</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="mob-nav-btn active" data-view="book" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 12l1.5-5A2 2 0 0 1 9.4 5.5h5.2a2 2 0 0 1 1.9 1.5L18 12M4 12h16v5H4v-5Z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+      <span>Book</span>
+    </button>
+    <button class="mob-nav-btn" data-view="rides" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <span>Rides</span>
+    </button>
+    <button class="mob-nav-btn" data-view="tariff" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Tariff</span>
+    </button>
+    <button class="mob-nav-btn" data-view="admin" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Desk</span>
+    </button>
+    <a class="mob-nav-btn mob-wa" href="https://wa.me/918860518404" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.94 9.94 0 0 0-8.57 15.02L2 22l5.13-1.35A9.96 9.96 0 1 0 12.03 2Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
+
+  <!-- ==================== MODAL: PRINTABLE RECEIPT ==================== -->
+  <div class="modal-backdrop" id="receiptModal" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+      <div class="modal-header no-print">
+        <h3 id="receiptModalTitle">Booking Confirmation Receipt</h3>
+        <button type="button" class="modal-close" data-close-modal="receiptModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="receiptContent">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn-secondary" id="receiptWaBtn">Send on WhatsApp</button>
+        <button type="button" class="btn-primary" id="receiptPrintBtn">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RATE COMPLETED RIDE ==================== -->
+  <div class="modal-backdrop" id="rateModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle">
+      <div class="modal-header">
+        <h3 id="rateModalTitle">Rate Your Ride</h3>
+        <button type="button" class="modal-close" data-close-modal="rateModal" aria-label="Close">✕</button>
+      </div>
+      <form id="rateForm" class="modal-body">
+        <p class="rate-sub" id="rateRideSummary"></p>
+        <div class="star-picker" id="starPicker">
+          <button type="button" class="star-btn active" data-star="1">★</button>
+          <button type="button" class="star-btn active" data-star="2">★</button>
+          <button type="button" class="star-btn active" data-star="3">★</button>
+          <button type="button" class="star-btn active" data-star="4">★</button>
+          <button type="button" class="star-btn active" data-star="5">★</button>
+        </div>
+        <div class="form-field">
+          <label for="rateFeedback">Share your experience</label>
+          <textarea id="rateFeedback" rows="3" placeholder="Punctuality, car cleanliness, driver behavior..."></textarea>
+        </div>
+        <div class="modal-footer inline-footer">
+          <button type="button" class="btn-secondary" data-close-modal="rateModal">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Rating</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: OFFICIAL BRAND POSTER ==================== -->
+  <div class="modal-backdrop" id="posterModal" hidden>
+    <div class="modal-dialog modal-poster" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+      <div class="modal-header">
+        <h3 id="posterModalTitle">Riddhi Siddhi Cab Service — Official Poster</h3>
+        <button type="button" class="modal-close" data-close-modal="posterModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body poster-modal-body">
+        <img src="/assets/poster.jpg" alt="Riddhi Siddhi Cab Service Official Poster" class="poster-full-img" />
+      </div>
+      <div class="modal-footer">
+        <a href="https://wa.me/918860518404" target="_blank" rel="noopener noreferrer" class="btn-wa-solid">WhatsApp +91 8860518404</a>
+        <a href="tel:+919810248288" class="btn-primary">Call +91 9810248288</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INSTALL & LIVE HOSTING GUIDE ==================== -->
+  <div class="modal-backdrop" id="installModal" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-header">
+        <h3 id="installModalTitle">Install App &amp; Make It Live Online</h3>
+        <button type="button" class="modal-close" data-close-modal="installModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:16px;">
+        <div id="nativeInstallBox" hidden style="padding:14px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>Ready to Install Directly!</strong>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">Tap to add Riddhi Siddhi Cab Service to your device.</div>
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="triggerNativeInstallBtn">Install Now</button>
+        </div>
+
+        <div style="padding:14px;border-radius:12px;background:var(--bg-input);border:1px solid var(--border-subtle);">
+          <strong style="color:var(--gold);">1. Mobile Home Screen Par Install Karein (PWA)</strong>
+          <ul style="margin:8px 0 0 18px;padding:0;font-size:0.86rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+            <li><strong>Android (Chrome):</strong> Browser ke top-right <strong>⋮ (3 dots)</strong> menu par tap karein → <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> choose karein.</li>
+            <li><strong>iPhone (Safari):</strong> Neeche <strong>Share (↑)</strong> button par tap karein → <strong>"Add to Home Screen"</strong> select karein.</li>
+            <li><strong>Laptop / PC (Chrome/Edge):</strong> Address bar ke right side me <strong>Install icon (⊕)</strong> par click karein.</li>
+          </ul>
+        </div>
+
+        <div style="padding:14px;border-radius:12px;background:var(--bg-input);border:1px solid rgba(255,153,0,0.3);">
+          <strong style="color:var(--gold);">2. Public Live Link Banayein (Free Hosting — 5 Min)</strong>
+          <ol style="margin:8px 0 0 18px;padding:0;font-size:0.86rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+            <li><strong>GitHub.com</strong> par ek naya repository banayein aur <code>riddhi-siddhi-cab-app.zip</code> ke saare files upload karein.</li>
+            <li><strong>Render.com</strong> par free sign-up karein → <strong>"New + → Web Service"</strong> par click karein aur apna GitHub repo connect karein.</li>
+            <li>Build Command khali rakhein aur Start Command me <code>node server.js</code> rakhein → <strong>"Create Web Service"</strong> dabayein.</li>
+            <li>2 minute me aapko permanent live HTTPS link mil jayega (jaise <code>https://riddhi-siddhi-cabs.onrender.com</code>) jise aap WhatsApp aur students ko share kar sakte hain!</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-close-modal="installModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B162C"/>
+      <stop offset="100%" stop-color="#13294B"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="60" y1="120" x2="452" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B00"/>
+      <stop offset="55%" stop-color="#FF9500"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="url(#flame)" stroke-width="8" opacity="0.45"/>
+  <!-- Winged Car Emblem -->
+  <g transform="translate(56, 128) scale(3.33)">
+    <path d="M4 10C15 15 26 17 39 19L34 25C22 22 12 18 4 10Z" fill="#FFFFFF"/>
+    <path d="M8 20C18 23 27 24 37 25L34 29.5C24 28 15 25 8 20Z" fill="url(#flame)"/>
+    <path d="M14 29C22 30.5 28 31 35 31.5L33 35C25 34.5 19 32.5 14 29Z" fill="url(#flame)"/>
+    <path d="M116 10C105 15 94 17 81 19L86 25C98 22 108 18 116 10Z" fill="#FFFFFF"/>
+    <path d="M112 20C102 23 93 24 83 25L86 29.5C96 28 105 25 112 20Z" fill="url(#flame)"/>
+    <path d="M106 29C98 30.5 92 31 85 31.5L87 35C95 34.5 101 32.5 106 29Z" fill="url(#flame)"/>
+    <path d="M31 36C32 29 39 23 49 19C58 15.5 69 15.5 78 20L90 28C92 29.5 93 32 92 35L90 38H32L31 36Z" fill="#FFFFFF"/>
+    <path d="M46 23C54 19.5 65 19.5 74 23L80 27.5H43L46 23Z" fill="#0B162C"/>
+    <path d="M58 20.5L56 27.5" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M51 32.5C56 31 61 32.5 67 30.5C64 33.5 58 34.5 51 32.5Z" fill="url(#flame)"/>
+    <circle cx="43" cy="39" r="7.5" fill="#0B162C" stroke="url(#flame)" stroke-width="3"/>
+    <circle cx="43" cy="39" r="2.6" fill="url(#flame)"/>
+    <circle cx="79" cy="39" r="7.5" fill="#0B162C" stroke="url(#flame)" stroke-width="3"/>
+    <circle cx="79" cy="39" r="2.6" fill="url(#flame)"/>
+  </g>
+  <text x="256" y="370" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="44" fill="#FFFFFF" letter-spacing="2">RIDDHI SIDDHI</text>
+  <text x="256" y="414" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24" fill="#FFB800" letter-spacing="6">CAB SERVICE</text>
+</svg>
