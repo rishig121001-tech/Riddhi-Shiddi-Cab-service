@@ -11,7 +11,7 @@
       heroTitle1: 'Faridabad → Greater Noida',
       heroTitle2: 'All Colleges & Knowledge Park',
       heroSubtitle:
-        'Riddhi Siddhi Cab Service — Direct Express Cabs from Faridabad to Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU & Delhi NCR.',
+        'Riddhi Shiddhi Cab Service — Direct Express Cabs from Faridabad to Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU & Delhi NCR.',
       metricRated: 'Verified Drivers',
       metricPickup: 'Avg Pickup ETA',
       metricHidden: 'Hidden Charges',
@@ -38,11 +38,11 @@
       confirmCta: 'Confirm Cab Booking',
       liveMapTitle: 'Live Fleet & Route Map',
       needInstantCab: 'Need Instant Dispatch by Phone?',
-      dispatchSub: 'Direct Riddhi Siddhi 24×7 Control Room',
+      dispatchSub: 'Direct Riddhi Shiddhi 24×7 Control Room',
       ridesTitle: 'My Bookings & Live Rides',
       tariffTitle: 'Official Tariff & 24×7 Contact',
       bookNowBtn: 'Book a Cab Now →',
-      adminTitle: 'Riddhi Siddhi Dispatcher Panel',
+      adminTitle: 'Riddhi Shiddhi Dispatcher Panel',
       statusLabels: {
         confirmed: 'Booking Confirmed',
         driver_arriving: 'Driver En Route',
@@ -61,7 +61,7 @@
       heroTitle1: 'Faridabad se Greater Noida',
       heroTitle2: 'All Colleges & Knowledge Park',
       heroSubtitle:
-        'Riddhi Siddhi Cab Service — Faridabad se Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU aur Delhi NCR ke liye direct express cab.',
+        'Riddhi Shiddhi Cab Service — Faridabad se Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU aur Delhi NCR ke liye direct express cab.',
       metricRated: 'Verified Drivers',
       metricPickup: 'Avg Pickup Samay',
       metricHidden: 'Chhupe Charges',
@@ -88,11 +88,11 @@
       confirmCta: 'Cab Booking Confirm Karein',
       liveMapTitle: 'Live Cab aur Route Map',
       needInstantCab: 'Call Par Turant Cab Chahiye?',
-      dispatchSub: 'Seedha Riddhi Siddhi 24×7 Control Room',
+      dispatchSub: 'Seedha Riddhi Shiddhi 24×7 Control Room',
       ridesTitle: 'Meri Bookings aur Live Rides',
       tariffTitle: 'Kiraya Suchi aur 24×7 Sampark',
       bookNowBtn: 'Abhi Cab Book Karein →',
-      adminTitle: 'Riddhi Siddhi Dispatcher Panel',
+      adminTitle: 'Riddhi Shiddhi Dispatcher Panel',
       statusLabels: {
         confirmed: 'Booking Pakki Hui',
         driver_arriving: 'Driver Raaste Mein Hai',
@@ -260,7 +260,7 @@
     const drop = $('dropInput').value.trim() || 'Not specified';
     const est = state.estimates.find((e) => e.vehicleId === state.selectedVehicleId) || state.estimates[0];
     return [
-      `Hello ${state.config?.brand?.name || 'Riddhi Siddhi Cab Service'},`,
+      `Hello ${state.config?.brand?.name || 'Riddhi Shiddhi Cab Service'},`,
       `I would like to book a cab (ON TIME EXPRESS):`,
       `• Trip Type: ${state.tripType.toUpperCase()}${state.tripType === 'outstation' ? ` (${state.tripSubType})` : ''}`,
       `• Pickup: ${pickup}`,
@@ -275,7 +275,7 @@
 
   function buildBookingWhatsAppText(b) {
     return [
-      `🚖 *${state.config?.brand?.name || 'Riddhi Siddhi Cab Service'}*`,
+      `🚖 *${state.config?.brand?.name || 'Riddhi Shiddhi Cab Service'}*`,
       `*ON TIME EXPRESS — Booking Confirmation*`,
       ``,
       `🆔 Booking ID: *${b.id}*`,
@@ -743,7 +743,7 @@
             <strong class="tabular" style="color:var(--gold);font-size:1rem;">Booking #${escapeHtml(booking.id)}</strong>
           </div>
           <h2 style="margin:8px 0 2px;font-size:1.3rem;">
-            ${isCancelled ? 'This ride was cancelled' : booking.status === 'completed' ? 'Trip Completed — Thank you for riding with Riddhi Siddhi!' : `${escapeHtml(booking.driver?.name || 'Driver')} is assigned to your ride`}
+            ${isCancelled ? 'This ride was cancelled' : booking.status === 'completed' ? 'Trip Completed — Thank you for riding with Riddhi Shiddhi!' : `${escapeHtml(booking.driver?.name || 'Driver')} is assigned to your ride`}
           </h2>
           <p style="margin:0;color:var(--text-secondary);font-size:0.88rem;">
             ${escapeHtml(booking.pickup)} → ${escapeHtml(booking.drop)} · ${booking.distanceKm} km · ${formatDuration(booking.durationMin)}
@@ -780,7 +780,7 @@
           <div class="lt-driver-head">
             <div class="driver-avatar">${initials}</div>
             <div>
-              <strong style="font-size:1.02rem;">${escapeHtml(booking.driver?.name || 'Riddhi Siddhi Driver')}</strong>
+              <strong style="font-size:1.02rem;">${escapeHtml(booking.driver?.name || 'Riddhi Shiddhi Driver')}</strong>
               <div style="font-size:0.8rem;color:var(--text-secondary);">
                 ★ ${booking.driver?.rating || 4.9} · ${booking.driver?.trips || 1000}+ trips · ${booking.driver?.experience || '7 yrs'} exp
               </div>
@@ -1181,7 +1181,7 @@
                   ? `<button type="button" class="btn-primary btn-sm" data-admin-advance="${b.id}" data-next="${nextStatus}">→ ${STAGE_LABELS[stageIdx + 1]}</button>`
                   : ''
               }
-              <a class="btn-wa-solid btn-sm" href="https://wa.me/${b.customerPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello ${b.customerName}, your Riddhi Siddhi Cab #${b.id} (${b.vehicleName}, Driver: ${b.driver?.name}, ${b.driver?.plate}) is ${statusLabel(b.status)}. OTP: ${b.otp}. Helpline: +91 9810248288`)}" target="_blank" rel="noopener noreferrer">WA</a>
+              <a class="btn-wa-solid btn-sm" href="https://wa.me/${b.customerPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello ${b.customerName}, your Riddhi Shiddhi Cab #${b.id} (${b.vehicleName}, Driver: ${b.driver?.name}, ${b.driver?.plate}) is ${statusLabel(b.status)}. OTP: ${b.otp}. Helpline: +91 9810248288`)}" target="_blank" rel="noopener noreferrer">WA</a>
               <a class="btn-secondary btn-sm" href="tel:${b.customerPhone.replace(/\s+/g, '')}">Call</a>
               <button type="button" class="btn-secondary btn-sm" data-admin-receipt="${b.id}">Bill</button>
               ${
@@ -1219,7 +1219,7 @@
       <div class="receipt-paper">
         <div class="receipt-top">
           <div class="receipt-brand">
-            <h4>RIDDHI SIDDHI CAB SERVICE</h4>
+            <h4>RIDDHI SHIDDHI CAB SERVICE</h4>
             <small>ON TIME EXPRESS · YOUR TRUSTED TRAVEL PARTNER</small>
             <div style="font-size:0.78rem;color:#475569;margin-top:4px;">
               24×7 Helpline: +91 9810248288 · WhatsApp: +91 8860518404
@@ -1257,7 +1257,7 @@
         </div>
 
         <div class="receipt-foot">
-          <span>Thank you for choosing Riddhi Siddhi Cab Service!</span>
+          <span>Thank you for choosing Riddhi Shiddhi Cab Service!</span>
           <span>WhatsApp: +91 8860518404 | Call: +91 9810248288</span>
         </div>
       </div>
@@ -1414,7 +1414,7 @@
       await fetchEstimate();
     } catch (err) {
       console.error('Init failed:', err);
-      showToast('Could not connect to Riddhi Siddhi dispatch server.', 'error');
+      showToast('Could not connect to Riddhi Shiddhi dispatch server.', 'error');
     }
   }
 
@@ -1620,7 +1620,7 @@
       if (idx >= 0) state.bookings[idx] = data.booking;
       $('rateModal').hidden = true;
       renderMyRides();
-      showToast('Thank you for rating Riddhi Siddhi Cab Service!', 'success');
+      showToast('Thank you for rating Riddhi Shiddhi Cab Service!', 'success');
     } catch (err) {
       showToast(err.message || 'Could not submit rating', 'error');
     }
