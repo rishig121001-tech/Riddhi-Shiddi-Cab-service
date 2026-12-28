@@ -243,8 +243,7 @@ const PROMO_CODES = {
   }
 };
 
-const VALID_STATUSES = [
-  'confirmed',
+const VALID_STATUSES = ['pending','confirmed',
   'driver_arriving',
   'arrived',
   'in_progress',
@@ -899,7 +898,7 @@ const server = http.createServer(async (req, res) => {
           total: fareResult.total,
           advancePayable: fareResult.advancePayable
         },
-        status: 'confirmed',
+        status: 'pending',
         rating: null,
         feedback: ''
       };
@@ -954,6 +953,15 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    if (pathname === '/api/driver-location' && req.method === 'POST') {
+      if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
+      const body = await parseBody(req);
+      global.__driverLoc = { lat: Number(body.lat), lon: Number(body.lon), at: Date.now() };
+      return sendJson(res, 200, { ok: true });
+    }
+    if (pathname === '/api/driver-location' && req.method === 'GET') {
+      return sendJson(res, 200, { location: global.__driverLoc || null });
+    }
     if (pathname === '/api/stats' && req.method === 'GET') {
       if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
       const active = bookingsStore.filter((b) =>
