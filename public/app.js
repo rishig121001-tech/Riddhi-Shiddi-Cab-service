@@ -12,7 +12,7 @@
       heroTitle2: 'All Colleges & Knowledge Park',
       heroSubtitle:
         'Riddhi Shiddhi Cab Service — Direct Express Cabs from Faridabad to Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU & Delhi NCR.',
-      metricRated: 'Verified Drivers',
+      metricRated: 'Cab Service',
       metricPickup: 'Avg Pickup ETA',
       metricHidden: 'Hidden Charges',
       step1Title: 'Choose Trip & Route',
@@ -62,7 +62,7 @@
       heroTitle2: 'All Colleges & Knowledge Park',
       heroSubtitle:
         'Riddhi Shiddhi Cab Service — Faridabad se Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU aur Delhi NCR ke liye direct express cab.',
-      metricRated: 'Verified Drivers',
+      metricRated: 'Cab Service',
       metricPickup: 'Avg Pickup Samay',
       metricHidden: 'Chhupe Charges',
       step1Title: 'Safar aur Route Chunein',
@@ -137,9 +137,9 @@
     ratingStars: 5,
     receiptBookingId: null,
     nearbyCabs: [
-      { id: 'cab-n1', x: 245, y: 158, driver: 'Rajesh Kumar', model: 'Ertiga Express', plate: 'DL 1ZC 4821', eta: '3 min' },
+      { id: 'cab-n1', x: 245, y: 158, driver: 'Rajesh Kumar', model: 'Ertiga Express', plate: 'DL 1ZC 4821', eta: 'On Time' },
       { id: 'cab-n2', x: 342, y: 205, driver: 'Sandeep Verma', model: 'Swift Dzire', plate: 'DL 1ZD 7394', eta: '4 min' },
-      { id: 'cab-n3', x: 188, y: 238, driver: 'Manoj Tiwari', model: 'Express Hatchback', plate: 'HR 55 AB 2618', eta: '3 min' },
+      { id: 'cab-n3', x: 188, y: 238, driver: 'Manoj Tiwari', model: 'Express Hatchback', plate: 'HR 55 AB 2618', eta: 'On Time' },
       { id: 'cab-n4', x: 422, y: 196, driver: 'Vikram Singh', model: 'Innova Crysta', plate: 'UP 14 GT 9021', eta: '5 min' }
     ]
   };
@@ -197,7 +197,7 @@
 
   async function api(path, options = {}) {
     const res = await fetch(path, {
-      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+      headers: { 'Content-Type': 'application/json', 'x-driver-pin': sessionStorage.getItem('driverPin') || '', ...(options.headers || {}) },
       ...options
     });
     const data = await res.json().catch(() => ({}));
@@ -234,6 +234,11 @@
 
   // --- View Navigation ---
   function switchView(viewName) {
+    if (viewName === 'admin' && !sessionStorage.getItem('driverPin')) {
+      const pin = prompt('Driver PIN daalo');
+      if (!pin) return;
+      sessionStorage.setItem('driverPin', pin.trim());
+    }
     state.view = viewName;
     document.querySelectorAll('.view-section').forEach((sec) => {
       const match = sec.id === `view-${viewName}`;
@@ -243,7 +248,7 @@
     document.querySelectorAll('.nav-tab, .mob-nav-btn[data-view]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.view === viewName);
     });
-    if (viewName === 'rides' || viewName === 'admin') {
+    if (viewName === 'admin' || (viewName === 'rides' && sessionStorage.getItem('driverPin'))) {
       refreshBookingsAndStats();
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -415,6 +420,25 @@
       renderList(input.value);
       clearTimeout(debounceId);
       debounceId = setTimeout(() => triggerEstimate(), 260);
+      const q = input.value.trim();
+      if (q.length >= 3) {
+        clearTimeout(input._mapT);
+        input._mapT = setTimeout(async () => {
+          try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=in&limit=5&q=${encodeURIComponent(q)}`);
+            const places = await r.json();
+            if (!places.length || input.value.trim() !== q) return;
+            menu.innerHTML = places.map((p) => {
+              const name = p.display_name.split(',').slice(0, 3).join(',');
+              return `<button type="button" class="autocomplete-item" data-loc-name="${escapeHtml(name)}"><div class="ac-main"><span class="ac-name">${escapeHtml(name)}</span><span class="ac-area">Map se</span></div><span class="ac-cat">India</span></button>`;
+            }).join('');
+            menu.hidden = false;
+            menu.querySelectorAll('.autocomplete-item').forEach((btn) => {
+              btn.addEventListener('mousedown', (e) => { e.preventDefault(); input.value = btn.dataset.locName; menu.hidden = true; triggerEstimate(); });
+            });
+          } catch (e) {}
+        }, 600);
+      }
     });
     input.addEventListener('blur', () => {
       setTimeout(() => {
@@ -1464,9 +1488,17 @@
 
   // GPS button
   $('useGpsBtn').addEventListener('click', () => {
-    $('pickupInput').value = 'Faridabad Sector 15 (Metro / Market)';
-    triggerEstimate();
-    showToast('GPS location detected: Faridabad Sector 15, Haryana', 'success');
+    if (!navigator.geolocation) return showToast('GPS is phone mein nahi hai', 'error');
+    showToast('Location dhoondh rahe hain...', 'info');
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&zoom=16`);
+        const d = await r.json();
+        $('pickupInput').value = (d.display_name || 'Meri location').split(',').slice(0, 3).join(',');
+      } catch (e) { $('pickupInput').value = 'Meri location'; }
+      triggerEstimate();
+      showToast('Location mil gayi', 'success');
+    }, () => showToast('Location ki permission do', 'error'));
   });
 
   // Swap button
