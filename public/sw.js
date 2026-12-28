@@ -1,4 +1,4 @@
-const CACHE_NAME = 'riddhi-shiddhi-v1';
+const CACHE_NAME = 'riddhi-shiddhi-v3';
 const CORE_ASSETS = [
   '/',
   '/styles.css',
