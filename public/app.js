@@ -44,7 +44,7 @@
       bookNowBtn: 'Book a Cab Now →',
       adminTitle: 'Riddhi Shiddhi Dispatcher Panel',
       statusLabels: {
-        confirmed: 'Booking Confirmed',
+        pending: 'Driver ka intezaar hai', confirmed: 'Driver ne accept kar liya',
         driver_arriving: 'Driver En Route',
         arrived: 'Arrived at Pickup',
         in_progress: 'Ride in Progress',
@@ -104,7 +104,7 @@
     }
   };
 
-  const STAGES = ['confirmed', 'driver_arriving', 'arrived', 'in_progress', 'completed'];
+  const STAGES = ['pending', 'confirmed', 'driver_arriving', 'arrived', 'in_progress', 'completed'];
   const STAGE_LABELS = ['Confirmed', 'Driver En Route', 'Arrived', 'On Trip', 'Completed'];
 
   const state = {
@@ -235,6 +235,20 @@
   // --- View Navigation ---
   function switchView(viewName) {
     if (viewName === 'admin') {
+      setTimeout(() => {
+        if (!document.getElementById('liveLocBtn')) {
+          const b = document.createElement('button');
+          b.id = 'liveLocBtn'; b.textContent = '📍 Live Location ON karo';
+          b.style.cssText = 'position:fixed;bottom:90px;right:16px;z-index:9998;background:#f97316;color:#fff;border:0;border-radius:24px;padding:14px 18px;font-weight:700';
+          b.onclick = () => {
+            navigator.geolocation.watchPosition((p) => {
+              fetch('/api/driver-location', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-driver-pin': sessionStorage.getItem('driverPin') || '' }, body: JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude }) });
+            });
+            b.textContent = '📍 Live Location ON hai';
+          };
+          document.body.appendChild(b);
+        }
+      }, 500);
       const pin = prompt('Driver PIN daalo');
       if (!pin) return;
       sessionStorage.setItem('driverPin', pin.trim());
@@ -1679,3 +1693,15 @@
 
   init();
 })();
+
+  setInterval(async () => {
+    try {
+      const r = await fetch('/api/driver-location'); const d = await r.json();
+      if (d.location && Date.now() - d.location.at < 180000) {
+        let el = document.getElementById('driverLiveBar');
+        if (!el) { el = document.createElement('a'); el.id = 'driverLiveBar'; el.target = '_blank'; el.style.cssText = 'position:fixed;bottom:90px;left:16px;z-index:9998;background:#16a34a;color:#fff;border-radius:24px;padding:12px 16px;font-weight:700;text-decoration:none'; document.body.appendChild(el); }
+        el.href = `https://maps.google.com/?q=${d.location.lat},${d.location.lon}`;
+        el.textContent = '🚖 Driver live location dekho';
+      }
+    } catch (e) {}
+  }, 15000);
