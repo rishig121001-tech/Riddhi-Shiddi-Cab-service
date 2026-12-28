@@ -14,10 +14,10 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
-// Brand Configuration directly sourced from Riddhi Siddhi Cab Service flyer
+// Brand Configuration directly sourced from Riddhi Shiddhi Cab Service flyer
 const BRAND_CONFIG = {
-  name: 'Riddhi Siddhi Cab Service',
-  shortName: 'Riddhi Siddhi',
+  name: 'Riddhi Shiddhi Cab Service',
+  shortName: 'Riddhi Shiddhi',
   taglineTop: 'ON TIME EXPRESS',
   taglineBottom: 'YOUR TRUSTED TRAVEL PARTNER',
   whatsapp: '+91 8860518404',
@@ -116,58 +116,15 @@ const FLEET = [
 const DRIVERS = [
   {
     id: 'drv-1',
-    name: 'Rajesh Kumar Sharma',
+    name: 'Ratnesh',
     phone: '+91 9810248288',
-    rating: 4.9,
-    trips: 1420,
+    rating: 5.0,
+    trips: 0,
     vehicleId: 'ertiga',
-    vehicleModel: 'Maruti Suzuki Ertiga',
-    plate: 'DL 1ZC 4821',
-    experience: '8 yrs'
-  },
-  {
-    id: 'drv-2',
-    name: 'Sandeep Verma',
-    phone: '+91 8860518404',
-    rating: 4.8,
-    trips: 980,
-    vehicleId: 'sedan',
-    vehicleModel: 'Maruti Suzuki Dzire',
-    plate: 'DL 1ZD 7394',
-    experience: '6 yrs'
-  },
-  {
-    id: 'drv-3',
-    name: 'Vikram Singh Yadav',
-    phone: '+91 9810248288',
-    rating: 4.9,
-    trips: 1850,
-    vehicleId: 'innova',
-    vehicleModel: 'Toyota Innova Crysta',
-    plate: 'UP 14 GT 9021',
-    experience: '11 yrs'
-  },
-  {
-    id: 'drv-4',
-    name: 'Manoj Kumar Tiwari',
-    phone: '+91 8860518404',
-    rating: 4.7,
-    trips: 740,
-    vehicleId: 'hatchback',
-    vehicleModel: 'Maruti Swift Express',
-    plate: 'HR 55 AB 2618',
-    experience: '5 yrs'
-  },
-  {
-    id: 'drv-5',
-    name: 'Deepak Chauhan',
-    phone: '+91 9810248288',
-    rating: 4.9,
-    trips: 1190,
-    vehicleId: 'ertiga',
-    vehicleModel: 'Maruti Suzuki Ertiga',
-    plate: 'DL 1ZE 6152',
-    experience: '7 yrs'
+    vehicleModel: 'Riddhi Shiddhi Cab',
+    plate: '',
+    experience: '',
+    photo: 'assets/driver-ratnesh.jpg'
   }
 ];
 
@@ -416,6 +373,8 @@ function computeFareForVehicle(vehicle, params) {
   let driverAllowance = 0;
   let airportFee = 0;
   let nightCharge = 0;
+  let timeFare = 0;
+  let surgeCharge = 0;
 
   const night = isNightTime(scheduledTime);
 
@@ -446,10 +405,14 @@ function computeFareForVehicle(vehicle, params) {
     baseFare = vehicle.localBase;
     const extraKm = Math.max(0, distanceKm - vehicle.localIncludedKm);
     distanceFare = Math.round(extraKm * vehicle.localPerKm);
+    const estMin = Math.max(10, Math.round((distanceKm / 28) * 60));
+    timeFare = Math.round(estMin * 1.5);
+    const hr = new Date().getHours();
+    if ((hr >= 8 && hr < 11) || (hr >= 17 && hr < 21)) surgeCharge = Math.round((baseFare + distanceFare) * 0.2);
     if (night) nightCharge = 100;
   }
 
-  const subtotal = Math.round(baseFare + distanceFare + driverAllowance + airportFee + nightCharge);
+  const subtotal = Math.round(baseFare + distanceFare + timeFare + surgeCharge + driverAllowance + airportFee + nightCharge);
 
   // Apply promo code if valid
   let discount = 0;
@@ -486,6 +449,8 @@ function computeFareForVehicle(vehicle, params) {
       driverAllowance,
       airportFee,
       nightCharge,
+      timeFare,
+      surgeCharge,
       discount,
       appliedPromo: appliedPromo ? appliedPromo.code : null,
       promoLabel: appliedPromo ? appliedPromo.label : null
@@ -550,7 +515,7 @@ function seedInitialBookings() {
       vehicleId: 'innova',
       vehicleName: 'Innova Crysta Prime',
       vehicleModel: 'Toyota Innova Crysta',
-      driver: DRIVERS[2],
+      driver: DRIVERS[0],
       customerName: 'Priya Nair',
       customerPhone: '+91 98712 88410',
       passengers: 5,
@@ -586,7 +551,7 @@ function seedInitialBookings() {
       vehicleId: 'sedan',
       vehicleName: 'Swift Dzire Sedan',
       vehicleModel: 'Maruti Suzuki Dzire',
-      driver: DRIVERS[1],
+      driver: DRIVERS[0],
       customerName: 'Rohan Gupta',
       customerPhone: '+91 99104 31982',
       passengers: 2,
@@ -827,6 +792,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/bookings' && req.method === 'GET') {
+      if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
       const statusFilter = parsedUrl.searchParams.get('status');
       const search = (parsedUrl.searchParams.get('search') || '').trim().toLowerCase();
 
@@ -988,6 +954,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/stats' && req.method === 'GET') {
+      if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
       const active = bookingsStore.filter((b) =>
         ['confirmed', 'driver_arriving', 'arrived', 'in_progress'].includes(b.status)
       ).length;
@@ -1021,5 +988,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Riddhi Siddhi Cab Service app running at http://${HOST}:${PORT}`);
+  console.log(`Riddhi Shiddhi Cab Service app running at http://${HOST}:${PORT}`);
 });
