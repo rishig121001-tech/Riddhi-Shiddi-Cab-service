@@ -234,7 +234,7 @@
 
   // --- View Navigation ---
   function switchView(viewName) {
-    if (viewName === 'admin' && !sessionStorage.getItem('driverPin')) {
+    if (viewName === 'admin') {
       const pin = prompt('Driver PIN daalo');
       if (!pin) return;
       sessionStorage.setItem('driverPin', pin.trim());
