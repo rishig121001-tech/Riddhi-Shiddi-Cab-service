@@ -667,7 +667,7 @@ const MIME_TYPES = {
 };
 
 function serveStatic(req, res, pathname) {
-  let relPath = pathname === '/' ? '/index.html' : pathname;
+  let relPath = pathname === '/' ? '/index.html' : pathname === '/driver' ? '/driver.html' : pathname;
   // Prevent directory traversal
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(PUBLIC_DIR, safePath);
