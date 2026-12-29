@@ -850,7 +850,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true });
     }
     if (pathname === '/api/driver-location' && req.method === 'GET') {
-      return sendJson(res, 200, { location: global.__driverLoc || null });
+      const bid=new URL(req.url,'http://x').searchParams.get('booking'); const ok=bid&&bookingsStore.some(b=>b.id===bid&&['confirmed','driver_arriving','arrived','in_progress'].includes(b.status)); return sendJson(res, 200, { location: ok?(global.__driverLoc||null):null });
     }
     if (pathname === '/api/stats' && req.method === 'GET') {
       if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
