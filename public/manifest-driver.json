@@ -3,7 +3,7 @@
   "short_name": "RS Driver",
   "description": "Driver app for Riddhi Shiddhi Cab Service",
   "start_url": "/driver",
-  "scope": "/driver",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#060e1f",
   "theme_color": "#071022",
@@ -21,5 +21,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/driver"
 }
