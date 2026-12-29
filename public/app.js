@@ -758,7 +758,7 @@
     panel.hidden = false;
     workspace.hidden = true;
 
-    const stageIdx = STAGES.indexOf(booking.status);
+    localStorage.setItem('lastBookingId',booking.id); const stageIdx = STAGES.indexOf(booking.status);
     const isCancelled = booking.status === 'cancelled';
     const initials = (booking.driver?.name || 'RS')
       .split(' ')
@@ -1696,7 +1696,7 @@
 
   setInterval(async () => {
     try {
-      const r = await fetch('/api/driver-location'); const d = await r.json();
+      const r = await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||'')); const d = await r.json();
       if (d.location && Date.now() - d.location.at < 600000) {
         let el = document.getElementById('driverLiveBar');
         if (!el) { el = document.createElement('a'); el.id = 'driverLiveBar'; el.target = '_blank'; el.style.cssText = 'position:fixed;bottom:90px;left:16px;z-index:9998;background:#16a34a;color:#fff;border-radius:24px;padding:12px 16px;font-weight:700;text-decoration:none'; document.body.appendChild(el); }
