@@ -905,7 +905,7 @@ const server = http.createServer(async (req, res) => {
       const bk=bid?bookingsStore.find(b=>b.id===bid&&['confirmed','driver_arriving','arrived','in_progress'].includes(b.status)):null;
       if(!bk) return sendJson(res,200,{location:null});
       const st=bk.driver?.id?driverState[bk.driver.id]:null;
-      const loc=(st&&st.lat!=null)?{lat:st.lat,lon:st.lon,at:st.at}:(global.__driverLoc||null);
+      const loc=(st&&st.online&&st.lat!=null)?{lat:st.lat,lon:st.lon,at:st.at}:null;
       return sendJson(res, 200, { location: loc });
     }
     // --- Multi-driver + Admin ---
@@ -923,9 +923,11 @@ const server = http.createServer(async (req, res) => {
       const d=driversStore.find(x=>x.id===body.driverId)||driversStore[0];
       if(!d) return sendJson(res,404,{error:'Driver not found'});
       const prev=driverState[d.id]||{};
-      driverState[d.id]={...prev,online:body.online!==undefined?!!body.online:prev.online,at:Date.now(),
-        ...(body.lat!=null&&body.lon!=null?{lat:Number(body.lat),lon:Number(body.lon)}:{})};
-      if(body.lat!=null) global.__driverLoc={lat:Number(body.lat),lon:Number(body.lon),at:Date.now()};
+      const isOn=body.online!==undefined?!!body.online:prev.online;
+      driverState[d.id]={...prev,online:isOn,at:Date.now(),
+        ...(isOn&&body.lat!=null&&body.lon!=null?{lat:Number(body.lat),lon:Number(body.lon)}:{})};
+      if(!isOn){delete driverState[d.id].lat;delete driverState[d.id].lon;global.__driverLoc=null;}
+      else if(body.lat!=null) global.__driverLoc={lat:Number(body.lat),lon:Number(body.lon),at:Date.now()};
       return sendJson(res,200,{ok:true,driver:publicDriver(d,true)});
     }
     if (pathname === '/api/drivers' && req.method === 'GET') {
