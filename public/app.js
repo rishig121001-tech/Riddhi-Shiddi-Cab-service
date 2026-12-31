@@ -1415,6 +1415,14 @@
     switchView('home');
   });
   $('homeRidesBtn')?.addEventListener('click', () => switchView('rides'));
+  document.querySelectorAll('[data-home-drop]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $('pickupInput').value = 'Faridabad Sector 15 (Metro / Market)';
+      $('dropInput').value = btn.dataset.homeDrop;
+      switchView('rides');
+      triggerEstimate();
+    });
+  });
   $('profileRidesBtn')?.addEventListener('click', () => switchView('rides'));
   $('profileSaveBtn')?.addEventListener('click', () => {
     const name = $('profileName').value.trim();
