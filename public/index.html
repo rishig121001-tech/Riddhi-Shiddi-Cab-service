@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#071022" />
-  <meta name="build-version" content="v2026-12-31.11" />
-  <!-- build v2026-12-31.11 Profile flow: save once, button/banner gayab; Edit par save button wapas; one-tap install banner -->
+  <meta name="build-version" content="v2026-12-31.15" />
+  <!-- build v2026-12-31.15 driver booking alarm -->
   <title>Riddhi Shiddhi Cab Service — On Time Express | Book Local, Airport &amp; Outstation Cabs</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
   <script>window.__deferredInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__deferredInstallPrompt=e;});</script>
-  <link rel="stylesheet" href="/styles.css?v=20261231-11" />
+  <link rel="stylesheet" href="/styles.css?v=20261231-15" />
 <style>html,body{overflow-x:hidden!important;max-width:100vw;width:100%}*{box-sizing:border-box}</style><style>@media(max-width:600px){.container{padding:0 10px!important}body{font-size:15px}}</style><style>.fleet-list{grid-template-columns:1fr!important}.fleet-card{max-width:100%!important}img{max-width:100%!important}</style><style>html,body{margin:0!important;padding:0!important;width:100vw!important;overflow-x:hidden!important}.container{width:100%!important;max-width:100vw!important;margin:0!important;padding:0 8px!important;box-sizing:border-box!important}main,section,div{max-width:100vw!important;box-sizing:border-box!important}</style><style>@media(max-width:600px){#installAppBtn{display:flex!important;width:34px!important;height:34px!important}.topbar-inner{gap:4px!important}.lang-pill{padding:4px 6px!important;font-size:11px!important}}</style><style>@media(max-width:600px){.brand-emblem{width:36px!important}.brand-text{font-size:13px!important}}</style><style>
 /* v2026-12-31.6 Home/Rides/Profile */
 .mobile-bottom-nav{grid-template-columns:repeat(3,1fr)!important}
@@ -926,6 +926,6 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/app.js?v=20261231-11"></script>
+  <script src="/app.js?v=20261231-15"></script>
 <script>document.getElementById('liveMapBtn').onclick=async()=>{try{const r=await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||''));const d=await r.json();if(d.location){window.open('https://maps.google.com/?q='+d.location.lat+','+d.location.lon,'_blank');}else{alert('Driver abhi live nahi hai. Booking ke baad driver ki live location yahan dikhegi.');}}catch(e){alert('Driver abhi live nahi hai.');}};</script><script>document.getElementById('hindiPill').onclick=function(e){e.stopPropagation();var map={'Home':'होम','Rides':'राइड','Profile':'प्रोफाइल','Live Map':'लाइव मैप','WhatsApp':'व्हाट्सएप','Choose Trip & Route':'यात्रा चुनें','Local City':'शहर के अंदर','Airport':'एयरपोर्ट','Outstation':'बाहर जाना','Hourly Rental':'घंटे के हिसाब से','PICKUP LOCATION':'कहाँ से लेना है','DROP DESTINATION':'कहाँ जाना है','WhatsApp Booking':'व्हाट्सएप बुकिंग'};document.querySelectorAll('span,button,h2,label,p').forEach(function(el){if(el.children.length===0&&map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];});document.querySelectorAll('.lang-pill').forEach(function(p){p.classList.remove('active')});this.classList.add('active');};</script><script>var mv=document.getElementById('mapViewport');if(mv){mv.style.cursor='pointer';mv.onclick=async()=>{try{const r=await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||''));const d=await r.json();if(d.location){window.open('https://maps.google.com/?q='+d.location.lat+','+d.location.lon,'_blank');return;}}catch(e){}window.open('https://maps.google.com/?saddr=Faridabad&daddr=Knowledge+Park+Greater+Noida','_blank');};}</script><button id="sosBtn" style="position:fixed;bottom:90px;right:16px;z-index:9999;background:#dc2626;color:#fff;border:0;border-radius:24px;padding:12px 16px;font-weight:800">🆘 SOS</button><script>document.getElementById('sosBtn').onclick=function(){if(confirm('SOS: Riddhi Shiddhi Cab ko call karen?'))location.href='tel:+919810248288';};</script></body>
 </html>

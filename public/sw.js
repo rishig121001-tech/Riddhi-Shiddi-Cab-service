@@ -1,4 +1,4 @@
-const CACHE_NAME = 'riddhi-shiddhi-v20261231-11';
+const CACHE_NAME = 'riddhi-shiddhi-v20261231-15';
 const CORE_ASSETS = [
   '/',
   '/styles.css',
@@ -6,13 +6,18 @@ const CORE_ASSETS = [
   '/manifest.json',
   '/manifest-driver.json',
   '/driver',
+  '/admin',
   '/icon.svg',
   '/assets/hero-cab.jpg',
   '/assets/fleet-hatchback.jpg',
   '/assets/fleet-sedan.jpg',
   '/assets/fleet-ertiga.jpg',
   '/assets/fleet-innova.jpg',
-  '/assets/poster.jpg'
+  '/assets/poster.jpg',
+  '/assets/booking-ladki.mp3',
+  '/assets/booking-ladka.mp3',
+  '/assets/rishi.jpg',
+  '/assets/driver-ratnesh.jpg'
 ];
 
 self.addEventListener('install', (event) => {

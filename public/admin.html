@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riddhi Shiddhi Admin</title>
+<style>body{margin:0;font-family:sans-serif;background:#061636;color:#fff;padding:16px}h1{font-size:22px;margin:8px 0}.card{background:#0b2450;border-radius:16px;padding:16px;margin:12px 0}button{background:#f97316;color:#fff;border:0;border-radius:24px;padding:14px 18px;font-weight:700;width:100%;margin:8px 0;font-size:16px}.green{background:#16a34a}input,select{width:100%;padding:14px;border-radius:12px;border:0;font-size:16px;box-sizing:border-box;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0b2450;border-radius:16px;padding:14px}.stat b{font-size:24px;display:block}.drv{display:flex;gap:12px;align-items:center}.drv img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f97316}a{color:#4ade80;font-weight:700}.small{opacity:.85;font-size:14px}</style>
+<meta name="theme-color" content="#f97316"><link rel="icon" href="/icon-192.png"></head>
+<body><div class="drv" style="margin:4px 0 8px"><img src="/assets/rishi.jpg" alt="Rishi Kumar" style="width:72px;height:72px"><div><h1 style="margin:0">👑 Riddhi Shiddhi Admin</h1><div style="font-weight:800;font-size:18px">Rishi Kumar</div><div class="small">📞 +91 8802807111</div></div></div><div class="small">Faridabad ↔ Greater Noida · All Colleges &amp; Knowledge Park · Sirf malik ke liye</div>
+<div class="card" id="login"><p style="font-weight:800;margin:0 0 8px">Admin PIN daalo</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button onclick="login()">Admin Kholo</button></div>
+<div id="main" style="display:none">
+<div class="grid">
+<div class="stat">Aaj ki Booking<b id="sToday">0</b></div>
+<div class="stat">Aaj ki Kamai<b id="sEarn">₹0</b><span class="small" id="sComm"></span></div>
+<div class="stat">Driver Online<b id="sOnline">0</b></div>
+<div class="stat">Chal rahi Ride<b id="sActive">0</b><span class="small" id="sPending"></span></div>
+</div>
+<div class="card"><div style="font-weight:800;font-size:18px">📍 Live Driver — kon kahan hai</div><div id="liveList" class="small">Load ho raha hai...</div></div>
+<div class="card"><div style="font-weight:800;font-size:18px">🚖 Booking List</div><div id="bookingList" class="small">Load ho raha hai...</div></div>
+<div class="card"><div style="font-weight:800;font-size:18px">👨‍✈️ Driver List</div><div id="driverList" class="small">Load ho raha hai...</div></div>
+<div class="card"><div style="font-weight:800;font-size:18px">➕ Naya Driver Jodo</div>
+<input id="nName" placeholder="Driver ka naam">
+<input id="nMobile" type="tel" inputmode="numeric" placeholder="Mobile number (10 digit) — isi se login hoga">
+<input id="nCar" placeholder="Gaadi number (abhi khali chhod sakte ho)">
+<input id="nVehicle" placeholder="Gaadi ka naam (jaise Swift Dzire)">
+<input id="nPhoto" placeholder="Photo ka link (khali chhoda to aam photo lagegi)">
+<button class="green" onclick="addDriver()">Driver Jodo</button><div id="addMsg" class="small"></div></div>
+<button onclick="loadAll()">🔄 Dobara Check Karo</button>
+</div>
+<script>
+let PIN='';
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function api(path,opts){const r=await fetch(path,{...(opts||{}),headers:{'Content-Type':'application/json','x-driver-pin':PIN,...((opts||{}).headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Galti ho gayi');return d;}
+async function login(){PIN=document.getElementById('pin').value.trim();try{await api('/api/admin-stats');}catch(e){alert('PIN galat hai');return;}
+document.getElementById('login').style.display='none';document.getElementById('main').style.display='block';loadAll();setInterval(loadAll,15000);}
+async function loadAll(){try{
+const [st,dr,bk]=await Promise.all([api('/api/admin-stats'),api('/api/drivers'),api('/api/bookings')]);
+document.getElementById('sToday').textContent=st.todayBookings;
+document.getElementById('sEarn').textContent='₹'+st.todayEarnings;
+document.getElementById('sComm').textContent='Tumhara 10% hissa: ₹'+st.todayCommission+' · Kul kamai ₹'+st.totalEarnings+' (hissa ₹'+st.totalCommission+')';
+document.getElementById('sOnline').textContent=st.driversOnline+' / '+st.driversTotal;
+document.getElementById('sActive').textContent=st.activeRides;
+document.getElementById('sPending').textContent='Nayi booking intezaar mein: '+st.pendingBookings;
+document.getElementById('liveList').innerHTML=dr.drivers.length?dr.drivers.map(d=>`<div class="drv" style="margin:10px 0"><img src="${esc(d.photo)}" alt=""><div><b>${esc(d.name)}</b> ${d.online?'🟢 Online':'🔴 Offline'}<br>${esc(d.vehicleModel||'')}${d.carNumber?' · '+esc(d.carNumber):' · Gaadi number abhi nahi'}<br>${d.location?`<a target="_blank" href="https://maps.google.com/?q=${d.location.lat},${d.location.lon}">📍 Map par dekho kahan hai</a>`:'Location ON nahi hai'}</div></div>`).join(''):'Koi driver nahi hai';
+document.getElementById('driverList').innerHTML=dr.drivers.map(d=>`<div class="drv" style="margin:10px 0"><img src="${esc(d.photo)}" alt=""><div><b>${esc(d.name)}</b> · 📞 +91 ${esc(d.mobile)}<br>${esc(d.vehicleModel||'')}${d.carNumber?' · '+esc(d.carNumber):''}<br>Kamai ₹${d.earnings} · Tumhara 10% ₹${d.commission} · Driver ka ₹${d.driverShare} · Poori ride ${d.completedTrips}</div></div>`).join('');
+document.getElementById('bookingList').innerHTML=bk.bookings.length?bk.bookings.slice(0,30).map(b=>`<div style="border-top:1px solid #1e3a6e;padding:10px 0"><b>${esc(b.id)}</b> · ${esc(b.status)} · Kiraya ₹${b.fare?.total||''} (10% ₹${Math.round((b.fare?.total||0)*0.10)})<br>${esc(b.customerName)} · ${esc(b.customerPhone)}<br>${esc(b.pickup)} → ${esc(b.drop)}<br>Driver: ${esc(b.driver?.name||'—')}</div>`).join(''):'Abhi koi booking nahi hai';
+}catch(e){console.error(e);}}
+async function addDriver(){const msg=document.getElementById('addMsg');try{
+const d=await api('/api/drivers',{method:'POST',body:JSON.stringify({name:document.getElementById('nName').value,mobile:document.getElementById('nMobile').value,carNumber:document.getElementById('nCar').value,vehicleModel:document.getElementById('nVehicle').value,photo:document.getElementById('nPhoto').value})});
+msg.textContent='✓ '+d.driver.name+' jud gaya. Wo apne number + PIN se driver app mein login karega.';
+['nName','nMobile','nCar','nVehicle','nPhoto'].forEach(id=>document.getElementById(id).value='');loadAll();
+}catch(e){msg.textContent='⚠️ '+e.message;}}
+</script><div style="text-align:center;opacity:.6;font-size:12px;margin:24px 0 70px">Riddhi Shiddhi Admin</div><!-- build v2026-12-31.15 admin rishi --></body></html>
