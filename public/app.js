@@ -3,9 +3,9 @@
 
   const I18N = {
     en: {
-      navBook: 'Book Cab',
-      navRides: 'My Rides',
-      navTariff: 'Tariff & Contact',
+      navHome: 'Home',
+      navRides: 'Rides',
+      navProfile: 'Profile',
       navAdmin: 'Dispatcher',
       heroEyebrow: 'ON TIME EXPRESS · FARIDABAD ↔ GREATER NOIDA · 24×7',
       heroTitle1: 'Faridabad → Greater Noida',
@@ -39,8 +39,7 @@
       liveMapTitle: 'Live Fleet & Route Map',
       needInstantCab: 'Need Instant Dispatch by Phone?',
       dispatchSub: 'Direct Riddhi Shiddhi 24×7 Control Room',
-      ridesTitle: 'My Bookings & Live Rides',
-      tariffTitle: 'Official Tariff & 24×7 Contact',
+      ridesTitle: 'Meri purani booking',
       bookNowBtn: 'Book a Cab Now →',
       adminTitle: 'Riddhi Shiddhi Dispatcher Panel',
       statusLabels: {
@@ -53,9 +52,9 @@
       }
     },
     hi: {
-      navBook: 'Cab Book Karein',
-      navRides: 'Meri Rides',
-      navTariff: 'Kiraya & Sampark',
+      navHome: 'Home',
+      navRides: 'Rides',
+      navProfile: 'Profile',
       navAdmin: 'Dispatcher Desk',
       heroEyebrow: 'ON TIME EXPRESS · FARIDABAD ↔ GREATER NOIDA · 24×7',
       heroTitle1: 'Faridabad se Greater Noida',
@@ -89,8 +88,7 @@
       liveMapTitle: 'Live Cab aur Route Map',
       needInstantCab: 'Call Par Turant Cab Chahiye?',
       dispatchSub: 'Seedha Riddhi Shiddhi 24×7 Control Room',
-      ridesTitle: 'Meri Bookings aur Live Rides',
-      tariffTitle: 'Kiraya Suchi aur 24×7 Sampark',
+      ridesTitle: 'Meri purani booking',
       bookNowBtn: 'Abhi Cab Book Karein →',
       adminTitle: 'Riddhi Shiddhi Dispatcher Panel',
       statusLabels: {
@@ -109,7 +107,7 @@
 
   const state = {
     lang: 'en',
-    view: 'book',
+    view: 'home',
     config: null,
     bookings: [],
     stats: null,
@@ -232,6 +230,42 @@
     renderAdminBookings();
   }
 
+
+  // --- Profile & this-phone booking history (localStorage only; never other customers) ---
+  function loadProfile() {
+    try { return JSON.parse(localStorage.getItem('rsProfile') || '{}'); } catch { return {}; }
+  }
+  function saveProfile(name, phone) {
+    localStorage.setItem('rsProfile', JSON.stringify({ name: name || '', phone: phone || '' }));
+  }
+  function loadLocalBookings() {
+    try { const a = JSON.parse(localStorage.getItem('rsMyBookings') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
+  }
+  function rememberBooking(b) {
+    const entry = {
+      id: b.id, pickup: b.pickup, drop: b.drop, vehicleName: b.vehicleName,
+      vehicleId: b.vehicleId, tripType: b.tripType, tripSubType: b.tripSubType,
+      distanceKm: b.distanceKm, scheduledTime: b.scheduledTime, createdAt: b.createdAt,
+      status: b.status, otp: b.otp, customerName: b.customerName, customerPhone: b.customerPhone,
+      fare: { total: b.fare?.total }, driver: { name: b.driver?.name || 'Ratnesh', phone: b.driver?.phone || '+91 9810248288', vehicleModel: b.driver?.vehicleModel || '', plate: b.driver?.plate || '' }
+    };
+    const list = loadLocalBookings().filter((x) => x.id !== b.id);
+    list.unshift(entry);
+    localStorage.setItem('rsMyBookings', JSON.stringify(list.slice(0, 50)));
+    localStorage.setItem('lastBookingId', b.id);
+  }
+  function prefillFromProfile() {
+    const pr = loadProfile();
+    if (pr.name && !$('customerName').value) $('customerName').value = pr.name;
+    if (pr.phone && !$('customerPhone').value) $('customerPhone').value = String(pr.phone).replace(/\D/g, '').slice(-10);
+  }
+  function renderProfile() {
+    const pr = loadProfile();
+    if ($('profileName')) $('profileName').value = pr.name || '';
+    if ($('profilePhone')) $('profilePhone').value = String(pr.phone || '').replace(/\D/g, '').slice(-10);
+    renderMyRides();
+  }
+
   // --- View Navigation ---
   function switchView(viewName) {
     if (viewName === 'admin') {
@@ -262,9 +296,9 @@
     document.querySelectorAll('.nav-tab, .mob-nav-btn[data-view]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.view === viewName);
     });
-    if (viewName === 'admin' || (viewName === 'rides' && sessionStorage.getItem('driverPin'))) {
-      refreshBookingsAndStats();
-    }
+    if (viewName === 'admin') refreshBookingsAndStats();
+    if (viewName === 'profile') renderProfile();
+    if (viewName === 'rides') prefillFromProfile();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -934,14 +968,20 @@
       });
 
       const created = data.booking;
+      saveProfile(customerName, rawPhone.slice(-10));
+      rememberBooking(created);
       state.bookings.unshift(created);
       state.activeTrackingBookingId = created.id;
       await refreshStats();
       renderLiveTracking();
       renderRouteSummaryAndMap();
       updateBadges();
-      showToast(`Cab Confirmed! Booking #${created.id} · OTP ${created.otp}`, 'success');
+      showToast(`Booking ho gayi! #${created.id} · OTP ${created.otp}. WhatsApp khul raha hai, sirf Send dabana hai.`, 'success');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Free WhatsApp route: opens prefilled chat to +91 8860518404; customer taps Send.
+      // If the browser blocks the popup, the green WhatsApp button above remains as fallback.
+      const waWin = window.open(buildWhatsAppUrl(buildBookingWhatsAppText(created)), '_blank', 'noopener,noreferrer');
+      if (!waWin) showToast('WhatsApp apne aap nahi khula. Upar hare WhatsApp button ko dabao, phir Send karo.', 'info');
     } catch (err) {
       showErr(err.message || 'Could not complete booking. Please try again.');
     } finally {
@@ -958,6 +998,7 @@
       const updated = data.booking;
       const idx = state.bookings.findIndex((b) => b.id === id);
       if (idx >= 0) state.bookings[idx] = updated;
+      if (loadLocalBookings().some((x) => x.id === updated.id)) rememberBooking(updated);
       await refreshStats();
       renderLiveTracking();
       renderMyRides();
@@ -1011,9 +1052,12 @@
   // --- My Rides View ---
   function renderMyRides() {
     const grid = $('myRidesGrid');
-    let list = [...state.bookings];
+    const byId = new Map();
+    loadLocalBookings().forEach((b) => byId.set(b.id, b));
+    state.bookings.forEach((b) => byId.set(b.id, b));
+    let list = [...byId.values()];
     if (state.ridesFilter === 'active') {
-      list = list.filter((b) => ['confirmed', 'driver_arriving', 'arrived', 'in_progress'].includes(b.status));
+      list = list.filter((b) => ['pending', 'confirmed', 'driver_arriving', 'arrived', 'in_progress'].includes(b.status));
     } else if (state.ridesFilter !== 'all') {
       list = list.filter((b) => b.status === state.ridesFilter);
     }
@@ -1021,22 +1065,22 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>No bookings found</h3>
-          <p style="color:var(--text-muted);margin-bottom:16px;">Book an On Time Express cab and track it live right here.</p>
+          <h3>Abhi koi booking nahi hai</h3>
+          <p style="color:var(--text-muted);margin-bottom:16px;">Isi phone se ki gayi booking yahan dikhegi.</p>
           <button type="button" class="btn-primary" id="emptyBookBtn">Book a Cab Now</button>
         </div>
       `;
       $('emptyBookBtn')?.addEventListener('click', () => {
         state.activeTrackingBookingId = null;
         renderLiveTracking();
-        switchView('book');
+        switchView('rides');
       });
       return;
     }
 
     grid.innerHTML = list
       .map((b) => {
-        const isActive = ['confirmed', 'driver_arriving', 'arrived', 'in_progress'].includes(b.status);
+        const isActive = ['pending', 'confirmed', 'driver_arriving', 'arrived', 'in_progress'].includes(b.status);
         return `
           <div class="ride-card">
             <div class="ride-card-head">
@@ -1077,7 +1121,7 @@
       btn.addEventListener('click', () => {
         state.activeTrackingBookingId = btn.dataset.track;
         renderLiveTracking();
-        switchView('book');
+        switchView('rides');
       })
     );
     grid.querySelectorAll('[data-receipt]').forEach((btn) =>
@@ -1088,20 +1132,20 @@
     );
     grid.querySelectorAll('[data-rebook]').forEach((btn) =>
       btn.addEventListener('click', () => {
-        const b = state.bookings.find((x) => x.id === btn.dataset.rebook);
+        const b = state.bookings.find((x) => x.id === btn.dataset.rebook) || loadLocalBookings().find((x) => x.id === btn.dataset.rebook);
         if (!b) return;
         state.activeTrackingBookingId = null;
-        state.tripType = b.tripType;
+        state.tripType = b.tripType || 'local';
         state.tripSubType = b.tripSubType || 'oneway';
-        state.selectedVehicleId = b.vehicleId;
+        if (b.vehicleId) state.selectedVehicleId = b.vehicleId;
         $('pickupInput').value = b.pickup;
         $('dropInput').value = b.drop;
         $('customerName').value = b.customerName;
-        $('customerPhone').value = b.customerPhone.replace(/\D/g, '').slice(-10);
+        $('customerPhone').value = String(b.customerPhone || '').replace(/\D/g, '').slice(-10);
         document.querySelectorAll('.trip-mode-btn').forEach((m) => m.classList.toggle('active', m.dataset.trip === state.tripType));
         renderContextualBar();
         renderLiveTracking();
-        switchView('book');
+        switchView('rides');
         triggerEstimate();
         showToast('Route pre-filled — review and confirm your rebooking!', 'info');
       })
@@ -1109,31 +1153,6 @@
     grid.querySelectorAll('[data-cancel]').forEach((btn) =>
       btn.addEventListener('click', () => updateBookingStatus(btn.dataset.cancel, 'cancelled'))
     );
-  }
-
-  // --- Tariff Table ---
-  function renderTariffTable() {
-    const tbody = $('tariffTableBody');
-    const fleet = state.config?.fleet || [];
-    tbody.innerHTML = fleet
-      .map(
-        (v) => `
-      <tr class="${v.featured ? 'featured-row' : ''}">
-        <td>
-          <strong>${escapeHtml(v.name)}</strong>
-          ${v.featured ? '<span class="fleet-badge" style="margin-left:6px;background:var(--grad-brand);color:#0b162c;">Signature</span>' : ''}
-          <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(v.models)}</div>
-        </td>
-        <td>${v.seats} Seats · ${v.luggage} Bags</td>
-        <td class="tabular">${formatInr(v.localBase)}</td>
-        <td class="tabular">${formatInr(v.localPerKm)}/km</td>
-        <td class="tabular"><strong>${formatInr(v.airportFixed)}</strong></td>
-        <td class="tabular">${formatInr(v.outstationPerKm)}/km</td>
-        <td class="tabular">${formatInr(v.rental8hr80km)}</td>
-      </tr>
-    `
-      )
-      .join('');
   }
 
   // --- Dispatcher / Admin Panel ---
@@ -1249,7 +1268,7 @@
 
   // --- Modals ---
   function openReceiptModal(bookingId) {
-    const b = state.bookings.find((x) => x.id === bookingId);
+    const b = state.bookings.find((x) => x.id === bookingId) || loadLocalBookings().find((x) => x.id === bookingId);
     if (!b) return;
     state.receiptBookingId = bookingId;
 
@@ -1446,9 +1465,9 @@
       setupAutocomplete('dropInput', 'dropMenu');
       renderNearbyCabs();
       renderPromoChips();
-      renderTariffTable();
 
-      await refreshBookingsAndStats();
+      prefillFromProfile();
+      renderProfile();
       await fetchEstimate();
     } catch (err) {
       console.error('Init failed:', err);
@@ -1463,13 +1482,22 @@
 
   $('brandHomeBtn').addEventListener('click', (e) => {
     e.preventDefault();
-    switchView('book');
+    switchView('home');
   });
-
-  $('tariffBookNowBtn').addEventListener('click', () => {
-    state.activeTrackingBookingId = null;
-    renderLiveTracking();
-    switchView('book');
+  $('homeRidesBtn')?.addEventListener('click', () => switchView('rides'));
+  $('profileRidesBtn')?.addEventListener('click', () => switchView('rides'));
+  $('profileSaveBtn')?.addEventListener('click', () => {
+    const name = $('profileName').value.trim();
+    const phone = $('profilePhone').value.replace(/\D/g, '').slice(-10);
+    if (name.length < 2) return showToast('Naam likho', 'error');
+    if (phone.length < 10) return showToast('Sahi 10 digit mobile number likho', 'error');
+    saveProfile(name, phone);
+    $('customerName').value = name;
+    $('customerPhone').value = phone;
+    const msg = $('profileSavedMsg');
+    msg.hidden = false;
+    msg.textContent = `Save ho gaya: ${name} · +91 ${phone}. Booking mein ye apne aap aa jayega.`;
+    showToast('Profile save ho gaya', 'success');
   });
 
   // Language toggle
@@ -1610,8 +1638,7 @@
     $('posterModal').hidden = false;
   };
   $('openPosterBtn').addEventListener('click', openPoster);
-  $('zoomPosterBtn').addEventListener('click', openPoster);
-  $('tariffPosterImg').addEventListener('click', openPoster);
+  $('zoomPosterBtn')?.addEventListener('click', openPoster);
 
   // PWA Install & Service Worker
   let deferredPrompt = null;
