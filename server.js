@@ -113,7 +113,7 @@ const FLEET = [
   }
 ];
 
-const DRIVERS = [
+const SEED_DRIVERS = [
   {
     id: 'drv-1',
     name: 'Ratnesh',
@@ -125,6 +125,18 @@ const DRIVERS = [
     plate: '',
     experience: '',
     photo: 'assets/driver-ratnesh.jpg'
+  },
+  {
+    id: 'drv-2',
+    name: 'Rishi Kumar',
+    phone: '+91 8802807111',
+    rating: 5.0,
+    trips: 0,
+    vehicleId: 'ertiga',
+    vehicleModel: 'Riddhi Shiddhi Cab',
+    plate: '',
+    experience: '',
+    photo: 'assets/rishi.jpg'
   }
 ];
 
@@ -487,12 +499,47 @@ function saveBookings(bookings) {
 
 let bookingsStore = loadBookings();
 
+const DRIVERS_DB_PATH = path.join(DATA_DIR, 'drivers.json');
+function loadDrivers(){
+  try{
+    if(fs.existsSync(DRIVERS_DB_PATH)){
+      const parsed=JSON.parse(fs.readFileSync(DRIVERS_DB_PATH,'utf8'));
+      if(Array.isArray(parsed)&&parsed.length){
+        let changed=false;
+        for(const d of SEED_DRIVERS){
+          const mob=String(d.phone||'').replace(/\D/g,'').slice(-10);
+          if(!parsed.some(x=>String(x.mobile||x.phone||'').replace(/\D/g,'').slice(-10)===mob)){
+            parsed.push({...d,mobile:mob,carNumber:d.plate||'',photo:d.photo.startsWith('/')?d.photo:'/'+d.photo});changed=true;
+          }
+        }
+        if(changed){try{fs.writeFileSync(DRIVERS_DB_PATH,JSON.stringify(parsed,null,2),'utf8');}catch(e){}}
+        return parsed;
+      }
+    }
+  }catch(e){console.error('drivers load',e);}
+  const seed=SEED_DRIVERS.map(d=>({...d,mobile:String(d.phone||'').replace(/\D/g,'').slice(-10),carNumber:d.plate||'',photo:d.photo.startsWith('/')?d.photo:'/'+d.photo}));
+  try{fs.writeFileSync(DRIVERS_DB_PATH,JSON.stringify(seed,null,2),'utf8');}catch(e){}
+  return seed;
+}
+function saveDrivers(){const t=DRIVERS_DB_PATH+'.tmp';fs.writeFileSync(t,JSON.stringify(driversStore,null,2),'utf8');fs.renameSync(t,DRIVERS_DB_PATH);}
+let driversStore=loadDrivers();
+const driverState={}; // id -> {online,lat,lon,at}
+function normMobile(v){return String(v||'').replace(/\D/g,'').slice(-10);}
+function pinOk(req){return req.headers['x-driver-pin']===(process.env.DRIVER_PIN||'8742');}
+function publicDriver(d,full){
+  const st=driverState[d.id]||{};
+  const out={id:d.id,name:d.name,phone:d.phone||('+91 '+d.mobile),mobile:d.mobile,rating:d.rating||5,trips:d.trips||0,vehicleId:d.vehicleId||'ertiga',vehicleModel:d.vehicleModel||'Riddhi Shiddhi Cab',plate:d.carNumber||d.plate||'',carNumber:d.carNumber||d.plate||'',experience:d.experience||'',photo:d.photo||'/assets/driver-ratnesh.jpg',online:!!st.online};
+  if(full) out.location=(st.lat!=null)?{lat:st.lat,lon:st.lon,at:st.at}:null;
+  return out;
+}
+
+
 function pickDriverForVehicle(vehicleId) {
-  const matching = DRIVERS.filter((d) => d.vehicleId === vehicleId);
-  if (matching.length > 0) {
-    return matching[Math.floor(Math.random() * matching.length)];
-  }
-  return DRIVERS[0];
+  const online=driversStore.filter(d=>driverState[d.id]?.online);
+  const pool=online.length?online:driversStore;
+  const matching=pool.filter(d=>d.vehicleId===vehicleId);
+  const chosen=matching.length?matching[Math.floor(Math.random()*matching.length)]:pool[0];
+  return publicDriver(chosen);
 }
 
 function generateBookingId() {
@@ -553,11 +600,12 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
-  '.mp4': 'video/mp4'
+  '.mp4': 'video/mp4',
+  '.mp3': 'audio/mpeg'
 };
 
 function serveStatic(req, res, pathname) {
-  let relPath = pathname === '/' ? '/index.html' : pathname === '/driver' ? '/driver.html' : pathname;
+  let relPath = pathname === '/' ? '/index.html' : pathname === '/driver' ? '/driver.html' : pathname === '/admin' ? '/admin.html' : pathname;
   // Prevent directory traversal
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(PUBLIC_DIR, safePath);
@@ -619,7 +667,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         brand: BRAND_CONFIG,
         fleet: FLEET,
-        drivers: DRIVERS,
+        drivers: driversStore.map(d=>publicDriver(d)),
         locations: LOCATIONS,
         popularRoutes: POPULAR_ROUTES,
         promos: Object.values(PROMO_CODES)
@@ -823,7 +871,7 @@ const server = http.createServer(async (req, res) => {
           bookingsStore[idx].status = body.status;
         }
         if (body.driverId) {
-          const foundDriver = DRIVERS.find((d) => d.id === body.driverId);
+          const foundDriverRaw = driversStore.find((d) => d.id === body.driverId); const foundDriver = foundDriverRaw ? publicDriver(foundDriverRaw) : null;
           if (foundDriver) {
             bookingsStore[idx].driver = foundDriver;
             bookingsStore[idx].vehicleModel = foundDriver.vehicleModel;
@@ -844,13 +892,97 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/driver-location' && req.method === 'POST') {
-      if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
+      if (!pinOk(req)) return sendJson(res, 401, { error: 'Driver PIN required' });
       const body = await parseBody(req);
-      global.__driverLoc = { lat: Number(body.lat), lon: Number(body.lon), at: Date.now() };
+      const loc={ lat: Number(body.lat), lon: Number(body.lon), at: Date.now() };
+      global.__driverLoc = loc;
+      const did=body.driverId||driversStore[0]?.id;
+      if(did) driverState[did]={...(driverState[did]||{}),online:true,...loc};
       return sendJson(res, 200, { ok: true });
     }
     if (pathname === '/api/driver-location' && req.method === 'GET') {
-      const bid=new URL(req.url,'http://x').searchParams.get('booking'); const ok=bid&&bookingsStore.some(b=>b.id===bid&&['confirmed','driver_arriving','arrived','in_progress'].includes(b.status)); return sendJson(res, 200, { location: ok?(global.__driverLoc||null):null });
+      const bid=parsedUrl.searchParams.get('booking');
+      const bk=bid?bookingsStore.find(b=>b.id===bid&&['confirmed','driver_arriving','arrived','in_progress'].includes(b.status)):null;
+      if(!bk) return sendJson(res,200,{location:null});
+      const st=bk.driver?.id?driverState[bk.driver.id]:null;
+      const loc=(st&&st.lat!=null)?{lat:st.lat,lon:st.lon,at:st.at}:(global.__driverLoc||null);
+      return sendJson(res, 200, { location: loc });
+    }
+    // --- Multi-driver + Admin ---
+    if (pathname === '/api/driver-login' && req.method === 'POST') {
+      const body=await parseBody(req);
+      if(String(body.pin||'')!==(process.env.DRIVER_PIN||'8742')) return sendJson(res,401,{error:'PIN galat hai'});
+      const mob=normMobile(body.mobile);
+      const d=driversStore.find(x=>normMobile(x.mobile||x.phone)===mob);
+      if(!d) return sendJson(res,404,{error:'Ye number driver list mein nahi hai. Admin se number judwao.'});
+      return sendJson(res,200,{driver:publicDriver(d,true)});
+    }
+    if (pathname === '/api/driver-presence' && req.method === 'POST') {
+      if(!pinOk(req)) return sendJson(res,401,{error:'Driver PIN required'});
+      const body=await parseBody(req);
+      const d=driversStore.find(x=>x.id===body.driverId)||driversStore[0];
+      if(!d) return sendJson(res,404,{error:'Driver not found'});
+      const prev=driverState[d.id]||{};
+      driverState[d.id]={...prev,online:body.online!==undefined?!!body.online:prev.online,at:Date.now(),
+        ...(body.lat!=null&&body.lon!=null?{lat:Number(body.lat),lon:Number(body.lon)}:{})};
+      if(body.lat!=null) global.__driverLoc={lat:Number(body.lat),lon:Number(body.lon),at:Date.now()};
+      return sendJson(res,200,{ok:true,driver:publicDriver(d,true)});
+    }
+    if (pathname === '/api/drivers' && req.method === 'GET') {
+      if(!pinOk(req)) return sendJson(res,401,{error:'PIN required'});
+      const list=driversStore.map(d=>{
+        const mine=bookingsStore.filter(b=>b.driver?.id===d.id);
+        const done=mine.filter(b=>b.status==='completed');
+        const earn=done.reduce((s2,b)=>s2+(b.fare?.total||0),0);
+        return {...publicDriver(d,true),totalBookings:mine.length,completedTrips:done.length,earnings:earn,commission:Math.round(earn*0.10),driverShare:earn-Math.round(earn*0.10)};
+      });
+      return sendJson(res,200,{drivers:list});
+    }
+    if (pathname === '/api/drivers' && req.method === 'POST') {
+      if(!pinOk(req)) return sendJson(res,401,{error:'PIN required'});
+      const body=await parseBody(req);
+      const name=String(body.name||'').trim(); const mob=normMobile(body.mobile);
+      if(name.length<2) return sendJson(res,400,{error:'Driver ka naam daalo'});
+      if(mob.length!==10) return sendJson(res,400,{error:'10 digit mobile number daalo'});
+      if(driversStore.some(d=>normMobile(d.mobile||d.phone)===mob)) return sendJson(res,409,{error:'Ye number pehle se driver list mein hai'});
+      const photo=String(body.photo||'').trim();
+      const d={id:'drv-'+Date.now().toString(36),name,mobile:mob,phone:'+91 '+mob,rating:5,trips:0,
+        vehicleId:['hatchback','sedan','ertiga','innova'].includes(body.vehicleId)?body.vehicleId:'ertiga',
+        vehicleModel:String(body.vehicleModel||'Riddhi Shiddhi Cab').trim().slice(0,60),
+        carNumber:String(body.carNumber||body.plate||'').trim().toUpperCase().slice(0,20),
+        plate:String(body.carNumber||body.plate||'').trim().toUpperCase().slice(0,20),
+        experience:'',photo:/^(https?:\/\/|\/)/.test(photo)?photo:'/assets/driver-ratnesh.jpg'};
+      driversStore.push(d); saveDrivers();
+      return sendJson(res,201,{driver:publicDriver(d,true)});
+    }
+    const drvMatch=pathname.match(/^\/api\/drivers\/([A-Za-z0-9-]+)$/);
+    if (drvMatch && req.method === 'PATCH') {
+      if(!pinOk(req)) return sendJson(res,401,{error:'PIN required'});
+      const d=driversStore.find(x=>x.id===drvMatch[1]);
+      if(!d) return sendJson(res,404,{error:'Driver not found'});
+      const body=await parseBody(req);
+      if(body.name) d.name=String(body.name).trim().slice(0,60);
+      if(body.mobile){const m=normMobile(body.mobile); if(m.length===10){d.mobile=m;d.phone='+91 '+m;}}
+      if(body.carNumber!==undefined){d.carNumber=String(body.carNumber).trim().toUpperCase().slice(0,20);d.plate=d.carNumber;}
+      if(body.vehicleModel) d.vehicleModel=String(body.vehicleModel).trim().slice(0,60);
+      if(body.photo&&/^(https?:\/\/|\/)/.test(String(body.photo).trim())) d.photo=String(body.photo).trim();
+      saveDrivers();
+      return sendJson(res,200,{driver:publicDriver(d,true)});
+    }
+    if (pathname === '/api/admin-stats' && req.method === 'GET') {
+      if(!pinOk(req)) return sendJson(res,401,{error:'PIN required'});
+      const today=new Date().toISOString().slice(0,10);
+      const todays=bookingsStore.filter(b=>String(b.createdAt||'').slice(0,10)===today);
+      const earnOf=list=>list.filter(b=>b.status!=='cancelled').reduce((s2,b)=>s2+(b.fare?.total||0),0);
+      const todayEarn=earnOf(todays); const totalEarn=earnOf(bookingsStore);
+      return sendJson(res,200,{
+        todayBookings:todays.length,todayEarnings:todayEarn,todayCommission:Math.round(todayEarn*0.10),
+        totalBookings:bookingsStore.length,totalEarnings:totalEarn,totalCommission:Math.round(totalEarn*0.10),
+        commissionPercent:10,
+        driversOnline:driversStore.filter(d=>driverState[d.id]?.online).length,driversTotal:driversStore.length,
+        activeRides:bookingsStore.filter(b=>['confirmed','driver_arriving','arrived','in_progress'].includes(b.status)).length,
+        pendingBookings:bookingsStore.filter(b=>b.status==='pending').length
+      });
     }
     if (pathname === '/api/stats' && req.method === 'GET') {
       if (req.headers['x-driver-pin'] !== (process.env.DRIVER_PIN || '8742')) return sendJson(res, 401, { error: 'Driver PIN required' });
