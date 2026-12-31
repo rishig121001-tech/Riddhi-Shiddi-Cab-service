@@ -1588,13 +1588,18 @@
     if (isIOS) return 'Neeche Share button dabao, phir "Add to Home Screen" dabao';
     return 'Chrome mein kholo, 3 dot ⋮ dabao, phir "Install app" dabao';
   };
+  const lsFlag = (k) => { try { return localStorage.getItem(k) === '1'; } catch (err) { return false; } };
+  const setLsFlag = (k) => { try { localStorage.setItem(k, '1'); } catch (err) {} };
+  // Purana session wala band bhi permanent kar do
+  try { if (sessionStorage.getItem('rsInstallDismissed') === '1') setLsFlag('rsInstallDismissed'); } catch (err) {}
+  if (isStandaloneApp()) setLsFlag('rsCustomerAppInstalled');
   const refreshInstallBanner = () => {
     if (!installBanner) return;
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem('rsInstallDismissed') === '1'; } catch (err) {}
-    if (isStandaloneApp() || dismissed) {
+    const dismissed = lsFlag('rsInstallDismissed');
+    const installed = lsFlag('rsCustomerAppInstalled');
+    if (isStandaloneApp() || dismissed || installed) {
       installBanner.hidden = true;
-      if (isStandaloneApp()) $('installAppBtn').style.display = 'none';
+      if (isStandaloneApp() || installed) $('installAppBtn').style.display = 'none';
       return;
     }
     installBanner.hidden = false;
@@ -1617,6 +1622,7 @@
     refreshInstallBanner();
   });
   window.addEventListener('appinstalled', () => {
+    setLsFlag('rsCustomerAppInstalled');
     deferredPrompt = null;
     window.__deferredInstallPrompt = null;
     refreshInstallBanner();
@@ -1635,7 +1641,9 @@
     promptEvent.prompt();
     const choice = await promptEvent.userChoice.catch(() => null);
     if (choice && choice.outcome === 'accepted') {
+      setLsFlag('rsCustomerAppInstalled');
       if (installBanner) installBanner.hidden = true;
+      $('installAppBtn').style.display = 'none';
     } else {
       refreshInstallBanner();
     }
@@ -1643,7 +1651,7 @@
   };
   $('homeInstallBtn')?.addEventListener('click', promptInstall);
   $('homeInstallClose')?.addEventListener('click', () => {
-    try { sessionStorage.setItem('rsInstallDismissed', '1'); } catch (err) {}
+    setLsFlag('rsInstallDismissed'); // ✕ = permanent band, dobara nahi dikhega
     if (installBanner) installBanner.hidden = true;
   });
   $('installAppBtn').addEventListener('click', () => {
@@ -1651,6 +1659,12 @@
     $('installModal').hidden = false;
   });
   $('triggerNativeInstallBtn').addEventListener('click', promptInstall);
+  // Browser tab mein khula ho par app pehle se installed hai to banner hata do
+  if (navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then((apps) => {
+      if (apps && apps.length) { setLsFlag('rsCustomerAppInstalled'); refreshInstallBanner(); }
+    }).catch(() => {});
+  }
   // Show banner right away (instruction text), upgrade to one-tap when prompt arrives.
   refreshInstallBanner();
 

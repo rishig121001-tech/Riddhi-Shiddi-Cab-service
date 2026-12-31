@@ -22,5 +22,12 @@
       "purpose": "any"
     }
   ],
-  "id": "/driver"
+  "id": "/driver",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://riddhi-shiddi-cab-service.onrender.com/manifest-driver.json"
+    }
+  ],
+  "prefer_related_applications": false
 }

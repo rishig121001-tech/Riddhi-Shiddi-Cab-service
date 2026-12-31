@@ -22,5 +22,12 @@
     }
   ],
   "id": "/",
-  "scope": "/"
+  "scope": "/",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://riddhi-shiddi-cab-service.onrender.com/manifest.json"
+    }
+  ],
+  "prefer_related_applications": false
 }
