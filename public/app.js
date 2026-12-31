@@ -253,6 +253,176 @@
     localStorage.setItem('rsMyBookings', JSON.stringify(list.slice(0, 50)));
     localStorage.setItem('lastBookingId', b.id);
   }
+
+  // --- Customer notifications (v18): permission + poll own booking + banner/sound/vibrate ---
+  const NOTIFY_MSGS = {
+    confirmed: (b) => ['✅ Driver ne booking accept kar li!', `${b.driver?.name || 'Driver'} aa raha hai. OTP ${b.otp || ''} driver ko batana hai.`],
+    driver_arriving: (b) => ['🚖 Driver raaste mein hai', `${b.driver?.name || 'Driver'} pickup ki taraf aa raha hai. Taiyaar raho.`],
+    arrived: (b) => ['📍 Driver pickup par pahunch gaya', `${b.driver?.name || 'Driver'} bahar intezaar kar raha hai. OTP ${b.otp || ''} batao.`],
+    in_progress: () => ['▶️ Ride shuru ho gayi', 'Safar shuru! Driver ki live location app mein dekh sakte ho.'],
+    completed: (b) => ['🏁 Ride poori ho gayi', `Dhanyavaad! Kiraya ${formatInr(b.fare?.total || 0)} hai.`],
+    cancelled: () => ['❌ Booking cancel ho gayi', 'Driver ne booking nahi li. Dobara book karo ya call karo: +91 9810248288']
+  };
+  let custAudioCtx = null;
+  function unlockCustAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!custAudioCtx) custAudioCtx = new AC();
+      if (custAudioCtx.state === 'suspended') custAudioCtx.resume();
+    } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlockCustAudio);
+  function playCustDing(bad) {
+    try {
+      unlockCustAudio();
+      if (!custAudioCtx) return;
+      const notes = bad ? [392, 311] : [880, 1175, 1568];
+      notes.forEach((freq, i) => {
+        const o = custAudioCtx.createOscillator();
+        const g = custAudioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        const t0 = custAudioCtx.currentTime + i * 0.18;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+        o.connect(g); g.connect(custAudioCtx.destination);
+        o.start(t0); o.stop(t0 + 0.5);
+      });
+    } catch (e) {}
+  }
+  function notifySeenMap() {
+    try { return JSON.parse(localStorage.getItem('rsNotifySeen') || '{}'); } catch { return {}; }
+  }
+  function setNotifySeen(id, status) {
+    const m = notifySeenMap(); m[id] = status;
+    const keys = Object.keys(m);
+    if (keys.length > 50) keys.slice(0, keys.length - 50).forEach((k) => delete m[k]);
+    try { localStorage.setItem('rsNotifySeen', JSON.stringify(m)); } catch (e) {}
+  }
+  let custBannerTimer = null;
+  function showCustBanner(title, body, bad) {
+    const el = $('custNotifyBanner');
+    if (!el) return;
+    $('custNotifyTitle').textContent = title;
+    $('custNotifyBody').textContent = body;
+    el.classList.toggle('bad', !!bad);
+    el.hidden = false;
+    clearTimeout(custBannerTimer);
+    custBannerTimer = setTimeout(() => { el.hidden = true; }, 15000);
+  }
+  async function fireCustomerNotification(booking) {
+    const maker = NOTIFY_MSGS[booking.status];
+    if (!maker) return;
+    const [title, body] = maker(booking);
+    const bad = booking.status === 'cancelled';
+    showCustBanner(title, body, bad);
+    playCustDing(bad);
+    try { if (navigator.vibrate) navigator.vibrate(bad ? [400, 150, 400] : [300, 120, 300, 120, 500]); } catch (e) {}
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const opts = { body, icon: '/icon-192.png', badge: '/icon-192.png', tag: `rs-${booking.id}-${booking.status}`, renotify: true, vibrate: [300, 120, 300] };
+      try {
+        const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.getRegistration() : null;
+        if (reg && reg.showNotification) await reg.showNotification(title, opts);
+        else new Notification(title, opts);
+      } catch (e) { try { new Notification(title, opts); } catch (e2) {} }
+    }
+  }
+  function refreshNotifyButtons() {
+    const supported = 'Notification' in window;
+    const perm = supported ? Notification.permission : 'unsupported';
+    const dismissed = (() => { try { return localStorage.getItem('rsNotifyDismissed') === '1'; } catch { return false; } })();
+    const home = $('homeNotifyBanner');
+    if (home) home.hidden = !supported || perm === 'granted' || dismissed;
+    if ($('homeNotifySub') && perm === 'denied') $('homeNotifySub').textContent = 'Notification band hai. Phone ki Settings mein is app ki notification chalu karo.';
+    const pb = $('profileNotifyBtn');
+    if (pb) {
+      if (!supported) { pb.textContent = '🔔 Is phone mein notification nahi chalegi'; pb.disabled = true; }
+      else if (perm === 'granted') { pb.textContent = '✅ Booking Notification Chalu Hai'; pb.classList.add('on'); }
+      else if (perm === 'denied') { pb.textContent = '🔔 Notification Band Hai — Settings Se Chalu Karo'; pb.classList.remove('on'); }
+      else { pb.textContent = '🔔 Booking Notification Chalu Karo'; pb.classList.remove('on'); }
+    }
+  }
+  async function requestCustomerNotification() {
+    unlockCustAudio();
+    if (!('Notification' in window)) { showToast('Is phone mein notification nahi chalegi.', 'error'); return; }
+    if (Notification.permission === 'granted') {
+      showToast('Notification pehle se chalu hai ✅', 'success');
+      playCustDing(false);
+      refreshNotifyButtons();
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      showToast('Notification band hai. Phone ki Settings mein jaakar is app ki notification chalu karo.', 'error');
+      refreshNotifyButtons();
+      return;
+    }
+    try {
+      const perm = await Notification.requestPermission();
+      try { localStorage.removeItem('rsNotifyDismissed'); } catch (e) {}
+      if (perm === 'granted') {
+        showToast('Notification chalu ho gaya ✅ Driver accept karega to khabar milegi.', 'success');
+        playCustDing(false);
+        try { if (navigator.vibrate) navigator.vibrate(200); } catch (e) {}
+      } else {
+        showToast('Notification chalu nahi hua. Booking ki khabar app ke andar dikhegi.', 'info');
+      }
+    } catch (e) {
+      showToast('Notification chalu nahi ho paya.', 'error');
+    }
+    refreshNotifyButtons();
+  }
+  let custPollBusy = false;
+  async function pollCustomerBookings() {
+    if (custPollBusy) return;
+    const seen = notifySeenMap();
+    const mine = loadLocalBookings().filter((b) => b && b.id &&
+      (!['completed', 'cancelled'].includes(b.status) || (seen[b.id] && seen[b.id] !== b.status) || (!seen[b.id] && ['completed', 'cancelled'].includes(b.status) && b.id === localStorage.getItem('lastBookingId')))).slice(0, 3);
+    if (!mine.length) return;
+    custPollBusy = true;
+    try {
+      for (const local of mine) {
+        try {
+          const data = await api(`/api/bookings/${encodeURIComponent(local.id)}`);
+          const fresh = data.booking;
+          if (!fresh || !fresh.status) continue;
+          const prev = seen[fresh.id] || local.status || 'pending';
+          if (fresh.status !== prev) {
+            setNotifySeen(fresh.id, fresh.status);
+            rememberBooking(fresh);
+            const idx = state.bookings.findIndex((x) => x.id === fresh.id);
+            if (idx >= 0) state.bookings[idx] = fresh; else state.bookings.unshift(fresh);
+            state.activeTrackingBookingId = fresh.id;
+            renderLiveTracking(); renderMyRides(); updateBadges();
+            if (NOTIFY_MSGS[fresh.status]) await fireCustomerNotification(fresh);
+          } else if (!seen[fresh.id]) {
+            setNotifySeen(fresh.id, fresh.status);
+          }
+        } catch (e) { /* booking server par nahi mili to chup raho */ }
+      }
+    } finally { custPollBusy = false; }
+  }
+  function startCustomerNotifications() {
+    refreshNotifyButtons();
+    $('homeNotifyBtn')?.addEventListener('click', requestCustomerNotification);
+    $('profileNotifyBtn')?.addEventListener('click', requestCustomerNotification);
+    $('homeNotifyClose')?.addEventListener('click', () => {
+      try { localStorage.setItem('rsNotifyDismissed', '1'); } catch (e) {}
+      refreshNotifyButtons();
+    });
+    $('custNotifyClose')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if ($('custNotifyBanner')) $('custNotifyBanner').hidden = true;
+    });
+    $('custNotifyBanner')?.addEventListener('click', () => {
+      if ($('custNotifyBanner')) $('custNotifyBanner').hidden = true;
+      switchView('rides');
+    });
+    pollCustomerBookings();
+    setInterval(pollCustomerBookings, 8000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) pollCustomerBookings(); });
+  }
+
   function prefillFromProfile() {
     const pr = loadProfile();
     if (pr.name && !$('customerName').value) $('customerName').value = pr.name;
@@ -983,6 +1153,10 @@
       const created = data.booking;
       saveProfile(customerName, rawPhone.slice(-10));
       rememberBooking(created);
+      setNotifySeen(created.id, created.status || 'pending');
+      try { localStorage.removeItem('rsNotifyDismissed'); } catch (e) {}
+      refreshNotifyButtons();
+      setTimeout(pollCustomerBookings, 3000);
       state.bookings.unshift(created);
       state.activeTrackingBookingId = created.id;
       await refreshStats();
@@ -1398,6 +1572,7 @@
 
       prefillFromProfile();
       renderProfile();
+      startCustomerNotifications();
       await fetchEstimate();
     } catch (err) {
       console.error('Init failed:', err);

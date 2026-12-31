@@ -35,6 +35,12 @@ input:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
 .switch.greenOn.on{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 0 18px rgba(34,197,94,.6)}
 .switch span.lbl{position:absolute;top:13px;font-weight:900;font-size:12px}
 .switch .onLbl{left:12px}.switch .offLbl{right:10px}
+.switch.big{width:138px;height:58px}
+.switch.big .knob{width:48px;height:48px;top:5px;left:5px}
+.switch.big.on .knob{left:85px}
+.switch.big span.lbl{top:20px;font-size:14px}
+.switch.big .onLbl{left:20px}.switch.big .offLbl{right:16px}
+.dutyCard{flex:1.25;text-align:left}
 /* stats */
 .stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin:12px 0}
 .stat{background:linear-gradient(150deg,rgba(23,52,110,.92),rgba(8,25,61,.96));border:1px solid rgba(96,145,255,.28);border-radius:18px;padding:13px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
@@ -93,15 +99,14 @@ a{color:#4ade80;font-weight:700;text-decoration:none}
 <div class="card glow" id="login"><p style="font-weight:800;font-size:19px;margin:0 0 6px">Driver Login</p><p class="small" style="margin:0 0 10px">Apna mobile number aur PIN daalo. Naam, photo apne aap aa jayega.</p><input id="mobile" type="tel" inputmode="numeric" placeholder="Mobile number (10 digit)"><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button onclick="login()">Login Karo →</button></div>
 <div id="alarmBanner"><div style="font-size:25px;font-weight:900">🚖🔔 NAYI BOOKING AAYI!</div><div id="alarmText" style="margin:9px 0;font-size:16px"></div><button onclick="stopAlarm(true)">🔕 Sound Band Karo</button></div>
 <div id="main" style="display:none">
-<div class="card hero" id="secHome"><div class="profile"><img id="dPhoto" src="/assets/driver-ratnesh.jpg" alt="Driver photo"><div style="min-width:0"><div id="dName" class="pname">Driver</div><span class="pill" id="dCar">🚘 Riddhi Shiddhi Cab</span><div id="dMobile" class="small"></div><div id="dOnlineTxt" style="font-weight:800;color:#4ade80;font-size:13.5px">🟢 Online</div></div>
-<div class="onlineBox"><div class="lbl2" id="onlineLbl">ONLINE</div><button id="onlineSwitch" class="switch on" onclick="toggleOnline()" aria-label="Online Offline"><span class="knob"></span></button></div></div></div>
+<div class="card hero" id="secHome"><div class="profile"><img id="dPhoto" src="/assets/driver-ratnesh.jpg" alt="Driver photo"><div style="min-width:0"><div id="dName" class="pname">Driver</div><span class="pill" id="dCar">🚘 Riddhi Shiddhi Cab</span><div id="dMobile" class="small"></div></div></div></div>
 <div class="stats" id="secEarn">
 <div class="stat"><div class="t">Aaj ki Kamai</div><b id="earn">₹0</b><div class="small">Poori hui ride se</div></div>
 <div class="stat"><span class="ic">🛞</span><b id="statTrips">0</b><div class="t">Trips</div></div>
-<div class="stat"><span class="ic">🕐</span><b id="statTime" style="font-size:21px">0 min</b><div class="t">Online Time</div></div>
+<div class="stat"><span class="ic">🕐</span><b id="statTime" style="font-size:21px">0 min</b><div class="t">Duty Time</div></div>
 </div>
 <div class="liveRow">
-<div class="card liveCard" style="margin:0"><div style="font-weight:800;font-size:17px">📍 Live Location</div><div style="height:11px"></div><button id="liveSwitch" class="switch greenOn" onclick="toggleLive()" aria-label="Live Location ON OFF"><span class="lbl onLbl">ON</span><span class="lbl offLbl">OFF</span><span class="knob"></span></button></div>
+<div class="card dutyCard" style="margin:0"><div style="font-weight:900;font-size:17px">🚖 Duty + Live</div><div style="height:11px"></div><button id="dutySwitch" role="switch" aria-checked="false" class="switch big greenOn" onclick="toggleDuty()" aria-label="Duty aur Live Location ON OFF"><span class="lbl onLbl">ON</span><span class="lbl offLbl">OFF</span><span class="knob"></span></button></div>
 <div class="mapThumb" onclick="openMap()"><span class="mapPin"></span><span class="mapLbl">📍 Faridabad ↔ Greater Noida<br>Map dekho →</span></div>
 </div>
 <div class="secTitle">Booking Voice <span>Nayi booking alert</span></div>
@@ -148,15 +153,19 @@ if(mobile.replace(/\D/g,'').length<10){alert('Mobile number 10 digit ka daalo');
 const r=await fetch('/api/driver-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mobile,pin:PIN})});
 const d=await r.json().catch(()=>({}));
 if(!r.ok){alert(d.error||'Login nahi hua');return;}
-ME=d.driver;loginAt=Date.now();paintOnline();paintOnlineTime();localStorage.setItem('rsDriverMobile',mobile);
+ME=d.driver;loginAt=Date.now();paintOnlineTime();localStorage.setItem('rsDriverMobile',mobile);
 document.getElementById('dPhoto').src=ME.photo||'/assets/driver-ratnesh.jpg';
 document.getElementById('dName').textContent=ME.name;
 document.getElementById('dMobile').textContent='📞 +91 '+(ME.mobile||mobile);
 document.getElementById('dCar').textContent='🚘 '+(ME.vehicleModel||'Riddhi Shiddhi Cab')+(ME.carNumber?' · '+ME.carNumber:' · Gaadi number abhi nahi dala');
 document.getElementById('login').style.display='none';document.getElementById('main').style.display='block';
-if('Notification' in window)Notification.requestPermission();presence();load();setInterval(load,5000);setInterval(()=>presence(),30000);}
-let online=true;let loginAt=Date.now();function paintOnline(){const sw=document.getElementById('onlineSwitch');if(sw)sw.classList.toggle('on',online);const l=document.getElementById('onlineLbl');if(l)l.textContent=online?'ONLINE':'OFFLINE';const t=document.getElementById('dOnlineTxt');if(t){t.textContent=online?'🟢 Online — booking milegi':'🔴 Offline';t.style.color=online?'#4ade80':'#f87171';}}
-function toggleOnline(){unlockAudio();online=!online;paintOnline();if(!online)stopAlarm(true);presence();}
+if('Notification' in window)Notification.requestPermission();setDuty(true);load();setInterval(load,5000);setInterval(()=>presence(),30000);}
+let online=false;let loginAt=Date.now();
+function paintDuty(){const sw=document.getElementById('dutySwitch');if(sw){sw.classList.toggle('on',online);sw.setAttribute('aria-checked',online?'true':'false');}}
+function toggleDuty(){unlockAudio();setDuty(!online);}
+function setDuty(on){online=!!on;liveOn=online;paintDuty();
+if(online){presence();startLive();}
+else{stopAlarm(true);stopLive();presence({lat:null,lon:null});}}
 function paintOnlineTime(){const el=document.getElementById('statTime');if(!el)return;const m=Math.floor((Date.now()-loginAt)/60000);el.textContent=m<60?m+' min':Math.floor(m/60)+'.'+Math.round((m%60)/6)+' hrs';}
 async function setStatus(id,st){alarming.delete(id);silenced.add(id);if(!alarming.size)stopAlarm(false);await fetch('/api/bookings/'+id+'/status',{method:'PATCH',headers:{'Content-Type':'application/json','x-driver-pin':PIN},body:JSON.stringify({status:st,driverId:ME?.id})});load();}
 async function load(){paintOnlineTime();const r=await fetch('/api/bookings',{headers:{'x-driver-pin':PIN}});const d=await r.json();const el=document.getElementById('list');
@@ -168,7 +177,7 @@ document.getElementById('earn').textContent='₹'+todayEarn;
 document.getElementById('statTrips').textContent=done.length;
 document.getElementById('walletAmt').textContent='₹'+Math.round(totalEarn*0.9);
 document.getElementById('walletSub').textContent='Kul kamai ₹'+totalEarn+' · Malik ka 10% hissa ₹'+Math.round(totalEarn*0.1)+' katkar tumhara hissa';
-if(!d.bookings.length){el.innerHTML='<div class="card" style="text-align:center;padding:26px 16px"><div style="font-size:44px">🚖</div><div style="font-weight:800;font-size:18px;margin:6px 0">Abhi koi booking nahi hai</div><div class="small">Online raho, nayi booking aate hi siren + voice bajegi.</div></div>';return;}
+if(!d.bookings.length){el.innerHTML='<div class="card" style="text-align:center;padding:26px 16px"><div style="font-size:44px">🚖</div><div style="font-weight:800;font-size:18px;margin:6px 0">Abhi koi booking nahi hai</div><div class="small">Duty ON rakho, nayi booking aate hi siren + voice bajegi.</div></div>';return;}
 d.bookings.filter(b=>b.status==='pending'&&!seen.has(b.id)).forEach(b=>{seen.add(b.id);startAlarm(b);});
 const pendIds=new Set(d.bookings.filter(b=>b.status==='pending').map(b=>b.id));[...alarming].forEach(id=>{if(!pendIds.has(id))alarming.delete(id);});if(!alarming.size&&(alarmTimer||vibTimer||alarmAudio))stopAlarm(false);
 const stTxt={pending:'NEW BOOKING',confirmed:'CONFIRMED',in_progress:'RIDE CHAL RAHI HAI',completed:'POORI HO GAYI ✓',cancelled:'CANCEL'};
@@ -188,18 +197,17 @@ ${b.status==='in_progress'?`<button class="green" onclick="setStatus('${b.id}','
 </div>`).join('');
 window._bookings=d.bookings;}
 function goSec(id,btn){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.bnav button').forEach(x=>x.classList.remove('act'));if(btn)btn.classList.add('act');}
-function openMap(){if(lastP)window.open('https://maps.google.com/?q='+lastP.coords.latitude+','+lastP.coords.longitude,'_blank');else alert('Pehle Live Location ON karo, phir map khulega.');}
+function openMap(){if(lastP)window.open('https://maps.google.com/?q='+lastP.coords.latitude+','+lastP.coords.longitude,'_blank');else alert('Pehle Duty ON karo, phir map khulega.');}
 function findB(id){return (window._bookings||[]).find(b=>b.id===id)||{};}
 async function waMsg(id){const b=findB(id);const phone=String(b.customerPhone||'').replace(/\D/g,'');let loc='';try{const lr=await fetch('/api/driver-location?booking='+id);const ld=await lr.json();if(ld.location)loc=' Driver live location: https://maps.google.com/?q='+ld.location.lat+','+ld.location.lon;}catch(e){}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('Namaste '+(b.customerName||'')+', aapki Riddhi Shiddhi Cab booking confirm ho gayi hai. Driver '+(ME?.name||'Ratnesh')+' aa raha hai. Booking: '+id+loc),'_blank');}
 async function accept(id){const b=findB(id);const phone=String(b.customerPhone||'').replace(/\D/g,'');alarming.delete(id);silenced.add(id);if(!alarming.size)stopAlarm(false);await fetch('/api/bookings/'+id+'/status',{method:'PATCH',headers:{'Content-Type':'application/json','x-driver-pin':PIN},body:JSON.stringify({status:'confirmed',driverId:ME?.id})});load();let loc='';try{const lr=await fetch('/api/driver-location?booking='+id);const ld=await lr.json();if(ld.location)loc=' Driver live location: https://maps.google.com/?q='+ld.location.lat+','+ld.location.lon;}catch(e){}const msg=encodeURIComponent('Namaste '+(b.customerName||'')+', aapki Riddhi Shiddhi Cab booking accept ho gayi hai. Driver '+(ME?.name||'Ratnesh')+' aa raha hai. Booking: '+id+loc);window.open('https://wa.me/'+phone+'?text='+msg,'_blank');}
-let liveOn=false,watchId=null,liveTimer=null,lastP=null;
-function sendLoc(p){lastP=p;fetch('/api/driver-location',{method:'POST',headers:{'Content-Type':'application/json','x-driver-pin':PIN},body:JSON.stringify({driverId:ME?.id,lat:p.coords.latitude,lon:p.coords.longitude})});presence({lat:p.coords.latitude,lon:p.coords.longitude});}
-function toggleLive(){unlockAudio();const sw=document.getElementById('liveSwitch'),txt={set textContent(v){}};
-if(liveOn){liveOn=false;sw.classList.remove('on');if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;if(liveTimer)clearInterval(liveTimer);liveTimer=null;return;}
-liveOn=true;sw.classList.add('on');
-if(!navigator.geolocation){return;}
-watchId=navigator.geolocation.watchPosition(p=>{sendLoc(p);},e=>{alert('Location permission do, tab Live ON hoga.');},{enableHighAccuracy:true});
+let liveOn=false,watchId=null,liveTimer=null,lastP=null,gpsErrShown=false;
+function sendLoc(p){if(!online)return;lastP=p;fetch('/api/driver-location',{method:'POST',headers:{'Content-Type':'application/json','x-driver-pin':PIN},body:JSON.stringify({driverId:ME?.id,lat:p.coords.latitude,lon:p.coords.longitude})});presence({lat:p.coords.latitude,lon:p.coords.longitude});}
+function stopLive(){liveOn=false;if(watchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);watchId=null;if(liveTimer)clearInterval(liveTimer);liveTimer=null;lastP=null;}
+function startLive(){stopLive();liveOn=true;gpsErrShown=false;
+if(!navigator.geolocation){alert('Is phone mein GPS nahi hai, location nahi jayegi.');return;}
+watchId=navigator.geolocation.watchPosition(p=>{sendLoc(p);},e=>{if(!gpsErrShown){gpsErrShown=true;alert('Location permission do, tabhi Duty ON par live location jayegi.');}},{enableHighAccuracy:true});
 liveTimer=setInterval(()=>{if(lastP)sendLoc(lastP);},20000);}
 </script><script>(function(){var dp=null,ib=document.getElementById('driverInstallBanner');function g(k){try{return localStorage.getItem(k)==='1'}catch(e){return false}}function s(k){try{localStorage.setItem(k,'1')}catch(e){}}var DIS='rsDriverInstallDismissed',INS='rsDriverAppInstalled';function hide(){if(ib)ib.style.display='none';}function show(){if(ib&&!g(DIS)&&!g(INS))ib.style.display='';}var standalone=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;if(standalone){s(INS);hide();}else if(g(DIS)||g(INS)){hide();}else{show();}if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length){s(INS);hide();}}).catch(function(){});}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!standalone)show();});window.addEventListener('appinstalled',function(){s(INS);hide();});var cb=document.getElementById('driverInstallClose');if(cb)cb.onclick=function(){s(DIS);hide();};var btn=document.getElementById('installBtn');if(btn)btn.onclick=async function(){if(dp){dp.prompt();var c=await dp.userChoice.catch(function(){return null});dp=null;if(c&&c.outcome==='accepted'){s(INS);hide();}}else{alert('Chrome mein kholo, upar 3 dot dabao, phir "Install app" dabao. Install ho gaya hai to upar ✕ dabao, banner phir nahi dikhega.');}};})();</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');</script>
 <script>const _lg=login;login=async function(){await _lg();if(ME)document.getElementById('bnav').style.display='flex';};</script>
-<!-- build v2026-12-31.17 premium driver --></body></html>
+<!-- build v2026-12-31.19 premium driver --></body></html>
