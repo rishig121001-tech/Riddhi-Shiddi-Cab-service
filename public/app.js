@@ -1433,7 +1433,6 @@
     $('customerName').value = name;
     $('customerPhone').value = phone;
     showProfileSaved({ name, phone });
-    showToast('Profile save ho gaya', 'success');
   });
 
   $('profileEditBtn')?.addEventListener('click', () => {
@@ -1575,8 +1574,37 @@
   $('openPosterBtn').addEventListener('click', openPoster);
   $('zoomPosterBtn')?.addEventListener('click', openPoster);
 
-  // PWA Install & Service Worker
-  let deferredPrompt = null;
+  // PWA Install & Service Worker — one-tap install banner on Home
+  let deferredPrompt = window.__deferredInstallPrompt || null;
+  const isStandaloneApp = () =>
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const installBanner = $('homeInstallBanner');
+  const installSub = $('homeInstallSub');
+  const ua = navigator.userAgent || '';
+  const isIOS = /iphone|ipad|ipod/i.test(ua);
+  const isInAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+  const installHelpText = () => {
+    if (isInAppBrowser) return 'Chrome mein kholo, phir 3 dot ⋮ dabao, phir "Install app" dabao';
+    if (isIOS) return 'Neeche Share button dabao, phir "Add to Home Screen" dabao';
+    return 'Chrome mein kholo, 3 dot ⋮ dabao, phir "Install app" dabao';
+  };
+  const refreshInstallBanner = () => {
+    if (!installBanner) return;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem('rsInstallDismissed') === '1'; } catch (err) {}
+    if (isStandaloneApp() || dismissed) {
+      installBanner.hidden = true;
+      if (isStandaloneApp()) $('installAppBtn').style.display = 'none';
+      return;
+    }
+    installBanner.hidden = false;
+    if (installSub) {
+      installSub.textContent = deferredPrompt
+        ? 'Home screen par icon aa jayega, booking ek tap mein khulegi'
+        : installHelpText();
+    }
+    $('nativeInstallBox').hidden = !deferredPrompt;
+  };
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -1585,18 +1613,46 @@
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    $('nativeInstallBox').hidden = false;
+    window.__deferredInstallPrompt = e;
+    refreshInstallBanner();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    window.__deferredInstallPrompt = null;
+    refreshInstallBanner();
+    showToast('App install ho gaya! Home screen se kholo.', 'success');
+  });
+  const promptInstall = async () => {
+    if (!deferredPrompt) {
+      // No native prompt (iOS / in-app browser / not yet installable): show steps.
+      if (installSub) installSub.textContent = installHelpText();
+      $('installModal').hidden = false;
+      return;
+    }
+    const promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    window.__deferredInstallPrompt = null;
+    promptEvent.prompt();
+    const choice = await promptEvent.userChoice.catch(() => null);
+    if (choice && choice.outcome === 'accepted') {
+      if (installBanner) installBanner.hidden = true;
+    } else {
+      refreshInstallBanner();
+    }
+    $('nativeInstallBox').hidden = true;
+  };
+  $('homeInstallBtn')?.addEventListener('click', promptInstall);
+  $('homeInstallClose')?.addEventListener('click', () => {
+    try { sessionStorage.setItem('rsInstallDismissed', '1'); } catch (err) {}
+    if (installBanner) installBanner.hidden = true;
   });
   $('installAppBtn').addEventListener('click', () => {
+    if (deferredPrompt) { promptInstall(); return; }
     $('installModal').hidden = false;
   });
-  $('triggerNativeInstallBtn').addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice.catch(() => {});
-    deferredPrompt = null;
-    $('nativeInstallBox').hidden = true;
-  });
+  $('triggerNativeInstallBtn').addEventListener('click', promptInstall);
+  // Show banner right away (instruction text), upgrade to one-tap when prompt arrives.
+  refreshInstallBanner();
 
   // Receipt actions
   $('receiptPrintBtn').addEventListener('click', () => window.print());
