@@ -1,9 +1,11 @@
-const CACHE_NAME = 'riddhi-shiddhi-v20261231';
+const CACHE_NAME = 'riddhi-shiddhi-v20261231-3';
 const CORE_ASSETS = [
   '/',
   '/styles.css',
   '/app.js',
   '/manifest.json',
+  '/manifest-driver.json',
+  '/driver',
   '/icon.svg',
   '/assets/hero-cab.jpg',
   '/assets/fleet-hatchback.jpg',

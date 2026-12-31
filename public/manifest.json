@@ -1,7 +1,7 @@
 {
   "name": "Riddhi Shiddhi Cab Service",
   "short_name": "Riddhi Shiddhi",
-  "description": "On Time Express \u2014 Book Local, Faridabad to Greater Noida Colleges & Knowledge Park, Airport & Outstation Cabs 24x7.",
+  "description": "On Time Express — Book Local, Faridabad to Greater Noida Colleges & Knowledge Park, Airport & Outstation Cabs 24x7.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#060e1f",
@@ -20,5 +20,7 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/",
+  "scope": "/"
 }
