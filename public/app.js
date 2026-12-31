@@ -3,105 +3,504 @@
 
   const I18N = {
     en: {
-      navHome: 'Home',
-      navRides: 'Rides',
-      navProfile: 'Profile',
-      heroEyebrow: 'FARIDABAD ↔ GREATER NOIDA · CALL / WHATSAPP',
-      heroTitle1: 'Faridabad → Greater Noida',
-      heroTitle2: 'All Colleges & Knowledge Park',
-      heroSubtitle:
-        'Riddhi Shiddhi Cab Service — Direct Express Cabs from Faridabad to Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU & Delhi NCR.',
-      metricRated: 'Cab Service',
-      metricPickup: 'Avg Pickup ETA',
-      metricHidden: 'Andaaz kiraya',
-      step1Title: 'Book Your Cab',
-      onTimeBadge: '₹ Andaaz kiraya — booking par confirm hoga',
-      modeLocal: 'Local City',
-      modeAirport: 'Airport',
-      modeOutstation: 'Outstation',
-      modeRental: 'Hourly Rental',
-      labelPickup: 'PICKUP LOCATION',
-      labelDrop: 'DROP DESTINATION',
-      step2Title: 'Select Vehicle',
-      step3Title: 'Passenger Details',
-      schedNow: 'Now',
-      schedLater: 'Date / Time',
-      labelName: 'Passenger Full Name *',
-      labelPhone: 'Mobile Number (WhatsApp / Call) *',
-      labelPassengers: 'Passengers',
-      labelPayment: 'Payment Method',
-      applyBtn: 'Apply',
-      labelNotes: 'Driver ke liye note (Optional)',
-      estTotal: 'Andaaz kiraya',
-      confirmCta: 'Book Now',
-      liveMapTitle: 'Live Map — Touch Karo',
-      needInstantCab: 'Call / WhatsApp par booking?',
-      dispatchSub: 'Faridabad ↔ Greater Noida · Call / WhatsApp karo',
-      ridesTitle: 'Meri purani booking',
-      bookNowBtn: 'Book a Cab Now →',
+      docTitle: "Riddhi Shiddhi Cab Service — Faridabad to Greater Noida Colleges",
+      distShort: "Distance",
+      etaShort: "Time",
+      navHome: "Home",
+      navRides: "Rides",
+      navProfile: "Profile",
+      heroTitle1: "Faridabad → Greater Noida",
+      heroTitle2: "All Colleges & Knowledge Park",
+      heroSubtitle: "Direct Express Cab to All Colleges in Knowledge Park",
+      bookCab: "Book a Cab",
+      homeBookSub: "Faridabad to your college",
+      call: "Call",
+      liveMap: "Live Map",
+      installApp: "Install App",
+      installShort: "Install",
+      posterShort: "Poster",
+      posterTitleShort: "Official Poster",
+      close: "Close",
+      popularRoutes: "Popular Routes",
+      collegeExpress: "College Express",
+      topStudentRoute: "Popular Student Route",
+      directCab: "Direct Cab",
+      pariChowkRoute: "Via Pari Chowk · Fast Highway",
+      allColleges: "All Colleges",
+      knowledgePark: "Knowledge Park",
+      greaterNoida: "Greater Noida",
+      step1Title: "Book a Cab",
+      modeLocal: "College Ride",
+      modeAirport: "Airport",
+      modeOutstation: "Outstation",
+      modeRental: "Hourly Rental",
+      labelPickup: "Pickup Location",
+      labelDrop: "Drop Location",
+      useCurrentLocation: "Use Current Location",
+      swapRoute: "Swap Pickup and Drop",
+      schedNow: "Now",
+      schedLater: "Schedule",
+      pickupDate: "Pickup Date",
+      pickupTime: "Pickup Time",
+      step2Title: "Choose Vehicle",
+      step3Title: "Passenger Details",
+      labelName: "Full Name *",
+      fullName: "Full Name",
+      name: "Name",
+      namePlaceholder: "Enter your full name",
+      labelPhone: "Mobile Number *",
+      mobileNumber: "Mobile Number",
+      phonePlaceholder: "10-digit mobile number",
+      labelPassengers: "Passengers",
+      decreasePassengers: "Decrease passengers",
+      increasePassengers: "Increase passengers",
+      labelPayment: "Payment Method",
+      payment: "Payment",
+      payCash: "Cash",
+      payUpi: "UPI to Driver",
+      paymentValue: "Cash / UPI to Driver",
+      labelNotes: "Gate / Landmark / Note (Optional)",
+      notesPlaceholder: "e.g. Gate No. 2, near the main entrance (optional)",
+      estTotal: "Estimated Fare",
+      fareNote: "Estimated fare — confirmed at booking",
+      confirmCta: "Book a Cab",
+      waNote: "WhatsApp will open after booking. Please tap Send.",
+      liveMapTitle: "Live Map",
+      pickup: "Pickup",
+      destination: "Destination",
+      needInstantCab: "Book by Call or WhatsApp",
+      dispatchSub: "Faridabad ↔ Greater Noida · Direct college cab service",
+      callNumber: "Call: +91 9810248288",
+      whatsappQuote: "WhatsApp Quote",
+      profileTitle: "My Profile",
+      profileLock: "Your name and mobile number are saved only on this phone and are not visible to anyone else.",
+      myBookings: "My Bookings",
+      savedPlaces: "Saved Places",
+      safety: "Safety",
+      help: "Help",
+      emergencyContact: "Emergency Contact",
+      language: "Language",
+      saveProfile: "Save Profile",
+      profileSavedNote: "These details will be filled in automatically when you book.",
+      editProfile: "Edit Profile",
+      ridesTitle: "My Bookings",
+      filterAll: "All",
+      filterActive: "Active",
+      filterCompleted: "Completed",
+      filterCancelled: "Cancelled",
+      footerTag: "Faridabad ↔ Greater Noida · All Colleges & Knowledge Park",
+      privacyTerms: "Privacy & Terms",
+      receiptTitle: "Booking Receipt",
+      sendWhatsApp: "Send on WhatsApp",
+      printPdf: "Print / Save PDF",
+      rateTitle: "Rate Your Ride",
+      rateLabel: "Share your experience",
+      ratePlaceholder: "Punctuality, vehicle cleanliness, driver behaviour…",
+      cancel: "Cancel",
+      submitRating: "Submit Rating",
+      posterTitle: "Riddhi Shiddhi Cab Service — Official Poster",
+      installTitle: "Install the App",
+      installReady: "Ready to Install",
+      installReadySub: "Add Riddhi Shiddhi Cab Service to your home screen.",
+      installNow: "Install Now",
+      installStepTitle: "Install on Your Mobile Home Screen",
+      installAndroid: "Android (Chrome): Tap the ⋮ menu at the top right, then tap “Install app” or “Add to Home screen”.",
+      installIphone: "iPhone (Safari): Tap the Share button, then tap “Add to Home Screen”.",
+      installLaptop: "Laptop / PC (Chrome or Edge): Click the install icon in the address bar.",
+      gotIt: "Got It",
+      privacy1: "Estimated Fare: The fare shown in the app is an estimate and is confirmed at booking. Payment is by cash or UPI to the driver.",
+      privacy2: "Cancellation: You can cancel a pending or confirmed booking from My Bookings. Once the ride has started, please call us to cancel.",
+      privacy3: "Driver Location: The driver’s live location is visible only to the customer whose booking has been accepted.",
+      privacy4: "Your Data: Your name, mobile number and past bookings are saved on this phone and are not visible to other customers. Booking details are shared with the driver and admin only to complete your booking.",
+      privacy5: "WhatsApp: WhatsApp will open after booking and you will need to tap Send. The message is not sent automatically.",
+      sosWho: "Who would you like to call?",
+      sosPolice: "Call 112 (Police)",
+      sosCab: "Call Cab Service: 9810248288",
+      sosShareLocation: "Share My Location on WhatsApp",
+      add: "Add",
+      min: "min",
+      hr: "hr",
+      seats: "Seats",
+      bags: "Bags",
+      quickAirport: "Quick Airport / Station:",
+      outstationPlan: "Outstation Plan:",
+      oneWay: "One-Way Drop",
+      roundTrip: "Round Trip (min. 250 km/day)",
+      rentalPackage: "Rental Package:",
+      customAddress: "Custom address",
+      custom: "Custom",
+      fromMap: "From Map",
+      india: "India",
+      baseFare: "Base Fare",
+      distanceFare: "Distance Fare",
+      airportFee: "Airport Entry & Toll Allowance",
+      driverAllowance: "Outstation Driver Allowance",
+      nightCharge: "Night Allowance (11 PM – 5 AM)",
+      estimatedTotal: "Estimated Total",
+      splitFare: "Split with your group:",
+      people: "people",
+      each: "each",
+      selectPickup: "Select pickup location",
+      selectDrop: "Select drop location",
+      booking: "Booking",
+      rideStartOtp: "Ride Start OTP",
+      otpShareNote: "Share with the driver at pickup",
+      rideCancelled: "This ride was cancelled",
+      tripCompleted: "Trip Completed — Thank you for riding with Riddhi Shiddhi Cab Service!",
+      bookingReceived: "Booking received — waiting for the driver to confirm",
+      driverDefault: "Driver",
+      driverService: "Riddhi Shiddhi Cab Service Driver",
+      platePending: "Vehicle number will be confirmed at booking",
+      passenger: "Passenger",
+      schedule: "Schedule",
+      pickUpNow: "Pick Up Now",
+      sendWhatsAppTap: "Send on WhatsApp (tap Send)",
+      callCabService: "Call Cab Service: +91 9810248288",
+      viewReceipt: "View / Print Receipt",
+      cancelBooking: "Cancel Booking",
+      bookAnother: "Book Another Cab",
+      errPickupDrop: "Please enter both pickup and drop locations.",
+      errSamePlace: "Pickup and drop locations are the same. Please choose a different drop location.",
+      errName: "Please enter your full name.",
+      errPhone: "Please enter a valid 10-digit mobile number starting with 6–9.",
+      errSchedule: "Please select a pickup date and time.",
+      errPastTime: "That time has passed. Please choose a later time or tap Now.",
+      bookingFailed: "We could not complete your booking. Please check your details and try again, or call +91 9810248288.",
+      waNotOpened: "WhatsApp did not open automatically. Please tap the green WhatsApp button above, then tap Send.",
+      confirmCancel: "Are you sure you want to cancel this booking?",
+      cancelReasonPrompt: "Reason for cancellation (optional)",
+      bookingCancelled: "Your booking has been cancelled.",
+      cancelFailed: "We could not cancel the booking. Please call +91 9810248288.",
+      emptyBookingsTitle: "No bookings yet",
+      emptyBookingsSub: "Bookings made from this phone will appear here.",
+      estimated: "estimated",
+      yourRating: "Your Rating",
+      trackLive: "Track Live",
+      receipt: "Receipt",
+      rate: "Rate",
+      rebook: "Rebook",
+      shareTrip: "Share Trip",
+      helpSupport: "Help & Support",
+      rebookToast: "Your previous route has been filled in. Please check the time and book.",
+      date: "Date",
+      status: "Status",
+      driverVehicle: "Driver & Vehicle",
+      toBeAssigned: "To be assigned",
+      tripDetails: "Trip Details",
+      schedulePayment: "Schedule & Payment",
+      airportAllowance: "Airport Allowance",
+      thankYou: "Thank you for choosing Riddhi Shiddhi Cab Service!",
+      serverError: "We could not connect to the server. Please call or WhatsApp us.",
+      langSwitched: "Language changed to English.",
+      gpsUnavailable: "GPS is not available on this phone.",
+      gpsFinding: "Finding your location…",
+      gpsFound: "Location found.",
+      gpsPermission: "Please allow location permission.",
+      myLocation: "My Location",
+      installSuccess: "App installed. You can now open it from your home screen.",
+      ratingThanks: "Thank you for rating Riddhi Shiddhi Cab Service!",
+      ratingFailed: "We could not submit your rating. Please try again.",
+      installHelpInApp: "Open this page in Chrome, tap the ⋮ menu, then tap “Install app”.",
+      installHelpIos: "Tap the Share button below, then tap “Add to Home Screen”.",
+      installHelpChrome: "Open this page in Chrome, tap the ⋮ menu, then tap “Install app”.",
+      installSubReady: "An icon will be added to your home screen for one-tap booking.",
+      placeHome: "Home",
+      placeHostel: "Hostel",
+      placeCollege: "College",
+      errPickupFirst: "Please enter a pickup location first.",
+      emergencyPrompt: "Enter the 10-digit mobile number of your emergency contact (your SOS location will be sent there).",
+      errPhoneShort: "Please enter a valid 10-digit mobile number.",
+      emergencySaved: "Emergency contact saved.",
+      driverLiveLocation: "View Driver’s Live Location",
+      stagePending: "Waiting for Driver",
+      stageConfirmed: "Booking Confirmed",
+      stageArriving: "Driver on the Way",
+      stageArrived: "Arrived",
+      stageTrip: "On Trip",
+      stageCompleted: "Completed",
+      notSpecified: "Not specified",
+      tripType: "Trip Type",
+      distance: "Distance",
+      preferredCab: "Preferred Cab",
+      confirmAvailability: "Please confirm availability.",
+      quoteIntro: "I would like to book a cab (Faridabad to Greater Noida):",
+      hello: "Hello",
+      waBooking: "Booking",
+      waVehicle: "Vehicle",
+      waDriver: "Driver",
+      waPassenger: "Passenger",
+      waSchedule: "Schedule",
+      waPayment: "Payment",
+      waNoteLabel: "Note",
+      waCall: "Call",
+      waWhatsApp: "WhatsApp",
+      shareTripText: "My cab trip",
+      shareDriverTbd: "to be assigned",
+      shareVehicle: "Vehicle",
+      supportText: "Help / Lost item / Fare query",
       statusLabels: {
-        pending: 'Driver ka intezaar hai', confirmed: 'Driver ne accept kar liya',
-        driver_arriving: 'Driver En Route',
-        arrived: 'Arrived at Pickup',
-        in_progress: 'Ride in Progress',
-        completed: 'Completed',
-        cancelled: 'Cancelled'
+        pending: "Waiting for Driver",
+        confirmed: "Booking Confirmed",
+        driver_arriving: "Driver on the Way",
+        arrived: "Arrived at Pickup",
+        in_progress: "Ride in Progress",
+        completed: "Completed",
+        cancelled: "Cancelled",
       }
     },
     hi: {
-      navHome: 'Home',
-      navRides: 'Rides',
-      navProfile: 'Profile',
-      heroEyebrow: 'FARIDABAD ↔ GREATER NOIDA · CALL / WHATSAPP',
-      heroTitle1: 'Faridabad se Greater Noida',
-      heroTitle2: 'All Colleges & Knowledge Park',
-      heroSubtitle:
-        'Riddhi Shiddhi Cab Service — Faridabad se Knowledge Park I, II, III, V, Sharda, Galgotias, NIET, GNIOT, Bennett, GL Bajaj, IILM, NIU aur Delhi NCR ke liye direct express cab.',
-      metricRated: 'Cab Service',
-      metricPickup: 'Avg Pickup Samay',
-      metricHidden: 'Chhupe Charges',
-      step1Title: 'Cab Book Karein',
-      onTimeBadge: '₹ Andaaz kiraya — booking par confirm hoga',
-      modeLocal: 'Local City',
-      modeAirport: 'Airport Cab',
-      modeOutstation: 'Outstation',
-      modeRental: 'Hourly Rental',
-      labelPickup: 'Kahan SE PICKUP CHAHIYE',
-      labelDrop: 'Kahan CHHODNA HAI (DROP)',
-      popularRoutes: 'Mashhoor Routes:',
-      step2Title: 'Apni Gaadi Chunein',
-      step3Title: 'Sawari aur Payment Jankari',
-      schedNow: 'Abhi Pickup',
-      schedLater: 'Baad Mein Schedule',
-      labelName: 'Sawari ka Poora Naam *',
-      labelPhone: 'Mobile Number (WhatsApp / Call) *',
-      labelPassengers: 'Sawariyan',
-      labelPayment: 'Payment Tarika',
-      applyBtn: 'Lagayein',
-      labelNotes: 'Driver ke liye note / Flight No. (Optional)',
-      estTotal: 'Kul Kiraya',
-      confirmCta: 'Book Now',
-      liveMapTitle: 'Live Cab aur Route Map',
-      needInstantCab: 'Call / WhatsApp par booking?',
-      dispatchSub: 'Faridabad ↔ Greater Noida · Call / WhatsApp karo',
-      ridesTitle: 'Meri purani booking',
-      bookNowBtn: 'Abhi Cab Book Karein →',
+      docTitle: "Riddhi Shiddhi Cab Service — फरीदाबाद से ग्रेटर नोएडा कॉलेज",
+      distShort: "दूरी",
+      etaShort: "समय",
+      navHome: "मुख्य पृष्ठ",
+      navRides: "यात्राएँ",
+      navProfile: "प्रोफ़ाइल",
+      heroTitle1: "फरीदाबाद → ग्रेटर नोएडा",
+      heroTitle2: "सभी कॉलेज और नॉलेज पार्क",
+      heroSubtitle: "नॉलेज पार्क के सभी कॉलेजों के लिए सीधी एक्सप्रेस कैब",
+      bookCab: "कैब बुक करें",
+      homeBookSub: "फरीदाबाद से आपके कॉलेज तक",
+      call: "कॉल करें",
+      liveMap: "लाइव मैप",
+      installApp: "ऐप इंस्टॉल करें",
+      installShort: "इंस्टॉल करें",
+      posterShort: "पोस्टर",
+      posterTitleShort: "आधिकारिक पोस्टर",
+      close: "बंद करें",
+      popularRoutes: "लोकप्रिय रूट",
+      collegeExpress: "कॉलेज एक्सप्रेस",
+      topStudentRoute: "छात्रों का लोकप्रिय रूट",
+      directCab: "सीधी कैब",
+      pariChowkRoute: "परी चौक मार्ग · तेज़ हाईवे",
+      allColleges: "सभी कॉलेज",
+      knowledgePark: "नॉलेज पार्क",
+      greaterNoida: "ग्रेटर नोएडा",
+      step1Title: "कैब बुक करें",
+      modeLocal: "कॉलेज यात्रा",
+      modeAirport: "एयरपोर्ट",
+      modeOutstation: "शहर से बाहर",
+      modeRental: "प्रति घंटा किराया",
+      labelPickup: "पिकअप स्थान",
+      labelDrop: "ड्रॉप स्थान",
+      useCurrentLocation: "वर्तमान स्थान का उपयोग करें",
+      swapRoute: "पिकअप और ड्रॉप बदलें",
+      schedNow: "अभी",
+      schedLater: "समय चुनें",
+      pickupDate: "पिकअप तिथि",
+      pickupTime: "पिकअप समय",
+      step2Title: "वाहन चुनें",
+      step3Title: "यात्री विवरण",
+      labelName: "पूरा नाम *",
+      fullName: "पूरा नाम",
+      name: "नाम",
+      namePlaceholder: "अपना पूरा नाम लिखें",
+      labelPhone: "मोबाइल नंबर *",
+      mobileNumber: "मोबाइल नंबर",
+      phonePlaceholder: "10 अंकों का मोबाइल नंबर",
+      labelPassengers: "यात्री",
+      decreasePassengers: "यात्री घटाएँ",
+      increasePassengers: "यात्री बढ़ाएँ",
+      labelPayment: "भुगतान का तरीका",
+      payment: "भुगतान",
+      payCash: "नकद",
+      payUpi: "ड्राइवर को UPI",
+      paymentValue: "नकद / ड्राइवर को UPI",
+      labelNotes: "गेट / लैंडमार्क / नोट (वैकल्पिक)",
+      notesPlaceholder: "उदाहरण: गेट नंबर 2, मुख्य प्रवेश द्वार के पास (वैकल्पिक)",
+      estTotal: "अनुमानित किराया",
+      fareNote: "अनुमानित किराया — बुकिंग पर पुष्टि होगी",
+      confirmCta: "कैब बुक करें",
+      waNote: "बुकिंग के बाद WhatsApp खुलेगा। कृपया सेंड दबाएँ।",
+      liveMapTitle: "लाइव मैप",
+      pickup: "पिकअप",
+      destination: "गंतव्य",
+      needInstantCab: "कॉल या WhatsApp से बुक करें",
+      dispatchSub: "फरीदाबाद ↔ ग्रेटर नोएडा · कॉलेजों के लिए सीधी कैब सेवा",
+      callNumber: "कॉल करें: +91 9810248288",
+      whatsappQuote: "WhatsApp पर किराया पूछें",
+      profileTitle: "मेरी प्रोफ़ाइल",
+      profileLock: "आपका नाम और मोबाइल नंबर केवल इसी फ़ोन में सुरक्षित हैं और किसी अन्य को दिखाई नहीं देते।",
+      myBookings: "मेरी बुकिंग",
+      savedPlaces: "सहेजे गए स्थान",
+      safety: "सुरक्षा",
+      help: "सहायता",
+      emergencyContact: "आपातकालीन संपर्क",
+      language: "भाषा",
+      saveProfile: "प्रोफ़ाइल सहेजें",
+      profileSavedNote: "बुकिंग करते समय ये विवरण अपने आप भर जाएँगे।",
+      editProfile: "प्रोफ़ाइल बदलें",
+      ridesTitle: "मेरी बुकिंग",
+      filterAll: "सभी",
+      filterActive: "चालू",
+      filterCompleted: "पूरी हुई",
+      filterCancelled: "रद्द",
+      footerTag: "फरीदाबाद ↔ ग्रेटर नोएडा · सभी कॉलेज और नॉलेज पार्क",
+      privacyTerms: "गोपनीयता और शर्तें",
+      receiptTitle: "बुकिंग रसीद",
+      sendWhatsApp: "WhatsApp पर भेजें",
+      printPdf: "प्रिंट / PDF सहेजें",
+      rateTitle: "अपनी यात्रा को रेटिंग दें",
+      rateLabel: "अपना अनुभव साझा करें",
+      ratePlaceholder: "समय की पाबंदी, वाहन की सफ़ाई, ड्राइवर का व्यवहार…",
+      cancel: "रद्द करें",
+      submitRating: "रेटिंग भेजें",
+      posterTitle: "Riddhi Shiddhi Cab Service — आधिकारिक पोस्टर",
+      installTitle: "ऐप इंस्टॉल करें",
+      installReady: "इंस्टॉल करने के लिए तैयार",
+      installReadySub: "Riddhi Shiddhi Cab Service को अपनी होम स्क्रीन पर जोड़ें।",
+      installNow: "अभी इंस्टॉल करें",
+      installStepTitle: "अपने मोबाइल की होम स्क्रीन पर इंस्टॉल करें",
+      installAndroid: "Android (Chrome): ऊपर दाईं ओर ⋮ मेनू दबाएँ, फिर “Install app” या “Add to Home screen” चुनें।",
+      installIphone: "iPhone (Safari): शेयर बटन दबाएँ, फिर “Add to Home Screen” चुनें।",
+      installLaptop: "लैपटॉप / PC (Chrome या Edge): एड्रेस बार में इंस्टॉल आइकन पर क्लिक करें।",
+      gotIt: "ठीक है",
+      privacy1: "अनुमानित किराया: ऐप में दिखाया गया किराया अनुमानित है और बुकिंग पर इसकी पुष्टि होगी। भुगतान नकद या ड्राइवर को UPI द्वारा किया जाएगा।",
+      privacy2: "रद्द करना: आप मेरी बुकिंग से लंबित या पुष्ट बुकिंग रद्द कर सकते हैं। यात्रा शुरू होने के बाद रद्द करने के लिए कृपया हमें कॉल करें।",
+      privacy3: "ड्राइवर का स्थान: ड्राइवर का लाइव स्थान केवल उसी ग्राहक को दिखाई देता है जिसकी बुकिंग स्वीकार की गई है।",
+      privacy4: "आपका डेटा: आपका नाम, मोबाइल नंबर और पिछली बुकिंग इसी फ़ोन में सुरक्षित रहती हैं और अन्य ग्राहकों को दिखाई नहीं देतीं। बुकिंग का विवरण केवल आपकी बुकिंग पूरी करने के लिए ड्राइवर और एडमिन के साथ साझा किया जाता है।",
+      privacy5: "WhatsApp: बुकिंग के बाद WhatsApp खुलेगा और आपको सेंड दबाना होगा। संदेश अपने आप नहीं भेजा जाता।",
+      sosWho: "आप किसे कॉल करना चाहते हैं?",
+      sosPolice: "112 पर कॉल करें (पुलिस)",
+      sosCab: "कैब सेवा को कॉल करें: 9810248288",
+      sosShareLocation: "WhatsApp पर मेरा स्थान भेजें",
+      add: "जोड़ें",
+      min: "मिनट",
+      hr: "घंटा",
+      seats: "सीटें",
+      bags: "बैग",
+      quickAirport: "एयरपोर्ट / स्टेशन चुनें:",
+      outstationPlan: "शहर से बाहर की यात्रा:",
+      oneWay: "एक तरफ़ा यात्रा",
+      roundTrip: "आना-जाना (न्यूनतम 250 किमी/दिन)",
+      rentalPackage: "प्रति घंटा पैकेज:",
+      customAddress: "अपना पता",
+      custom: "अपना पता",
+      fromMap: "मैप से",
+      india: "भारत",
+      baseFare: "मूल किराया",
+      distanceFare: "दूरी का किराया",
+      airportFee: "एयरपोर्ट प्रवेश और टोल शुल्क",
+      driverAllowance: "बाहर की यात्रा हेतु ड्राइवर भत्ता",
+      nightCharge: "रात्रि शुल्क (रात 11 बजे – सुबह 5 बजे)",
+      estimatedTotal: "अनुमानित कुल",
+      splitFare: "समूह में बाँटें:",
+      people: "लोग",
+      each: "प्रति व्यक्ति",
+      selectPickup: "पिकअप स्थान चुनें",
+      selectDrop: "ड्रॉप स्थान चुनें",
+      booking: "बुकिंग",
+      rideStartOtp: "यात्रा शुरू करने का OTP",
+      otpShareNote: "पिकअप पर ड्राइवर को बताएँ",
+      rideCancelled: "यह यात्रा रद्द कर दी गई है",
+      tripCompleted: "यात्रा पूरी हुई — Riddhi Shiddhi Cab Service चुनने के लिए धन्यवाद!",
+      bookingReceived: "बुकिंग मिल गई है — ड्राइवर की पुष्टि की प्रतीक्षा है",
+      driverDefault: "ड्राइवर",
+      driverService: "Riddhi Shiddhi Cab Service के ड्राइवर",
+      platePending: "वाहन नंबर बुकिंग पर पुष्ट होगा",
+      passenger: "यात्री",
+      schedule: "समय",
+      pickUpNow: "अभी पिकअप",
+      sendWhatsAppTap: "WhatsApp पर भेजें (सेंड दबाएँ)",
+      callCabService: "कैब सेवा को कॉल करें: +91 9810248288",
+      viewReceipt: "रसीद देखें / प्रिंट करें",
+      cancelBooking: "बुकिंग रद्द करें",
+      bookAnother: "एक और कैब बुक करें",
+      errPickupDrop: "कृपया पिकअप और ड्रॉप दोनों स्थान लिखें।",
+      errSamePlace: "पिकअप और ड्रॉप स्थान एक ही है। कृपया अलग ड्रॉप स्थान चुनें।",
+      errName: "कृपया अपना पूरा नाम लिखें।",
+      errPhone: "कृपया 6–9 से शुरू होने वाला सही 10 अंकों का मोबाइल नंबर लिखें।",
+      errSchedule: "कृपया पिकअप की तिथि और समय चुनें।",
+      errPastTime: "यह समय बीत चुका है। कृपया आगे का समय चुनें या “अभी” दबाएँ।",
+      bookingFailed: "आपकी बुकिंग पूरी नहीं हो सकी। कृपया विवरण जाँचकर फिर प्रयास करें या +91 9810248288 पर कॉल करें।",
+      waNotOpened: "WhatsApp अपने आप नहीं खुला। कृपया ऊपर दिए हरे WhatsApp बटन को दबाएँ, फिर सेंड दबाएँ।",
+      confirmCancel: "क्या आप सच में यह बुकिंग रद्द करना चाहते हैं?",
+      cancelReasonPrompt: "रद्द करने का कारण (वैकल्पिक)",
+      bookingCancelled: "आपकी बुकिंग रद्द कर दी गई है।",
+      cancelFailed: "बुकिंग रद्द नहीं हो सकी। कृपया +91 9810248288 पर कॉल करें।",
+      emptyBookingsTitle: "अभी कोई बुकिंग नहीं है",
+      emptyBookingsSub: "इसी फ़ोन से की गई बुकिंग यहाँ दिखाई देगी।",
+      estimated: "अनुमानित",
+      yourRating: "आपकी रेटिंग",
+      trackLive: "लाइव देखें",
+      receipt: "रसीद",
+      rate: "रेटिंग दें",
+      rebook: "फिर से बुक करें",
+      shareTrip: "यात्रा साझा करें",
+      helpSupport: "सहायता",
+      rebookToast: "आपका पिछला रूट भर दिया गया है। कृपया समय जाँचकर बुक करें।",
+      date: "तिथि",
+      status: "स्थिति",
+      driverVehicle: "ड्राइवर और वाहन",
+      toBeAssigned: "जल्द नियुक्त होगा",
+      tripDetails: "यात्रा विवरण",
+      schedulePayment: "समय और भुगतान",
+      airportAllowance: "एयरपोर्ट शुल्क",
+      thankYou: "Riddhi Shiddhi Cab Service चुनने के लिए धन्यवाद!",
+      serverError: "सर्वर से संपर्क नहीं हो सका। कृपया हमें कॉल या WhatsApp करें।",
+      langSwitched: "भाषा हिंदी में बदल दी गई है।",
+      gpsUnavailable: "इस फ़ोन में GPS उपलब्ध नहीं है।",
+      gpsFinding: "आपका स्थान खोजा जा रहा है…",
+      gpsFound: "स्थान मिल गया।",
+      gpsPermission: "कृपया स्थान की अनुमति दें।",
+      myLocation: "मेरा स्थान",
+      installSuccess: "ऐप इंस्टॉल हो गया है। अब आप इसे होम स्क्रीन से खोल सकते हैं।",
+      ratingThanks: "Riddhi Shiddhi Cab Service को रेटिंग देने के लिए धन्यवाद!",
+      ratingFailed: "आपकी रेटिंग नहीं भेजी जा सकी। कृपया फिर प्रयास करें।",
+      installHelpInApp: "इस पृष्ठ को Chrome में खोलें, ⋮ मेनू दबाएँ, फिर “Install app” चुनें।",
+      installHelpIos: "नीचे शेयर बटन दबाएँ, फिर “Add to Home Screen” चुनें।",
+      installHelpChrome: "इस पृष्ठ को Chrome में खोलें, ⋮ मेनू दबाएँ, फिर “Install app” चुनें।",
+      installSubReady: "एक बार दबाकर बुकिंग खोलने के लिए होम स्क्रीन पर आइकन जुड़ जाएगा।",
+      placeHome: "घर",
+      placeHostel: "हॉस्टल",
+      placeCollege: "कॉलेज",
+      errPickupFirst: "कृपया पहले पिकअप स्थान लिखें।",
+      emergencyPrompt: "अपने आपातकालीन संपर्क का 10 अंकों का मोबाइल नंबर लिखें (SOS स्थान वहीं भेजा जाएगा)।",
+      errPhoneShort: "कृपया सही 10 अंकों का मोबाइल नंबर लिखें।",
+      emergencySaved: "आपातकालीन संपर्क सहेज लिया गया है।",
+      driverLiveLocation: "ड्राइवर का लाइव स्थान देखें",
+      stagePending: "ड्राइवर की प्रतीक्षा",
+      stageConfirmed: "बुकिंग पुष्ट हुई",
+      stageArriving: "ड्राइवर आ रहे हैं",
+      stageArrived: "पहुँच गए",
+      stageTrip: "यात्रा जारी है",
+      stageCompleted: "पूरी हुई",
+      notSpecified: "निर्दिष्ट नहीं",
+      tripType: "यात्रा का प्रकार",
+      distance: "दूरी",
+      preferredCab: "पसंदीदा कैब",
+      confirmAvailability: "कृपया उपलब्धता की पुष्टि करें।",
+      quoteIntro: "मैं कैब बुक करना चाहता/चाहती हूँ (फरीदाबाद से ग्रेटर नोएडा):",
+      hello: "नमस्ते",
+      waBooking: "बुकिंग",
+      waVehicle: "वाहन",
+      waDriver: "ड्राइवर",
+      waPassenger: "यात्री",
+      waSchedule: "समय",
+      waPayment: "भुगतान",
+      waNoteLabel: "नोट",
+      waCall: "कॉल",
+      waWhatsApp: "WhatsApp",
+      shareTripText: "मेरी कैब यात्रा",
+      shareDriverTbd: "जल्द नियुक्त होगा",
+      shareVehicle: "वाहन",
+      supportText: "सहायता / छूटा सामान / किराये संबंधी प्रश्न",
       statusLabels: {
-        pending: 'Driver ka intezaar hai', confirmed: 'Booking Pakki Hui',
-        driver_arriving: 'Driver Raaste Mein Hai',
-        arrived: 'Driver Pickup Par Pahucha',
-        in_progress: 'Safar Jaari Hai',
-        completed: 'Safar Poora Hua',
-        cancelled: 'Radd (Cancelled)'
+        pending: "ड्राइवर की प्रतीक्षा है",
+        confirmed: "बुकिंग पुष्ट हुई",
+        driver_arriving: "ड्राइवर आ रहे हैं",
+        arrived: "ड्राइवर पिकअप पर पहुँच गए",
+        in_progress: "यात्रा जारी है",
+        completed: "यात्रा पूरी हुई",
+        cancelled: "रद्द",
       }
     }
   };
 
   const STAGES = ['pending', 'confirmed', 'driver_arriving', 'arrived', 'in_progress', 'completed'];
-  const STAGE_LABELS = ['Confirmed', 'Driver En Route', 'Arrived', 'On Trip', 'Completed'];
+  const stageLabels = () => [t('stagePending'), t('stageConfirmed'), t('stageArriving'), t('stageArrived'), t('stageTrip'), t('stageCompleted')];
 
   const state = {
-    lang: 'en',
+    lang: (() => { try { return localStorage.getItem('rsLang') === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } })(),
     view: 'home',
     config: null,
     bookings: [],
@@ -147,15 +546,15 @@
 
   function formatDuration(mins) {
     const m = Math.max(1, Math.round(mins));
-    if (m < 60) return `${m} min`;
+    if (m < 60) return `${m} ${t('min')}`;
     const h = Math.floor(m / 60);
     const rem = m % 60;
-    return rem ? `${h} hr ${rem} min` : `${h} hr`;
+    return rem ? `${h} ${t('hr')} ${rem} ${t('min')}` : `${h} ${t('hr')}`;
   }
 
   function formatDateShort(iso) {
     try {
-      return new Date(iso).toLocaleString('en-IN', {
+      return new Date(iso).toLocaleString(state.lang === 'hi' ? 'hi-IN' : 'en-IN', {
         day: '2-digit',
         month: 'short',
         hour: '2-digit',
@@ -195,6 +594,10 @@
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   }
 
+  function scheduleLabel(v) { return !v || v === 'Pick Up Now' ? t('pickUpNow') : v; }
+  function tripTypeLabel(v) {
+    return { local: t('modeLocal'), airport: t('modeAirport'), outstation: t('modeOutstation'), rental: t('modeRental') }[v] || v || t('modeLocal');
+  }
   function statusLabel(status) {
     const labels = I18N[state.lang]?.statusLabels || I18N.en.statusLabels;
     return labels[status] || status;
@@ -202,17 +605,36 @@
 
   // --- Language Switch ---
   function applyLanguage() {
+    if (state.lang !== 'hi') state.lang = 'en';
+    try { localStorage.setItem('rsLang', state.lang); } catch (e) {}
+    document.documentElement.lang = state.lang;
+    document.title = t('docTitle');
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (key && I18N[state.lang][key]) {
-        el.textContent = I18N[state.lang][key];
-      }
+      if (key && I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key && I18N[state.lang][key]) el.setAttribute('placeholder', I18N[state.lang][key]);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (key && I18N[state.lang][key]) el.setAttribute('title', I18N[state.lang][key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key && I18N[state.lang][key]) el.setAttribute('aria-label', I18N[state.lang][key]);
     });
     document.querySelectorAll('#langToggleBtn .lang-pill').forEach((el) => {
       el.classList.toggle('active', el.dataset.lang === state.lang);
     });
-    renderLiveTracking();
-    renderMyRides();
+    try { renderContextualBar(); } catch (e) {}
+    try { if (state.estimates.length) { renderFleet(); renderFareBreakdown(); updateCheckoutSummary(); } } catch (e) {}
+    try { renderRouteSummaryAndMap(); } catch (e) {}
+    try { renderLiveTracking(); } catch (e) {}
+    try { renderMyRides(); } catch (e) {}
+    try { paintProfileExtra(); } catch (e) {}
+    try { refreshInstallBanner(); } catch (e) {}
   }
 
 
@@ -235,7 +657,7 @@
     const tok = customerTokenFor(id);
     return tok ? { 'x-customer-token': tok } : {};
   }
-  function paymentLabel(m) { return m === 'upi' ? 'UPI driver ko' : 'Cash'; }
+  function paymentLabel(m) { return m === 'upi' ? t('payUpi') : t('payCash'); }
   function rememberBooking(b, token) {
     if (!b || !b.id) return;
     const old = loadLocalBookings().find((x) => x.id === b.id);
@@ -258,12 +680,24 @@
 
   // --- Customer notifications (v18): permission + poll own booking + banner/sound/vibrate ---
   const NOTIFY_MSGS = {
-    confirmed: (b) => ['✅ Driver ne booking accept kar li!', `${b.driver?.name || 'Driver'} aa raha hai. OTP ${b.otp || ''} driver ko batana hai.`],
-    driver_arriving: (b) => ['🚖 Driver raaste mein hai', `${b.driver?.name || 'Driver'} pickup ki taraf aa raha hai. Taiyaar raho.`],
-    arrived: (b) => ['📍 Driver pickup par pahunch gaya', `${b.driver?.name || 'Driver'} bahar intezaar kar raha hai. OTP ${b.otp || ''} batao.`],
-    in_progress: () => ['▶️ Ride shuru ho gayi', 'Safar shuru! Driver ki live location app mein dekh sakte ho.'],
-    completed: (b) => ['🏁 Ride poori ho gayi', `Dhanyavaad! Kiraya ${formatInr(b.fare?.total || 0)} hai.`],
-    cancelled: () => ['❌ Booking cancel ho gayi', 'Driver ne booking nahi li. Dobara book karo ya call karo: +91 9810248288']
+    confirmed: (b) => state.lang === 'hi'
+      ? ['✅ बुकिंग पुष्ट हुई!', `${b.driver?.name || 'ड्राइवर'} आ रहे हैं। कृपया ड्राइवर को OTP ${b.otp || ''} बताएँ।`]
+      : ['✅ Booking Confirmed!', `${b.driver?.name || 'Your driver'} is on the way. Please share OTP ${b.otp || ''} with the driver.`],
+    driver_arriving: (b) => state.lang === 'hi'
+      ? ['🚖 ड्राइवर आ रहे हैं', `${b.driver?.name || 'ड्राइवर'} पिकअप स्थान की ओर आ रहे हैं। कृपया तैयार रहें।`]
+      : ['🚖 Driver on the Way', `${b.driver?.name || 'Your driver'} is heading to your pickup location. Please be ready.`],
+    arrived: (b) => state.lang === 'hi'
+      ? ['📍 ड्राइवर पिकअप पर पहुँच गए', `${b.driver?.name || 'ड्राइवर'} बाहर प्रतीक्षा कर रहे हैं। कृपया OTP ${b.otp || ''} बताएँ।`]
+      : ['📍 Driver Has Arrived', `${b.driver?.name || 'Your driver'} is waiting outside. Please share OTP ${b.otp || ''}.`],
+    in_progress: () => state.lang === 'hi'
+      ? ['▶️ यात्रा शुरू हो गई है', 'आपकी यात्रा शुरू हो गई है। ड्राइवर का लाइव स्थान ऐप में देखा जा सकता है।']
+      : ['▶️ Ride Started', 'Your ride has started. You can view the driver’s live location in the app.'],
+    completed: (b) => state.lang === 'hi'
+      ? ['🏁 यात्रा पूरी हुई', `धन्यवाद! किराया ${formatInr(b.fare?.total || 0)} है।`]
+      : ['🏁 Ride Completed', `Thank you! Your fare is ${formatInr(b.fare?.total || 0)}.`],
+    cancelled: () => state.lang === 'hi'
+      ? ['❌ बुकिंग रद्द हुई', 'ड्राइवर ने बुकिंग स्वीकार नहीं की। कृपया फिर से बुक करें या +91 9810248288 पर कॉल करें।']
+      : ['❌ Booking Cancelled', 'The driver could not accept this booking. Please book again or call +91 9810248288.']
   };
   let custAudioCtx = null;
   function unlockCustAudio() {
@@ -274,7 +708,7 @@
       if (custAudioCtx.state === 'suspended') custAudioCtx.resume();
     } catch (e) {}
   }
-  // Accept voice (v20): ghanti + ladki voice "Booking accept ho gayi hai, driver aa raha hai"
+  // Accept voice: bell + voice announcement
   let custAcceptAudio = null;
   function getCustAcceptAudio() {
     if (!custAcceptAudio) {
@@ -347,7 +781,7 @@
     const [title, body] = maker(booking);
     const bad = booking.status === 'cancelled';
     showCustBanner(title, body, bad);
-    // Accept par ghanti+voice wali mp3 (usme ghanti pehle se hai), baaki status par sirf ghanti
+    // Accept uses the bell + voice file; other statuses use the bell only
     if (booking.status === 'confirmed') playCustAcceptVoice();
     else playCustDing(bad);
     try { if (navigator.vibrate) navigator.vibrate(bad ? [400, 150, 400] : [300, 120, 300, 120, 500]); } catch (e) {}
@@ -360,49 +794,13 @@
       } catch (e) { try { new Notification(title, opts); } catch (e2) {} }
     }
   }
-  function refreshNotifyButtons() {
-    const supported = 'Notification' in window;
-    const perm = supported ? Notification.permission : 'unsupported';
-    const dismissed = (() => { try { return localStorage.getItem('rsNotifyDismissed') === '1'; } catch { return false; } })();
-    const home = $('homeNotifyBanner');
-    if (home) home.hidden = !supported || perm === 'granted' || dismissed;
-    if ($('homeNotifySub') && perm === 'denied') $('homeNotifySub').textContent = 'Notification band hai. Phone ki Settings mein is app ki notification chalu karo.';
-    const pb = $('profileNotifyBtn');
-    if (pb) {
-      if (!supported) { pb.textContent = '🔔 Is phone mein notification nahi chalegi'; pb.disabled = true; }
-      else if (perm === 'granted') { pb.textContent = '✅ Booking Notification Chalu Hai'; pb.classList.add('on'); }
-      else if (perm === 'denied') { pb.textContent = '🔔 Notification Band Hai — Settings Se Chalu Karo'; pb.classList.remove('on'); }
-      else { pb.textContent = '🔔 Booking Notification Chalu Karo'; pb.classList.remove('on'); }
-    }
-  }
+  function refreshNotifyButtons() { /* Built in: no banner or button is shown. */ }
   async function requestCustomerNotification() {
+    // Built in: permission is requested at booking; no banner is shown.
     unlockCustAudio();
-    if (!('Notification' in window)) { showToast('Is phone mein notification nahi chalegi.', 'error'); return; }
-    if (Notification.permission === 'granted') {
-      showToast('Notification pehle se chalu hai ✅', 'success');
-      playCustDing(false);
-      refreshNotifyButtons();
-      return;
-    }
-    if (Notification.permission === 'denied') {
-      showToast('Notification band hai. Phone ki Settings mein jaakar is app ki notification chalu karo.', 'error');
-      refreshNotifyButtons();
-      return;
-    }
-    try {
-      const perm = await Notification.requestPermission();
-      try { localStorage.removeItem('rsNotifyDismissed'); } catch (e) {}
-      if (perm === 'granted') {
-        showToast('Notification chalu ho gaya ✅ Driver accept karega to khabar milegi.', 'success');
-        playCustDing(false);
-        try { if (navigator.vibrate) navigator.vibrate(200); } catch (e) {}
-      } else {
-        showToast('Notification chalu nahi hua. Booking ki khabar app ke andar dikhegi.', 'info');
-      }
-    } catch (e) {
-      showToast('Notification chalu nahi ho paya.', 'error');
-    }
-    refreshNotifyButtons();
+    if (!('Notification' in window)) return;
+    if (Notification.permission !== 'default') return;
+    try { await Notification.requestPermission(); } catch (e) {}
   }
   let custPollBusy = false;
   async function pollCustomerBookings() {
@@ -431,18 +829,12 @@
           } else if (!seen[fresh.id]) {
             setNotifySeen(fresh.id, fresh.status);
           }
-        } catch (e) { /* booking server par nahi mili to chup raho */ }
+        } catch (e) { /* booking not found on server: stay silent */ }
       }
     } finally { custPollBusy = false; }
   }
   function startCustomerNotifications() {
     refreshNotifyButtons();
-    $('homeNotifyBtn')?.addEventListener('click', requestCustomerNotification);
-    $('profileNotifyBtn')?.addEventListener('click', requestCustomerNotification);
-    $('homeNotifyClose')?.addEventListener('click', () => {
-      try { localStorage.setItem('rsNotifyDismissed', '1'); } catch (e) {}
-      refreshNotifyButtons();
-    });
     $('custNotifyClose')?.addEventListener('click', (e) => {
       e.stopPropagation();
       if ($('custNotifyBanner')) $('custNotifyBanner').hidden = true;
@@ -476,7 +868,7 @@
     const phone = String(pr.phone || '').replace(/\D/g, '').slice(-10);
     if ($('profileName')) $('profileName').value = pr.name || '';
     if ($('profilePhone')) $('profilePhone').value = phone;
-    // Saved profile hai to form nahi, saved view dikhao (save ke baad bhi aisa hi na lage)
+    // Show the saved view instead of the form when a profile is saved
     if (pr.name && phone.length === 10) showProfileSaved({ name: pr.name, phone });
     else showProfileForm();
     renderMyRides();
@@ -505,18 +897,18 @@
   }
 
   function buildQuoteWhatsAppText() {
-    const pickup = $('pickupInput').value.trim() || 'Not specified';
-    const drop = $('dropInput').value.trim() || 'Not specified';
+    const pickup = $('pickupInput').value.trim() || t('notSpecified');
+    const drop = $('dropInput').value.trim() || t('notSpecified');
     const est = state.estimates.find((e) => e.vehicleId === state.selectedVehicleId) || state.estimates[0];
     return [
-      `Hello ${state.config?.brand?.name || 'Riddhi Shiddhi Cab Service'},`,
-      `I would like to book a cab (Faridabad to Greater Noida):`,
-      `• Trip Type: ${state.tripType.toUpperCase()}${state.tripType === 'outstation' ? ` (${state.tripSubType})` : ''}`,
-      `• Pickup: ${pickup}`,
-      `• Drop: ${drop}`,
-      `• Distance: ~${state.route.distanceKm} km (${formatDuration(state.route.durationMin)})`,
-      est ? `• Preferred Cab: ${est.vehicleName} (Andaaz kiraya ${formatInr(est.total)} — booking par confirm hoga)` : '',
-      `Please confirm availability.`
+      `${t('hello')} ${state.config?.brand?.name || 'Riddhi Shiddhi Cab Service'},`,
+      t('quoteIntro'),
+      `• ${t('tripType')}: ${tripTypeLabel(state.tripType)}${state.tripType === 'outstation' ? ` (${state.tripSubType})` : ''}`,
+      `• ${t('pickup')}: ${pickup}`,
+      `• ${t('destination')}: ${drop}`,
+      `• ${t('distance')}: ~${state.route.distanceKm} km (${formatDuration(state.route.durationMin)})`,
+      est ? `• ${t('preferredCab')}: ${est.vehicleName} (${t('estTotal')} ${formatInr(est.total)} — ${t('fareNote')})` : '',
+      t('confirmAvailability')
     ]
       .filter(Boolean)
       .join('\n');
@@ -525,20 +917,20 @@
   function buildBookingWhatsAppText(b) {
     return [
       `🚖 *${state.config?.brand?.name || 'Riddhi Shiddhi Cab Service'}*`,
-      `*Faridabad ↔ Greater Noida — Booking*`,
+      `*Faridabad ↔ Greater Noida — ${t('waBooking')}*`,
       ``,
-      `🆔 Booking ID: *${b.id}*`,
-      `🔐 Ride Start OTP: *${b.otp}*`,
-      `📍 Pickup: ${b.pickup}`,
-      `🏁 Drop: ${b.drop}`,
-      `🚘 Vehicle: ${b.vehicleName || ''}${b.driver?.vehicleModel ? ` (${b.driver.vehicleModel})` : ''}${b.driver?.plate ? ` · ${b.driver.plate}` : ''}`,
-      b.driver?.name ? `👨‍✈️ Driver: ${b.driver.name}${b.driver?.phone ? ` (${b.driver.phone})` : ''}` : '',
-      `👤 Passenger: ${b.customerName} (${b.customerPhone})`,
-      `🕒 Schedule: ${b.scheduledTime || 'Pick Up Now'}`,
-      `💳 Payment: ${paymentLabel(b.paymentMethod)} · Andaaz kiraya: *${formatInr(b.fare?.total)}* (booking par confirm hoga)`,
-      b.notes ? `📝 Note: ${b.notes}` : '',
+      `🆔 ${t('booking')} ID: *${b.id}*`,
+      `🔐 ${t('rideStartOtp')}: *${b.otp}*`,
+      `📍 ${t('pickup')}: ${b.pickup}`,
+      `🏁 ${t('destination')}: ${b.drop}`,
+      `🚘 ${t('waVehicle')}: ${b.vehicleName || ''}${b.driver?.vehicleModel ? ` (${b.driver.vehicleModel})` : ''}${b.driver?.plate ? ` · ${b.driver.plate}` : ''}`,
+      b.driver?.name ? `👨‍✈️ ${t('waDriver')}: ${b.driver.name}${b.driver?.phone ? ` (${b.driver.phone})` : ''}` : '',
+      `👤 ${t('waPassenger')}: ${b.customerName} (${b.customerPhone})`,
+      `🕒 ${t('waSchedule')}: ${scheduleLabel(b.scheduledTime)}`,
+      `💳 ${t('waPayment')}: ${paymentLabel(b.paymentMethod)} · ${t('estTotal')}: *${formatInr(b.fare?.total)}* (${t('fareNote')})`,
+      b.notes ? `📝 ${t('waNoteLabel')}: ${b.notes}` : '',
       ``,
-      `Call: +91 9810248288 | WhatsApp: +91 8860518404`
+      `${t('waCall')}: +91 9810248288 | WhatsApp: +91 8860518404`
     ]
       .filter(Boolean)
       .join('\n');
@@ -556,10 +948,10 @@
 
     if (state.tripType === 'airport') {
       bar.innerHTML = `
-        <span class="ctx-label">Quick Airport / Station:</span>
+        <span class="ctx-label">${t('quickAirport')}</span>
         <button type="button" class="ctx-chip" data-airport="IGI Airport Terminal 3">IGI Terminal 3</button>
         <button type="button" class="ctx-chip" data-airport="IGI Airport Terminal 1">IGI Terminal 1</button>
-        <button type="button" class="ctx-chip" data-airport="New Delhi Railway Station">New Delhi Rly Stn</button>
+        <button type="button" class="ctx-chip" data-airport="New Delhi Railway Station">New Delhi Railway Station</button>
       `;
       bar.querySelectorAll('[data-airport]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -574,9 +966,9 @@
       });
     } else if (state.tripType === 'outstation') {
       bar.innerHTML = `
-        <span class="ctx-label">Outstation Plan:</span>
-        <button type="button" class="ctx-chip ${state.tripSubType === 'oneway' ? 'active' : ''}" data-sub="oneway">One-Way Drop (Pay 1 Side)</button>
-        <button type="button" class="ctx-chip ${state.tripSubType === 'roundtrip' ? 'active' : ''}" data-sub="roundtrip">Round Trip (Min 250 km/day)</button>
+        <span class="ctx-label">${t('outstationPlan')}</span>
+        <button type="button" class="ctx-chip ${state.tripSubType === 'oneway' ? 'active' : ''}" data-sub="oneway">${t('oneWay')}</button>
+        <button type="button" class="ctx-chip ${state.tripSubType === 'roundtrip' ? 'active' : ''}" data-sub="roundtrip">${t('roundTrip')}</button>
       `;
       bar.querySelectorAll('[data-sub]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -587,7 +979,7 @@
       });
     } else if (state.tripType === 'rental') {
       bar.innerHTML = `
-        <span class="ctx-label">Rental Package:</span>
+        <span class="ctx-label">${t('rentalPackage')}</span>
         <button type="button" class="ctx-chip ${state.rentalPackage === '4hr_40km' ? 'active' : ''}" data-pkg="4hr_40km">4 hr · 40 km</button>
         <button type="button" class="ctx-chip ${state.rentalPackage === '8hr_80km' ? 'active' : ''}" data-pkg="8hr_80km">8 hr · 80 km</button>
         <button type="button" class="ctx-chip ${state.rentalPackage === '12hr_120km' ? 'active' : ''}" data-pkg="12hr_120km">12 hr · 120 km</button>
@@ -600,6 +992,12 @@
         });
       });
     }
+  }
+
+  function categoryLabel(cat) {
+    if (state.lang !== 'hi') return cat || '';
+    const map = { College: 'कॉलेज', University: 'विश्वविद्यालय', Metro: 'मेट्रो', Market: 'बाज़ार', Airport: 'एयरपोर्ट', Station: 'स्टेशन', Hospital: 'अस्पताल', Sector: 'सेक्टर', City: 'शहर', Hub: 'केंद्र', Custom: 'अपना पता' };
+    return map[cat] || cat || '';
   }
 
   // --- Autocomplete ---
@@ -624,10 +1022,10 @@
         menu.innerHTML = `
           <div class="autocomplete-item">
             <div class="ac-main">
-              <span class="ac-name">Use "${escapeHtml(filterText)}"</span>
-              <span class="ac-area">Custom address</span>
+              <span class="ac-name">${state.lang === 'hi' ? `“${escapeHtml(filterText)}” का उपयोग करें` : `Use “${escapeHtml(filterText)}”`}</span>
+              <span class="ac-area">${t('customAddress')}</span>
             </div>
-            <span class="ac-cat">Custom</span>
+            <span class="ac-cat">${t('custom')}</span>
           </div>
         `;
       } else {
@@ -639,7 +1037,7 @@
               <span class="ac-name">${escapeHtml(l.name)}</span>
               <span class="ac-area">${escapeHtml(l.area)}</span>
             </div>
-            <span class="ac-cat">${escapeHtml(l.category)}</span>
+            <span class="ac-cat">${escapeHtml(categoryLabel(l.category))}</span>
           </button>
         `
           )
@@ -673,7 +1071,7 @@
             if (!places.length || input.value.trim() !== q) return;
             menu.innerHTML = places.map((p) => {
               const name = p.display_name.split(',').slice(0, 3).join(',');
-              return `<button type="button" class="autocomplete-item" data-loc-name="${escapeHtml(name)}"><div class="ac-main"><span class="ac-name">${escapeHtml(name)}</span><span class="ac-area">Map se</span></div><span class="ac-cat">India</span></button>`;
+              return `<button type="button" class="autocomplete-item" data-loc-name="${escapeHtml(name)}"><div class="ac-main"><span class="ac-name">${escapeHtml(name)}</span><span class="ac-area">${t('fromMap')}</span></div><span class="ac-cat">${t('india')}</span></button>`;
             }).join('');
             menu.hidden = false;
             menu.querySelectorAll('.autocomplete-item').forEach((btn) => {
@@ -752,9 +1150,9 @@
               <div class="fleet-price">${formatInr(est.total)}</div>
             </div>
             <div class="fleet-specs">
-              <span>👤 ${est.seats} Seats</span>
-              <span>❄️ AC</span>
-              <span>🧳 ${est.luggage} Bags</span>
+              <span>${est.seats} ${t('seats')}</span>
+              <span>AC</span>
+              <span>${est.luggage} ${t('bags')}</span>
             </div>
           </button>
         `;
@@ -783,23 +1181,23 @@
     const b = est.breakdown;
 
     const rows = [];
-    rows.push({ label: `Base Fare (${est.vehicleName})`, val: formatInr(b.baseFare) });
+    rows.push({ label: `${t('baseFare')} (${est.vehicleName})`, val: formatInr(b.baseFare) });
     if (b.distanceFare > 0) {
-      rows.push({ label: `Distance Fare (${state.route.distanceKm} km)`, val: formatInr(b.distanceFare) });
+      rows.push({ label: `${t('distanceFare')} (${state.route.distanceKm} km)`, val: formatInr(b.distanceFare) });
     }
     if (b.airportFee > 0) {
-      rows.push({ label: 'Airport Entry & Fastag Allowance', val: formatInr(b.airportFee) });
+      rows.push({ label: t('airportFee'), val: formatInr(b.airportFee) });
     }
     if (b.driverAllowance > 0) {
-      rows.push({ label: 'Outstation Driver Allowance', val: formatInr(b.driverAllowance) });
+      rows.push({ label: t('driverAllowance'), val: formatInr(b.driverAllowance) });
     }
     if (b.nightCharge > 0) {
-      rows.push({ label: 'Night Express Allowance (11 PM – 5 AM)', val: formatInr(b.nightCharge) });
+      rows.push({ label: t('nightCharge'), val: formatInr(b.nightCharge) });
     }
     const perSeat = state.passengers >= 2 ? Math.round(est.total / state.passengers) : null;
 
     box.innerHTML = `
-      <div class="fb-title">Andaaz kiraya — booking par confirm hoga · ${escapeHtml(est.vehicleName)}</div>
+      <div class="fb-title">${t('fareNote')} · ${escapeHtml(est.vehicleName)}</div>
       ${rows
         .map(
           (r) => `
@@ -811,17 +1209,10 @@
         )
         .join('')}
       <div class="fb-row total">
-        <span>Andaaz total</span>
+        <span>${t('estimatedTotal')}</span>
         <strong class="tabular">${formatInr(est.total)}</strong>
       </div>
-      ${
-        perSeat
-          ? `<div class="fb-row" style="color:#34d399;font-size:0.8rem;margin-top:4px;">
-              <span>🎓 Group of ${state.passengers} passengers share</span>
-              <strong class="tabular">~${formatInr(perSeat)} / seat</strong>
-            </div>`
-          : ''
-      }
+      <div class="split-row"><span>${t('splitFare')}</span><span>2 ${t('people')} ${formatInr(Math.round(est.total/2))} · 3 ${t('people')} ${formatInr(Math.round(est.total/3))} · 4 ${t('people')} ${formatInr(Math.round(est.total/4))} ${t('each')}</span></div>
     `;
   }
 
@@ -829,7 +1220,7 @@
     const est = state.estimates.find((e) => e.vehicleId === state.selectedVehicleId) || state.estimates[0];
     if (!est) return;
     $('checkoutTotalAmount').textContent = formatInr(est.total);
-    $('checkoutTotalNote').textContent = `Andaaz kiraya — booking par confirm hoga · ${paymentLabel(state.paymentMethod)}`;
+    $('checkoutTotalNote').textContent = `${t('fareNote')} · ${paymentLabel(state.paymentMethod)}`;
   }
 
   // --- Interactive SVG Map ---
@@ -845,8 +1236,8 @@
   }
 
   function renderRouteSummaryAndMap() {
-    const pName = $('pickupInput').value.trim() || 'Select pickup';
-    const dName = $('dropInput').value.trim() || 'Select destination';
+    const pName = $('pickupInput').value.trim() || t('selectPickup');
+    const dName = $('dropInput').value.trim() || t('selectDrop');
     $('summaryPickupText').textContent = pName;
     $('summaryDropText').textContent = dName;
     $('mapDistVal').textContent = `${state.route.distanceKm} km`;
@@ -961,10 +1352,10 @@
               <span class="live-dot"></span>
               ${escapeHtml(statusLabel(booking.status))}
             </span>
-            <strong class="tabular" style="color:var(--gold);font-size:1rem;">Booking #${escapeHtml(booking.id)}</strong>
+            <strong class="tabular" style="color:var(--gold);font-size:1rem;">${t('booking')} #${escapeHtml(booking.id)}</strong>
           </div>
           <h2 style="margin:8px 0 2px;font-size:1.3rem;">
-            ${isCancelled ? 'This ride was cancelled' : booking.status === 'completed' ? 'Trip Completed — Thank you for riding with Riddhi Shiddhi!' : booking.status === 'pending' ? 'Booking mil gayi — driver ka intezaar hai' : `${escapeHtml(booking.driver?.name || 'Driver')} aa raha hai`}
+            ${isCancelled ? t('rideCancelled') : booking.status === 'completed' ? t('tripCompleted') : booking.status === 'pending' ? t('bookingReceived') : (state.lang === 'hi' ? `${escapeHtml(booking.driver?.name || t('driverDefault'))} आ रहे हैं` : `${escapeHtml(booking.driver?.name || t('driverDefault'))} is on the way`)}
           </h2>
           <p style="margin:0;color:var(--text-secondary);font-size:0.88rem;">
             ${escapeHtml(booking.pickup)} → ${escapeHtml(booking.drop)} · ${booking.distanceKm} km · ${formatDuration(booking.durationMin)}
@@ -972,7 +1363,7 @@
         </div>
         <div class="lt-otp-box">
           <div>
-            <small>Ride Start OTP</small>
+            <small>${t('rideStartOtp')}</small>
             <div class="lt-otp-digits">${escapeHtml(booking.otp)}</div>
           </div>
         </div>
@@ -987,7 +1378,7 @@
             return `
               <div class="lt-step ${cls}">
                 <div class="lt-step-bar"></div>
-                <span>${STAGE_LABELS[idx]}</span>
+                <span>${stageLabels()[idx]}</span>
               </div>
             `;
           }).join('')}
@@ -1001,9 +1392,9 @@
           <div class="lt-driver-head">
             <div class="driver-avatar">${initials}</div>
             <div>
-              <strong style="font-size:1.02rem;">${escapeHtml(booking.driver?.name || 'Riddhi Shiddhi Driver')}</strong>
+              <strong style="font-size:1.02rem;">${escapeHtml(booking.driver?.name || t('driverService'))}</strong>
               <div style="font-size:0.8rem;color:var(--text-secondary);">Faridabad ↔ Greater Noida</div>
-              ${booking.driver?.plate ? `<span class="driver-plate tabular">${escapeHtml(booking.driver.plate)}</span>` : '<span style="font-size:0.8rem;color:var(--text-secondary);">Gaadi number booking par confirm hoga</span>'}
+              ${booking.driver?.plate ? `<span class="driver-plate tabular">${escapeHtml(booking.driver.plate)}</span>` : `<span style="font-size:0.8rem;color:var(--text-secondary);">${t('platePending')}</span>`}
             </div>
           </div>
           <div style="font-size:0.84rem;color:var(--text-secondary);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -1013,27 +1404,27 @@
         </div>
 
         <div class="lt-trip-box">
-          <div class="fb-row"><span>Passenger</span><strong>${escapeHtml(booking.customerName)} (${escapeHtml(booking.customerPhone)})</strong></div>
-          <div class="fb-row"><span>Schedule</span><strong>${escapeHtml(booking.scheduledTime || 'Pick Up Now')}</strong></div>
-          <div class="fb-row"><span>Payment</span><strong>${paymentLabel(booking.paymentMethod)}</strong></div>
-          <div class="fb-row total"><span>Andaaz kiraya</span><strong class="tabular">${formatInr(booking.fare?.total)}</strong></div><div class="fare-note">Andaaz kiraya — booking par confirm hoga</div>
+          <div class="fb-row"><span>${t('passenger')}</span><strong>${escapeHtml(booking.customerName)} (${escapeHtml(booking.customerPhone)})</strong></div>
+          <div class="fb-row"><span>${t('schedule')}</span><strong>${escapeHtml(scheduleLabel(booking.scheduledTime))}</strong></div>
+          <div class="fb-row"><span>${t('payment')}</span><strong>${paymentLabel(booking.paymentMethod)}</strong></div>
+          <div class="fb-row total"><span>${t('estTotal')}</span><strong class="tabular">${formatInr(booking.fare?.total)}</strong></div><div class="fare-note">${t('fareNote')}</div>
         </div>
       </div>
 
       <div class="lt-actions">
         <a class="btn-wa-solid" href="${buildWhatsAppUrl(buildBookingWhatsAppText(booking))}" target="_blank" rel="noopener noreferrer">
-          WhatsApp par bhejo — Send dabana hoga
+          ${t('sendWhatsAppTap')}
         </a>
         <a class="btn-primary" href="tel:+919810248288">
-          Call Cab Service (+91 9810248288)
+          ${t('callCabService')}
         </a>
-        <button type="button" class="btn-secondary" id="ltReceiptBtn">View / Print Receipt</button>
+        <button type="button" class="btn-secondary" id="ltReceiptBtn">${t('viewReceipt')}</button>
         ${
           ['pending', 'confirmed'].includes(booking.status)
-            ? `<button type="button" class="btn-danger-outline" id="ltCancelBtn">Booking Cancel Karo</button>`
+            ? `<button type="button" class="btn-danger-outline" id="ltCancelBtn">${t('cancelBooking')}</button>`
             : ''
         }
-        <button type="button" class="btn-secondary" id="ltNewBookingBtn" style="margin-left:auto;">+ Book Another Cab</button>
+        <button type="button" class="btn-secondary" id="ltNewBookingBtn" style="margin-left:auto;">+ ${t('bookAnother')}</button>
       </div>
     `;
 
@@ -1069,22 +1460,23 @@
       errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
-    if (!pickup || !drop) return showErr('Pickup aur drop dono likho.');
-    if (pickup.trim().toLowerCase() === drop.trim().toLowerCase()) return showErr('Pickup aur drop ek hi jagah hai — drop alag chuno.');
-    if (customerName.length < 2) return showErr('Please enter passenger full name.');
-    if (!/^[6-9]\d{9}$/.test(rawPhone.slice(-10)) || rawPhone.length !== 10) return showErr('Sahi 10 digit mobile number likho (6-9 se shuru).');
+    if (!pickup || !drop) return showErr(t('errPickupDrop'));
+    if (pickup.trim().toLowerCase() === drop.trim().toLowerCase()) return showErr(t('errSamePlace'));
+    if (customerName.length < 2) return showErr(t('errName'));
+    if (!/^[6-9]\d{9}$/.test(rawPhone.slice(-10)) || rawPhone.length !== 10) return showErr(t('errPhone'));
 
     let scheduledTime = 'Pick Up Now';
     if (state.scheduleType === 'scheduled') {
       const d = $('schedDate').value;
       const tm = $('schedTime').value;
-      if (!d || !tm) return showErr('Pickup ki date aur time chuno.');
-      if (new Date(`${d}T${tm}`).getTime() <= Date.now()) return showErr('Ye time nikal gaya hai — aage ka time chuno ya Now dabao.');
+      if (!d || !tm) return showErr(t('errSchedule'));
+      if (new Date(`${d}T${tm}`).getTime() <= Date.now()) return showErr(t('errPastTime'));
       scheduledTime = `${d} · ${tm}`;
     }
 
     const btn = $('confirmBookingBtn');
     if (btn.disabled) return;
+    requestCustomerNotification(); // built-in permission, no banner
     bookingSubmitting = true;
     btn.disabled = true;
 
@@ -1125,14 +1517,14 @@
       renderLiveTracking();
       renderRouteSummaryAndMap();
       updateBadges();
-      showToast(`Booking ho gayi! #${created.id} · OTP ${created.otp}. WhatsApp khulega, Send dabana hoga.`, 'success');
+      showToast(state.lang === 'hi' ? `बुकिंग हो गई है! #${created.id} · OTP ${created.otp}। WhatsApp खुलेगा, कृपया सेंड दबाएँ।` : `Booking confirmed! #${created.id} · OTP ${created.otp}. WhatsApp will open — please tap Send.`, 'success');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       // Free WhatsApp route: opens prefilled chat to +91 8860518404; customer taps Send.
       // If the browser blocks the popup, the green WhatsApp button above remains as fallback.
       const waWin = window.open(buildWhatsAppUrl(buildBookingWhatsAppText(created)), '_blank', 'noopener,noreferrer');
-      if (!waWin) showToast('WhatsApp apne aap nahi khula. Upar hare WhatsApp button ko dabao, phir Send karo.', 'info');
+      if (!waWin) showToast(t('waNotOpened'), 'info');
     } catch (err) {
-      showErr(err.message || 'Could not complete booking. Please try again.');
+      showErr(t('bookingFailed'));
     } finally {
       bookingSubmitting = false;
       btn.disabled = false;
@@ -1140,8 +1532,8 @@
   }
 
   async function cancelBooking(id) {
-    if (!confirm('Booking cancel karni hai?')) return;
-    const reason = (prompt('Cancel ki wajah likho (optional)') || '').trim();
+    if (!confirm(t('confirmCancel'))) return;
+    const reason = (prompt(t('cancelReasonPrompt')) || '').trim();
     try {
       const data = await api(`/api/bookings/${encodeURIComponent(id)}/status`, {
         method: 'PATCH',
@@ -1155,8 +1547,8 @@
       rememberBooking(updated);
       setNotifySeen(updated.id, updated.status);
       renderLiveTracking(); renderMyRides(); updateBadges();
-      showToast('Booking cancel ho gayi.', 'success');
-    } catch (err) { showToast(err.message || 'Cancel nahi hua, call karo: +91 9810248288', 'error'); }
+      showToast(t('bookingCancelled'), 'success');
+    } catch (err) { showToast(t('cancelFailed'), 'error'); }
   }
 
   function updateBadges() {
@@ -1183,9 +1575,9 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>Abhi koi booking nahi hai</h3>
-          <p style="color:var(--text-muted);margin-bottom:16px;">Isi phone se ki gayi booking yahan dikhegi.</p>
-          <button type="button" class="btn-primary" id="emptyBookBtn">Book a Cab Now</button>
+          <h3>${t('emptyBookingsTitle')}</h3>
+          <p style="color:var(--text-muted);margin-bottom:16px;">${t('emptyBookingsSub')}</p>
+          <button type="button" class="btn-primary" id="emptyBookBtn">${t('bookCab')}</button>
         </div>
       `;
       $('emptyBookBtn')?.addEventListener('click', () => {
@@ -1211,24 +1603,26 @@
             </div>
             <div class="ride-meta-row">
               <span>🚘 ${escapeHtml(b.vehicleName)} · ${b.distanceKm} km</span>
-              <span>${escapeHtml(b.scheduledTime || formatDateShort(b.createdAt))}</span>
+              <span>${escapeHtml(b.scheduledTime ? scheduleLabel(b.scheduledTime) : formatDateShort(b.createdAt))}</span>
             </div>
             <div class="ride-meta-row">
-              <span>OTP: <strong style="color:var(--taxi-yellow);letter-spacing:0.12em;">${escapeHtml(b.otp)}</strong> · ${escapeHtml(b.driver?.name || 'Driver')}</span>
-              <span class="ride-price tabular">${formatInr(b.fare?.total)} <small>andaaz</small></span>
+              <span>OTP: <strong style="color:var(--taxi-yellow);letter-spacing:0.12em;">${escapeHtml(b.otp)}</strong> · ${escapeHtml(b.driver?.name || t('driverDefault'))}</span>
+              <span class="ride-price tabular">${formatInr(b.fare?.total)} <small>${t('estimated')}</small></span>
             </div>
             ${
               b.rating
-                ? `<div style="font-size:0.8rem;color:var(--taxi-yellow);">Your Rating: ${'★'.repeat(b.rating)}${'☆'.repeat(5 - b.rating)} ${b.feedback ? `<span style="color:var(--text-muted);">“${escapeHtml(b.feedback)}”</span>` : ''}</div>`
+                ? `<div style="font-size:0.8rem;color:var(--taxi-yellow);">${t('yourRating')}: ${'★'.repeat(b.rating)}${'☆'.repeat(5 - b.rating)} ${b.feedback ? `<span style="color:var(--text-muted);">“${escapeHtml(b.feedback)}”</span>` : ''}</div>`
                 : ''
             }
             <div class="ride-actions">
-              ${isActive ? `<button type="button" class="btn-primary btn-sm" data-track="${b.id}">Track Live</button>` : ''}
-              <button type="button" class="btn-secondary btn-sm" data-receipt="${b.id}">Receipt</button>
+              ${isActive ? `<button type="button" class="btn-primary btn-sm" data-track="${b.id}">${t('trackLive')}</button>` : ''}
+              <button type="button" class="btn-secondary btn-sm" data-receipt="${b.id}">${t('receipt')}</button>
               <a class="btn-wa-solid btn-sm" href="${buildWhatsAppUrl(buildBookingWhatsAppText(b))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              ${b.status === 'completed' && !b.rating ? `<button type="button" class="btn-secondary btn-sm" data-rate="${b.id}">★ Rate</button>` : ''}
-              <button type="button" class="btn-secondary btn-sm" data-rebook="${b.id}">Rebook</button>
-              ${['pending', 'confirmed'].includes(b.status) ? `<button type="button" class="btn-danger-outline" data-cancel="${b.id}">Booking Cancel Karo</button>` : ''}
+              ${b.status === 'completed' && !b.rating ? `<button type="button" class="btn-secondary btn-sm" data-rate="${b.id}">★ ${t('rate')}</button>` : ''}
+              <button type="button" class="btn-primary btn-sm" data-rebook="${b.id}">${t('rebook')}</button>
+              <a class="btn-wa-solid btn-sm" href="https://wa.me/?text=${encodeURIComponent(t('shareTripText') + ': ' + b.pickup + ' → ' + b.drop + ' · ' + t('waDriver') + ': ' + (b.driver?.name || t('shareDriverTbd')) + (b.driver?.plate ? ' · ' + t('shareVehicle') + ': ' + b.driver.plate : '') + ' · ' + t('booking') + ': ' + b.id + ' · Riddhi Shiddhi Cab Service, ' + t('waCall') + ': 9810248288')}" target="_blank" rel="noopener noreferrer">${t('shareTrip')}</a>
+              <a class="btn-secondary btn-sm" href="https://wa.me/918860518404?text=${encodeURIComponent(t('supportText') + ' — ' + t('booking') + ': ' + b.id + ', ' + b.pickup + ' → ' + b.drop)}" target="_blank" rel="noopener noreferrer">${t('helpSupport')}</a>
+              ${['pending', 'confirmed'].includes(b.status) ? `<button type="button" class="btn-danger-outline" data-cancel="${b.id}">${t('cancelBooking')}</button>` : ''}
             </div>
           </div>
         `;
@@ -1265,7 +1659,7 @@
         renderLiveTracking();
         switchView('rides');
         triggerEstimate();
-        showToast('Route pre-filled — review and confirm your rebooking!', 'info');
+        showToast(t('rebookToast'), 'info');
       })
     );
     grid.querySelectorAll('[data-cancel]').forEach((btn) =>
@@ -1284,44 +1678,44 @@
         <div class="receipt-top">
           <div class="receipt-brand">
             <h4>RIDDHI SHIDDHI CAB SERVICE</h4>
-            <small>Faridabad ↔ Greater Noida · All Colleges &amp; Knowledge Park</small>
+            <small>${t('footerTag')}</small>
             <div style="font-size:0.78rem;color:#475569;margin-top:4px;">
-              Call: +91 9810248288 · WhatsApp: +91 8860518404
+              ${t('waCall')}: +91 9810248288 · WhatsApp: +91 8860518404
             </div>
           </div>
           <div class="receipt-meta">
-            <div><strong>Booking #${escapeHtml(b.id)}</strong></div>
-            <div>Date: ${escapeHtml(formatDateShort(b.createdAt))}</div>
-            <div>Status: <strong style="text-transform:uppercase;">${escapeHtml(b.status)}</strong></div>
+            <div><strong>${t('booking')} #${escapeHtml(b.id)}</strong></div>
+            <div>${t('date')}: ${escapeHtml(formatDateShort(b.createdAt))}</div>
+            <div>${t('status')}: <strong>${escapeHtml(statusLabel(b.status))}</strong></div>
           </div>
         </div>
 
         <div class="receipt-otp-strip">
-          <span><strong>Ride Start OTP</strong> (Share with driver at pickup)</span>
+          <span><strong>${t('rideStartOtp')}</strong> (${t('otpShareNote')})</span>
           <strong class="tabular">${escapeHtml(b.otp)}</strong>
         </div>
 
         <div class="receipt-grid">
-          <div><small>Passenger</small><strong>${escapeHtml(b.customerName)}</strong><div>${escapeHtml(b.customerPhone)}</div></div>
-          <div><small>Driver &amp; Cab</small><strong>${escapeHtml(b.driver?.name || 'Assigned')}</strong><div>${escapeHtml(b.driver?.vehicleModel || b.vehicleName || '')}${b.driver?.plate ? ' · ' + escapeHtml(b.driver.plate) : ''}</div></div>
-          <div><small>Pickup</small><strong>${escapeHtml(b.pickup)}</strong></div>
-          <div><small>Destination</small><strong>${escapeHtml(b.drop)}</strong></div>
-          <div><small>Trip Details</small><strong>${escapeHtml((b.tripType || 'local').toUpperCase())} · ${b.distanceKm} km (${formatDuration(b.durationMin)})</strong></div>
-          <div><small>Schedule &amp; Payment</small><strong>${escapeHtml(b.scheduledTime || 'Pick Up Now')} · ${paymentLabel(b.paymentMethod)}</strong></div>
+          <div><small>${t('passenger')}</small><strong>${escapeHtml(b.customerName)}</strong><div>${escapeHtml(b.customerPhone)}</div></div>
+          <div><small>${t('driverVehicle')}</small><strong>${escapeHtml(b.driver?.name || t('toBeAssigned'))}</strong><div>${escapeHtml(b.driver?.vehicleModel || b.vehicleName || '')}${b.driver?.plate ? ' · ' + escapeHtml(b.driver.plate) : ''}</div></div>
+          <div><small>${t('pickup')}</small><strong>${escapeHtml(b.pickup)}</strong></div>
+          <div><small>${t('destination')}</small><strong>${escapeHtml(b.drop)}</strong></div>
+          <div><small>${t('tripDetails')}</small><strong>${escapeHtml(tripTypeLabel(b.tripType || 'local'))} · ${b.distanceKm} km (${formatDuration(b.durationMin)})</strong></div>
+          <div><small>${t('schedulePayment')}</small><strong>${escapeHtml(scheduleLabel(b.scheduledTime))} · ${paymentLabel(b.paymentMethod)}</strong></div>
         </div>
 
         <div class="receipt-fares">
-          <div class="rf-row"><span>Base Fare (${escapeHtml(b.vehicleName)})</span><span class="tabular">${formatInr(b.fare?.baseFare)}</span></div>
-          ${b.fare?.distanceFare ? `<div class="rf-row"><span>Distance Fare</span><span class="tabular">${formatInr(b.fare.distanceFare)}</span></div>` : ''}
-          ${b.fare?.airportFee ? `<div class="rf-row"><span>Airport Allowance</span><span class="tabular">${formatInr(b.fare.airportFee)}</span></div>` : ''}
-          ${b.fare?.driverAllowance ? `<div class="rf-row"><span>Driver Allowance</span><span class="tabular">${formatInr(b.fare.driverAllowance)}</span></div>` : ''}
-          ${b.fare?.nightCharge ? `<div class="rf-row"><span>Night Allowance</span><span class="tabular">${formatInr(b.fare.nightCharge)}</span></div>` : ''}
-          <div class="rf-row rf-total">          <div class="rf-row rf-total"><span>Andaaz kiraya — booking par confirm hoga</span><span class="tabular">${formatInr(b.fare?.total)}</span></div>
+          <div class="rf-row"><span>${t('baseFare')} (${escapeHtml(b.vehicleName)})</span><span class="tabular">${formatInr(b.fare?.baseFare)}</span></div>
+          ${b.fare?.distanceFare ? `<div class="rf-row"><span>${t('distanceFare')}</span><span class="tabular">${formatInr(b.fare.distanceFare)}</span></div>` : ''}
+          ${b.fare?.airportFee ? `<div class="rf-row"><span>${t('airportAllowance')}</span><span class="tabular">${formatInr(b.fare.airportFee)}</span></div>` : ''}
+          ${b.fare?.driverAllowance ? `<div class="rf-row"><span>${t('driverAllowance')}</span><span class="tabular">${formatInr(b.fare.driverAllowance)}</span></div>` : ''}
+          ${b.fare?.nightCharge ? `<div class="rf-row"><span>${t('nightCharge')}</span><span class="tabular">${formatInr(b.fare.nightCharge)}</span></div>` : ''}
+          <div class="rf-row rf-total">          <div class="rf-row rf-total"><span>${t('fareNote')}</span><span class="tabular">${formatInr(b.fare?.total)}</span></div>
         </div>
 
         <div class="receipt-foot">
-          <span>Thank you for choosing Riddhi Shiddhi Cab Service!</span>
-          <span>WhatsApp: +91 8860518404 | Call: +91 9810248288</span>
+          <span>${t('thankYou')}</span>
+          <span>WhatsApp: +91 8860518404 | ${t('waCall')}: +91 9810248288</span>
         </div>
       </div>
     `;
@@ -1334,7 +1728,7 @@
     if (!b) return;
     state.ratingBookingId = bookingId;
     state.ratingStars = 5;
-    $('rateRideSummary').textContent = `${b.vehicleName} · Driver: ${b.driver?.name || 'Driver'} · Booking #${b.id}`;
+    $('rateRideSummary').textContent = `${b.vehicleName} · ${t('waDriver')}: ${b.driver?.name || t('driverDefault')} · ${t('booking')} #${b.id}`;
     $('rateFeedback').value = '';
     updateStarButtons();
     $('rateModal').hidden = false;
@@ -1373,7 +1767,7 @@
       await fetchEstimate();
     } catch (err) {
       console.error('Init failed:', err);
-      showToast('Server se jud nahi paya. Call / WhatsApp karo.', 'error');
+      showToast(t('serverError'), 'error');
     }
   }
 
@@ -1399,8 +1793,8 @@
   $('profileSaveBtn')?.addEventListener('click', () => {
     const name = $('profileName').value.trim();
     const phone = $('profilePhone').value.replace(/\D/g, '').slice(-10);
-    if (name.length < 2) return showToast('Naam likho', 'error');
-    if (!/^[6-9]\d{9}$/.test(phone)) return showToast('Sahi 10 digit mobile number likho (6-9 se shuru)', 'error');
+    if (name.length < 2) return showToast(t('errName'), 'error');
+    if (!/^[6-9]\d{9}$/.test(phone)) return showToast(t('errPhone'), 'error');
     saveProfile(name, phone);
     $('customerName').value = name;
     $('customerPhone').value = phone;
@@ -1413,10 +1807,15 @@
   });
 
   // Language toggle
-  $('langToggleBtn').addEventListener('click', () => {
-    state.lang = state.lang === 'en' ? 'hi' : 'en';
+  $('langToggleBtn').addEventListener('click', (e) => {
+    const pill = e.target.closest ? e.target.closest('.lang-pill') : null;
+    const next = pill && (pill.dataset.lang === 'hi' || pill.dataset.lang === 'en')
+      ? pill.dataset.lang
+      : (state.lang === 'en' ? 'hi' : 'en');
+    if (next === state.lang) return;
+    state.lang = next;
     applyLanguage();
-    showToast(state.lang === 'hi' ? 'Language switched to Hinglish!' : 'Language switched to English!', 'info');
+    showToast(t('langSwitched'), 'info');
   });
 
   // Trip Mode tabs
@@ -1428,7 +1827,7 @@
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      // Trip type badalne par pickup/drop nahi badlega (customer ki jagah wahi rahegi)
+      // Changing trip type keeps the customer's pickup/drop unchanged
       renderContextualBar();
       triggerEstimate();
     });
@@ -1436,17 +1835,17 @@
 
   // GPS button
   $('useGpsBtn').addEventListener('click', () => {
-    if (!navigator.geolocation) return showToast('GPS is phone mein nahi hai', 'error');
-    showToast('Location dhoondh rahe hain...', 'info');
+    if (!navigator.geolocation) return showToast(t('gpsUnavailable'), 'error');
+    showToast(t('gpsFinding'), 'info');
     navigator.geolocation.getCurrentPosition(async (pos) => {
       try {
         const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&zoom=16`);
         const d = await r.json();
-        $('pickupInput').value = (d.display_name || 'Meri location').split(',').slice(0, 3).join(',');
-      } catch (e) { $('pickupInput').value = 'Meri location'; }
+        $('pickupInput').value = (d.display_name || t('myLocation')).split(',').slice(0, 3).join(',');
+      } catch (e) { $('pickupInput').value = t('myLocation'); }
       triggerEstimate();
-      showToast('Location mil gayi', 'success');
-    }, () => showToast('Location ki permission do', 'error'));
+      showToast(t('gpsFound'), 'success');
+    }, () => showToast(t('gpsPermission'), 'error'));
   });
 
   // Swap button
@@ -1482,7 +1881,7 @@
       state.passengers++;
       $('passengerCountDisplay').textContent = String(state.passengers);
     } else {
-      showToast(`Selected cab seats up to ${maxSeats} passengers. Choose a larger SUV for more.`, 'info');
+      showToast(state.lang === 'hi' ? `चुने गए वाहन में अधिकतम ${maxSeats} यात्री बैठ सकते हैं। अधिक यात्रियों के लिए बड़ा वाहन चुनें।` : `The selected vehicle seats up to ${maxSeats} passengers. Please choose a larger vehicle for more passengers.`, 'info');
     }
   });
 
@@ -1529,13 +1928,13 @@
   const isIOS = /iphone|ipad|ipod/i.test(ua);
   const isInAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
   const installHelpText = () => {
-    if (isInAppBrowser) return 'Chrome mein kholo, phir 3 dot ⋮ dabao, phir "Install app" dabao';
-    if (isIOS) return 'Neeche Share button dabao, phir "Add to Home Screen" dabao';
-    return 'Chrome mein kholo, 3 dot ⋮ dabao, phir "Install app" dabao';
+    if (isInAppBrowser) return t('installHelpInApp');
+    if (isIOS) return t('installHelpIos');
+    return t('installHelpChrome');
   };
   const lsFlag = (k) => { try { return localStorage.getItem(k) === '1'; } catch (err) { return false; } };
   const setLsFlag = (k) => { try { localStorage.setItem(k, '1'); } catch (err) {} };
-  // Purana session wala band bhi permanent kar do
+  // Make an old session dismissal permanent
   try { if (sessionStorage.getItem('rsInstallDismissed') === '1') setLsFlag('rsInstallDismissed'); } catch (err) {}
   if (isStandaloneApp()) setLsFlag('rsCustomerAppInstalled');
   const refreshInstallBanner = () => {
@@ -1550,7 +1949,7 @@
     installBanner.hidden = false;
     if (installSub) {
       installSub.textContent = deferredPrompt
-        ? 'Home screen par icon aa jayega, booking ek tap mein khulegi'
+        ? t('installSubReady')
         : installHelpText();
     }
     $('nativeInstallBox').hidden = !deferredPrompt;
@@ -1571,7 +1970,7 @@
     deferredPrompt = null;
     window.__deferredInstallPrompt = null;
     refreshInstallBanner();
-    showToast('App install ho gaya! Home screen se kholo.', 'success');
+    showToast(t('installSuccess'), 'success');
   });
   const promptInstall = async () => {
     if (!deferredPrompt) {
@@ -1596,7 +1995,7 @@
   };
   $('homeInstallBtn')?.addEventListener('click', promptInstall);
   $('homeInstallClose')?.addEventListener('click', () => {
-    setLsFlag('rsInstallDismissed'); // ✕ = permanent band, dobara nahi dikhega
+    setLsFlag('rsInstallDismissed'); // close = permanent dismissal
     if (installBanner) installBanner.hidden = true;
   });
   $('installAppBtn').addEventListener('click', () => {
@@ -1604,7 +2003,7 @@
     $('installModal').hidden = false;
   });
   $('triggerNativeInstallBtn').addEventListener('click', promptInstall);
-  // Browser tab mein khula ho par app pehle se installed hai to banner hata do
+  // Hide the banner if the app is already installed
   if (navigator.getInstalledRelatedApps) {
     navigator.getInstalledRelatedApps().then((apps) => {
       if (apps && apps.length) { setLsFlag('rsCustomerAppInstalled'); refreshInstallBanner(); }
@@ -1646,9 +2045,9 @@
       rememberBooking(data.booking);
       $('rateModal').hidden = true;
       renderMyRides();
-      showToast('Thank you for rating Riddhi Shiddhi Cab Service!', 'success');
+      showToast(t('ratingThanks'), 'success');
     } catch (err) {
-      showToast(err.message || 'Could not submit rating', 'error');
+      showToast(t('ratingFailed'), 'error');
     }
   });
 
@@ -1671,7 +2070,51 @@
     }
   });
 
+
+  // v23: profile avatar, saved places, emergency number, quick buttons
+  function paintProfileExtra(){
+    try{
+      const p=JSON.parse(localStorage.getItem('rsProfile')||'null');
+      const av=$('profileAvatar'); if(av) av.textContent=(p&&p.name?p.name.trim()[0]:'R').toUpperCase();
+      const saved=JSON.parse(localStorage.getItem('rsSavedPlaces')||'{}');
+      const pl=$('plSaved'); const _plLabel=(n)=> n==='Ghar' ? t('placeHome') : n==='Hostel' ? t('placeHostel') : n==='College' ? t('placeCollege') : n; if(pl) pl.textContent=Object.keys(saved).length?Object.keys(saved).map(_plLabel).join(', '):'—';
+      const em=localStorage.getItem('rsEmergency')||'';
+      const eb=$('plEmergency'); if(eb) eb.textContent=em?('+91 '+em):t('add');
+      const box=$('savedPlaces');
+      if(box){
+        const names=['Ghar','Hostel','College'];
+        const placeLabel=(n)=> n==='Ghar' ? t('placeHome') : n==='Hostel' ? t('placeHostel') : t('placeCollege');
+        box.innerHTML=names.map(n=>saved[n]
+          ? `<button type="button" data-saved="${n}">${placeLabel(n)}: ${escapeHtml(saved[n].slice(0,26))}</button>`
+          : `<button type="button" data-saveplace="${n}">+ ${state.lang==='hi' ? placeLabel(n)+' सहेजें' : 'Save '+placeLabel(n)}</button>`).join('');
+        box.querySelectorAll('[data-saved]').forEach(b=>b.addEventListener('click',()=>{ $('pickupInput').value=saved[b.dataset.saved]; triggerEstimate(); }));
+        box.querySelectorAll('[data-saveplace]').forEach(b=>b.addEventListener('click',()=>{
+          const v=$('pickupInput').value.trim(); if(!v) return showToast(t('errPickupFirst'),'error');
+          saved[b.dataset.saveplace]=v; localStorage.setItem('rsSavedPlaces',JSON.stringify(saved));
+          paintProfileExtra(); showToast(state.lang==='hi' ? 'स्थान सहेज लिया गया है — केवल इसी फ़ोन में।' : 'Place saved — on this phone only.','success');
+        }));
+      }
+    }catch(e){}
+  }
+  document.querySelectorAll('[data-pq]').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.pq;
+    if(k==='booking'){ document.getElementById('myRidesGrid')?.scrollIntoView({behavior:'smooth'}); }
+    if(k==='saved'){ switchView('rides'); }
+    if(k==='safety'){ document.getElementById('sosBtn')?.click(); }
+    if(k==='help'){ window.open('https://wa.me/918860518404','_blank'); }
+  }));
+  $('plEmergency')?.addEventListener('click',()=>{
+    const cur=localStorage.getItem('rsEmergency')||'';
+    const v=prompt(t('emergencyPrompt'),cur);
+    if(v===null) return;
+    const d=v.replace(/\D/g,'').slice(-10);
+    if(!/^[6-9]\d{9}$/.test(d)) return showToast(t('errPhoneShort'),'error');
+    localStorage.setItem('rsEmergency',d); paintProfileExtra(); showToast(t('emergencySaved'),'success');
+  });
+  paintProfileExtra();
+  applyLanguage();
   init();
+  setTimeout(paintProfileExtra,600);
 })();
 
   setInterval(async () => {
@@ -1682,7 +2125,7 @@
         let el = document.getElementById('driverLiveBar');
         if (!el) { el = document.createElement('a'); el.id = 'driverLiveBar'; el.target = '_blank'; el.style.cssText = 'position:fixed;bottom:90px;left:16px;z-index:9998;background:#16a34a;color:#fff;border-radius:24px;padding:12px 16px;font-weight:700;text-decoration:none'; document.body.appendChild(el); }
         el.href = `https://maps.google.com/?q=${d.location.lat},${d.location.lon}`;
-        el.textContent = '🚖 Driver live location dekho';
+        el.textContent = localStorage.getItem('rsLang') === 'hi' ? '🚖 ड्राइवर का लाइव स्थान देखें' : '🚖 View Driver’s Live Location';
       } else { const el=document.getElementById('driverLiveBar'); if(el) el.remove(); }
     } catch (e) {}
   }, 15000);
