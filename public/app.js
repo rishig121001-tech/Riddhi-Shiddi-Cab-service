@@ -23,7 +23,6 @@
       modeRental: 'Hourly Rental',
       labelPickup: 'PICKUP LOCATION',
       labelDrop: 'DROP DESTINATION',
-      popularRoutes: 'Popular:',
       step2Title: 'Select Vehicle',
       step3Title: 'Passenger Details',
       schedNow: 'Now',
@@ -259,10 +258,24 @@
     if (pr.name && !$('customerName').value) $('customerName').value = pr.name;
     if (pr.phone && !$('customerPhone').value) $('customerPhone').value = String(pr.phone).replace(/\D/g, '').slice(-10);
   }
+  function showProfileSaved(pr) {
+    if ($('profileSavedName')) $('profileSavedName').textContent = pr.name || '';
+    if ($('profileSavedPhone')) $('profileSavedPhone').textContent = pr.phone ? `+91 ${String(pr.phone).replace(/\D/g, '').slice(-10)}` : '';
+    if ($('profileSavedView')) $('profileSavedView').hidden = false;
+    if ($('profileFormWrap')) $('profileFormWrap').hidden = true;
+  }
+  function showProfileForm() {
+    if ($('profileSavedView')) $('profileSavedView').hidden = true;
+    if ($('profileFormWrap')) $('profileFormWrap').hidden = false;
+  }
   function renderProfile() {
     const pr = loadProfile();
+    const phone = String(pr.phone || '').replace(/\D/g, '').slice(-10);
     if ($('profileName')) $('profileName').value = pr.name || '';
-    if ($('profilePhone')) $('profilePhone').value = String(pr.phone || '').replace(/\D/g, '').slice(-10);
+    if ($('profilePhone')) $('profilePhone').value = phone;
+    // Saved profile hai to form nahi, saved view dikhao (save ke baad bhi aisa hi na lage)
+    if (pr.name && phone.length === 10) showProfileSaved({ name: pr.name, phone });
+    else showProfileForm();
     renderMyRides();
   }
 
@@ -1378,89 +1391,6 @@
       $('schedDate').value = soon.toISOString().slice(0, 10);
       $('schedTime').value = `${String(soon.getHours()).padStart(2, '0')}:${String(soon.getMinutes()).padStart(2, '0')}`;
 
-      // Render popular routes chips
-      $('popularRoutesChips').innerHTML = (state.config.popularRoutes || [])
-        .map(
-          (r) => `
-        <button type="button" class="route-chip" data-route-id="${r.id}">${escapeHtml(r.label)}</button>
-      `
-        )
-        .join('');
-
-      $('popularRoutesChips').querySelectorAll('.route-chip').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const r = state.config.popularRoutes.find((x) => x.id === btn.dataset.routeId);
-          if (!r) return;
-          state.tripType = r.tripType;
-          if (r.tripSubType) state.tripSubType = r.tripSubType;
-          $('pickupInput').value = (state.config.locations.find((l) => l.id === r.pickupId) || {}).name || '';
-          $('dropInput').value = (state.config.locations.find((l) => l.id === r.dropId) || {}).name || '';
-          document.querySelectorAll('.trip-mode-btn').forEach((m) =>
-            m.classList.toggle('active', m.dataset.trip === state.tripType)
-          );
-          renderContextualBar();
-          triggerEstimate();
-        });
-      });
-
-      // Render 1-Tap Greater Noida Knowledge Park & All Colleges Selector
-      const collegeQuickList = [
-        { id: 'gn-kp1', short: 'Knowledge Park I' },
-        { id: 'gn-kp2', short: 'Knowledge Park II' },
-        { id: 'gn-kp3', short: 'Knowledge Park III' },
-        { id: 'gn-kp5', short: 'Knowledge Park V' },
-        { id: 'gn-sharda', short: 'Sharda Univ.' },
-        { id: 'gn-galgotias', short: 'Galgotias Univ.' },
-        { id: 'gn-niu', short: 'NIU' },
-        { id: 'gn-bennett', short: 'Bennett Univ.' },
-        { id: 'gn-niet', short: 'NIET' },
-        { id: 'gn-gniot', short: 'GNIOT' },
-        { id: 'gn-glbajaj', short: 'GL Bajaj' },
-        { id: 'gn-iilm', short: 'IILM Univ.' },
-        { id: 'gn-its', short: 'ITS College' },
-        { id: 'gn-accurate', short: 'Accurate Inst.' },
-        { id: 'gn-mangalmay', short: 'Mangalmay' },
-        { id: 'gn-lloyd', short: 'Lloyd College' },
-        { id: 'gn-dronacharya', short: 'Dronacharya' },
-        { id: 'gn-jims', short: 'JIMS' },
-        { id: 'gn-parchowk', short: 'Pari Chowk' }
-      ];
-
-      const renderCollegeChips = () => {
-        const currentDrop = $('dropInput').value.trim();
-        $('collegeQuickChips').innerHTML = collegeQuickList
-          .map((item) => {
-            const loc = state.config.locations.find((l) => l.id === item.id);
-            if (!loc) return '';
-            const isActive = currentDrop === loc.name;
-            return `<button type="button" class="college-chip ${isActive ? 'active' : ''}" data-college-id="${loc.id}" title="${escapeHtml(loc.name)}">${escapeHtml(item.short)}</button>`;
-          })
-          .join('');
-
-        $('collegeQuickChips').querySelectorAll('.college-chip').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const loc = state.config.locations.find((l) => l.id === btn.dataset.collegeId);
-            if (!loc) return;
-            if (state.tripType !== 'local') {
-              state.tripType = 'local';
-              document.querySelectorAll('.trip-mode-btn').forEach((m) =>
-                m.classList.toggle('active', m.dataset.trip === 'local')
-              );
-              renderContextualBar();
-            }
-            if (!/faridabad|ballabhgarh|nit|ajronda|mujesar|badarpur/i.test($('pickupInput').value)) {
-              $('pickupInput').value = 'Faridabad Sector 15 (Metro / Market)';
-            }
-            $('dropInput').value = loc.name;
-            renderCollegeChips();
-            triggerEstimate();
-            showToast(`Destination set: ${loc.name}`, 'info');
-          });
-        });
-      };
-      renderCollegeChips();
-      $('dropInput').addEventListener('change', renderCollegeChips);
-
       setupAutocomplete('pickupInput', 'pickupMenu');
       setupAutocomplete('dropInput', 'dropMenu');
       renderNearbyCabs();
@@ -1494,10 +1424,13 @@
     saveProfile(name, phone);
     $('customerName').value = name;
     $('customerPhone').value = phone;
-    const msg = $('profileSavedMsg');
-    msg.hidden = false;
-    msg.textContent = `Save ho gaya: ${name} · +91 ${phone}. Booking mein ye apne aap aa jayega.`;
+    showProfileSaved({ name, phone });
     showToast('Profile save ho gaya', 'success');
+  });
+
+  $('profileEditBtn')?.addEventListener('click', () => {
+    showProfileForm();
+    $('profileName')?.focus();
   });
 
   // Language toggle

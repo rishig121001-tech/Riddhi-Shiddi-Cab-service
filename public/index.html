@@ -8,9 +8,9 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
-  <link rel="stylesheet" href="/styles.css?v=20261231-4" />
+  <link rel="stylesheet" href="/styles.css?v=20261231-7" />
 <style>html,body{overflow-x:hidden!important;max-width:100vw;width:100%}*{box-sizing:border-box}</style><style>@media(max-width:600px){.container{padding:0 10px!important}body{font-size:15px}}</style><style>.fleet-list{grid-template-columns:1fr!important}.fleet-card{max-width:100%!important}img{max-width:100%!important}</style><style>html,body{margin:0!important;padding:0!important;width:100vw!important;overflow-x:hidden!important}.container{width:100%!important;max-width:100vw!important;margin:0!important;padding:0 8px!important;box-sizing:border-box!important}main,section,div{max-width:100vw!important;box-sizing:border-box!important}</style><style>@media(max-width:600px){#installAppBtn{display:flex!important;width:34px!important;height:34px!important}.topbar-inner{gap:4px!important}.lang-pill{padding:4px 6px!important;font-size:11px!important}}</style><style>@media(max-width:600px){.brand-emblem{width:36px!important}.brand-text{font-size:13px!important}}</style><style>
-/* v2026-12-31.4 Home/Rides/Profile */
+/* v2026-12-31.6 Home/Rides/Profile */
 .mobile-bottom-nav{grid-template-columns:repeat(3,1fr)!important}
 .home-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px;width:100%}
 .home-rides-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:16px;background:linear-gradient(90deg,#ff6b00,#ffb800);color:#0b162c;font-size:1.15rem;font-weight:900;cursor:pointer;padding:14px}
@@ -23,7 +23,7 @@
 .build-version{opacity:.65;font-size:.78rem;text-align:center;padding:10px}
 @media(max-width:600px){.home-action-row{grid-template-columns:1fr 1fr 1fr}.home-action-btn{font-size:.78rem}}
 
-/* v2026-12-31.4 Home mockup layout: everything key in first screen */
+/* v2026-12-31.6 Home mockup layout: everything key in first screen */
 .main-shell{padding:12px 0 24px}
 .hm{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .hm-banner{position:relative;height:185px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,153,0,.35);background:#0a152b}
@@ -62,7 +62,7 @@
  #sosBtn{bottom:82px!important;right:12px!important;padding:9px 13px!important;font-size:13px;border-radius:999px!important;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 }
 
-/* v2026-12-31.4 Rides mockup layout */
+/* v2026-12-31.6 Rides mockup layout */
 #view-rides .booking-workspace{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}
 #view-rides .map-sidebar{display:none}
 #view-rides .booking-studio{gap:10px}
@@ -81,15 +81,6 @@
 #view-rides .route-fields input{font-size:.98rem;font-weight:700;padding:6px 0}
 #view-rides .gps-btn{padding:6px 9px}
 #view-rides .swap-btn{align-self:center}
-#view-rides .quick-routes-row{margin-top:10px;display:flex;align-items:center;gap:6px}
-#view-rides .quick-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-#view-rides .route-chip{white-space:nowrap;font-size:.72rem;padding:6px 9px}
-#view-rides .colleges-strip{margin-top:8px;padding:9px 10px}
-#view-rides .colleges-strip-head{margin-bottom:6px}
-#view-rides .colleges-title{font-size:.76rem}
-#view-rides .colleges-sub{display:none}
-#view-rides .colleges-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-#view-rides .college-chip{white-space:nowrap;font-size:.72rem;padding:6px 9px}
 #view-rides .schedule-row{margin-top:10px}
 #view-rides .schedule-toggle{display:flex;gap:6px;margin-bottom:8px}
 #view-rides .sched-btn{flex:1;padding:8px;border-radius:999px;font-size:.78rem}
@@ -128,6 +119,57 @@
  #view-rides .checkout-footer{position:sticky;bottom:66px;z-index:50;background:rgba(8,17,36,.97);border:1px solid rgba(255,153,0,.35);border-radius:16px;padding:10px}
  #view-rides .btn-book-submit{width:calc(100% - 88px)}
 }
+
+/* v2026-12-31.6 mobile layout audit: no squeezed/overlapping columns */
+#checkoutForm .form-field{min-width:0}
+#checkoutForm input{box-sizing:border-box;max-width:100%;min-width:0}
+#checkoutForm .phone-input-wrap{width:100%;max-width:100%}
+#checkoutForm .phone-input-wrap input{flex:1 1 auto;min-width:0;width:auto}
+#checkoutForm .promo-input-row{display:flex;gap:8px;width:100%}
+#checkoutForm .promo-input-row input{flex:1 1 auto;min-width:0;width:auto}
+#checkoutForm .promo-input-row .btn-secondary{flex:0 0 auto}
+#checkoutForm .payment-pills{grid-template-columns:repeat(3,minmax(0,1fr))}
+#checkoutForm .pay-pill{min-width:0;padding:10px 2px}
+#checkoutForm .stepper{box-sizing:border-box;max-width:100%}
+#view-rides .route-fields,#view-rides .field-wrap,#view-rides .input-with-actions{min-width:0}
+#view-rides .route-fields input{min-width:0}
+#view-rides .schedule-picker .form-field{min-width:0}
+#view-rides .schedule-picker input{box-sizing:border-box;max-width:100%;min-width:0;width:100%}
+.hm-trust{flex-wrap:wrap;justify-content:center}
+@media(max-width:600px){
+ #checkoutForm .passenger-grid{grid-template-columns:1fr!important}
+ #view-rides .schedule-picker .form-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #view-rides .schedule-picker input{padding:9px 6px;font-size:.84rem}
+ #view-profile .form-field input{box-sizing:border-box;max-width:100%;min-width:0}
+ #view-profile .phone-input-wrap input{flex:1 1 auto;min-width:0;width:auto}
+ .hm-route{gap:6px;padding:10px}
+ .hm-route b{font-size:.84rem}
+ .hm-trust{font-size:.66rem;gap:4px 10px}
+}
+
+/* v2026-12-31.6 Rides clean layout, no truncation */
+#view-rides .route-fields input{font-size:.88rem;letter-spacing:0;width:100%;text-overflow:ellipsis}
+#view-rides .route-fields input:focus{text-overflow:clip}
+#view-rides .panel-header{gap:8px}
+#view-rides .panel-header h2{white-space:nowrap;font-size:1.16rem}
+#view-rides .route-estimate-pills{margin-left:auto;gap:6px;flex-shrink:0}
+#view-rides .meta-pill{white-space:nowrap;padding:4px 8px;font-size:.72rem}
+#view-rides .fleet-card{flex-basis:34%;min-width:126px}
+#view-rides .fleet-info-row{width:100%;min-width:0}
+#view-rides .fleet-info-row>div{min-width:0;width:100%}
+#view-rides .fleet-title{font-size:.8rem;line-height:1.18;overflow-wrap:anywhere;white-space:normal}
+#view-rides .fleet-price{white-space:nowrap}
+
+/* v2026-12-31.7 Profile saved view + history chips clear of SOS */
+.profile-saved-msg{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:rgba(22,163,74,.18);border:1px solid rgba(74,222,128,.55);color:#7CFC9A;font-weight:900;font-size:1rem;text-align:center}
+.profile-saved-card{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(8,17,36,.65)}
+.profile-saved-card small{display:block;opacity:.7;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.profile-saved-card strong{display:block;font-size:1.08rem;color:#fff;overflow-wrap:anywhere}
+.profile-saved-note{margin:10px 2px 0;opacity:.8;font-size:.85rem}
+#profileEditBtn{width:100%;margin-top:12px;min-height:48px}
+#view-profile .filter-bar{flex-wrap:wrap;padding-right:104px;max-width:100%}
+#view-profile .rides-grid{padding-bottom:120px}
+@media(max-width:600px){#view-profile .section-head{gap:10px}#view-profile .filter-bar{padding-right:100px}}
 </style></head>
 <body>
 <div id="introSplash" style="position:fixed;inset:0;z-index:9999;background:#061636;display:flex;align-items:center;justify-content:center"><video src="assets/intro.mp4?v=2" autoplay muted playsinline style="width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain"></video></div><script>setTimeout(function(){var s=document.getElementById('introSplash');if(s)s.remove();},3200);</script>
@@ -293,7 +335,7 @@
                       <input
                         type="text"
                         id="pickupInput"
-                        placeholder="Faridabad Sector 15" value="Faridabad Sector 15 (Metro / Market)"
+                        placeholder="Faridabad Sector 15" value="Faridabad Sector 15 (Metro / Market)" title="Faridabad Sector 15 (Metro / Market)"
                         autocomplete="off"
                       />
                       <button class="gps-btn" id="useGpsBtn" type="button" title="Use Current GPS Location">
@@ -312,7 +354,7 @@
                       <input
                         type="text"
                         id="dropInput"
-                        placeholder="Knowledge Park, Greater Noida" value="Knowledge Park III (Sharda / GL Bajaj / ITS Hub)"
+                        placeholder="Knowledge Park, Greater Noida" value="Knowledge Park III (Sharda / GL Bajaj / ITS Hub)" title="Knowledge Park III (Sharda / GL Bajaj / ITS Hub)"
                         autocomplete="off"
                       />
                     </div>
@@ -342,21 +384,6 @@
                     <input type="time" id="schedTime" />
                   </div>
                 </div>
-              </div>
-              </div>
-              <!-- Quick Popular Routes -->
-              <div class="quick-routes-row">
-                <span class="quick-label" data-i18n="popularRoutes">Popular:</span>
-                <div class="quick-chips" id="popularRoutesChips"></div>
-              </div>
-
-              <!-- Dedicated Faridabad -> Greater Noida All Colleges & Knowledge Park Picker -->
-              <div class="colleges-strip">
-                <div class="colleges-strip-head">
-                  <span class="colleges-title">🎓 All Colleges &amp; Knowledge Park</span>
-                  <span class="colleges-sub">Direct from Faridabad</span>
-                </div>
-                <div class="colleges-chips" id="collegeQuickChips"></div>
               </div>
             </div>
 
@@ -388,9 +415,9 @@
                 <div>
                   <h2 data-i18n="step3Title">Passenger Details</h2>
                 </div>
+              </div>
 
-
-              <div class="form-grid-2">
+              <div class="form-grid-2 passenger-grid">
                 <div class="form-field">
                   <label for="customerName" data-i18n="labelName">Passenger Full Name *</label>
                   <input type="text" id="customerName" placeholder="e.g., Rahul Sharma" required />
@@ -404,7 +431,7 @@
                 </div>
               </div>
 
-              <div class="form-grid-2">
+              <div class="form-grid-2 passenger-grid">
                 <div class="form-field">
                   <label for="passengerCount" data-i18n="labelPassengers">Passengers</label>
                   <div class="stepper">
@@ -613,18 +640,28 @@
             <div><span class="step-tag">PROFILE</span><h2 style="margin:4px 0">Your account</h2>
             <p style="margin:0;opacity:.8;font-size:.88rem">Naam aur mobile sirf isi phone mein save hoga. Dusre customer ko nahi dikhega.</p></div>
           </div>
-          <div class="form-grid-2">
-            <div class="form-field"><label for="profileName">Naam</label><input type="text" id="profileName" placeholder="Aapka naam" autocomplete="name" /></div>
-            <div class="form-field"><label for="profilePhone">Mobile number</label><div class="phone-input-wrap"><span class="country-code">+91</span><input type="tel" id="profilePhone" placeholder="Mobile number" maxlength="10" autocomplete="tel" /></div></div>
+          <div id="profileFormWrap">
+            <div class="form-grid-2">
+              <div class="form-field"><label for="profileName">Naam</label><input type="text" id="profileName" placeholder="Aapka naam" autocomplete="name" /></div>
+              <div class="form-field"><label for="profilePhone">Mobile number</label><div class="phone-input-wrap"><span class="country-code">+91</span><input type="tel" id="profilePhone" placeholder="Mobile number" maxlength="10" autocomplete="tel" /></div></div>
+            </div>
+            <button type="button" class="btn-primary" id="profileSaveBtn" style="width:100%;margin-top:12px">Profile Save Karo</button>
           </div>
-          <button type="button" class="btn-primary" id="profileSaveBtn" style="width:100%;margin-top:12px">Profile Save Karo</button>
-          <p id="profileSavedMsg" style="margin:10px 0 0;font-size:.88rem" hidden></p>
+          <div id="profileSavedView" hidden>
+            <p id="profileSavedMsg" class="profile-saved-msg">✓ Profile save ho gaya</p>
+            <div class="profile-saved-card">
+              <div><small>Naam</small><strong id="profileSavedName"></strong></div>
+              <div><small>Mobile number</small><strong id="profileSavedPhone"></strong></div>
+            </div>
+            <p class="profile-saved-note">Booking mein ye naam-number apne aap aa jayega.</p>
+            <button type="button" class="btn-secondary" id="profileEditBtn">Edit Profile</button>
+          </div>
           <div class="home-action-row" style="margin-top:14px">
             <a class="home-action-btn wa" href="https://wa.me/918860518404" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a class="home-action-btn call" href="tel:+919810248288">📞 Call</a>
             <button type="button" class="home-action-btn" id="profileRidesBtn">🚖 Rides</button>
           </div>
-          <div class="build-version">Riddhi Shiddhi Cab Service · v2026-12-31.4</div>
+          <div class="build-version">Riddhi Shiddhi Cab Service · v2026-12-31.7</div>
         </div>
         
         <div class="section-head">
@@ -717,7 +754,7 @@
         <a href="tel:+919810248288">Call: +91 9810248288</a>
       </div>
     </div>
-  <div class="build-version">v2026-12-31.4<span class="nav-badge nav-badge-orange" id="adminActiveBadge" hidden>0</span></div></footer>
+  <div class="build-version">v2026-12-31.7<span class="nav-badge nav-badge-orange" id="adminActiveBadge" hidden>0</span></div></footer>
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
@@ -832,6 +869,6 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/app.js?v=20261231-4"></script>
-<script>document.getElementById('liveMapBtn').onclick=async()=>{try{const r=await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||''));const d=await r.json();if(d.location){window.open('https://maps.google.com/?q='+d.location.lat+','+d.location.lon,'_blank');}else{alert('Driver abhi live nahi hai. Booking ke baad driver ki live location yahan dikhegi.');}}catch(e){alert('Driver abhi live nahi hai.');}};</script><script>document.getElementById('hindiPill').onclick=function(e){e.stopPropagation();var map={'Home':'होम','Rides':'राइड','Profile':'प्रोफाइल','Live Map':'लाइव मैप','WhatsApp':'व्हाट्सएप','Choose Trip & Route':'यात्रा चुनें','Local City':'शहर के अंदर','Airport':'एयरपोर्ट','Outstation':'बाहर जाना','Hourly Rental':'घंटे के हिसाब से','PICKUP LOCATION':'कहाँ से लेना है','DROP DESTINATION':'कहाँ जाना है','Popular:':'लोकप्रिय:','WhatsApp Booking':'व्हाट्सएप बुकिंग'};document.querySelectorAll('span,button,h2,label,p').forEach(function(el){if(el.children.length===0&&map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];});document.querySelectorAll('.lang-pill').forEach(function(p){p.classList.remove('active')});this.classList.add('active');};</script><script>var mv=document.getElementById('mapViewport');if(mv){mv.style.cursor='pointer';mv.onclick=async()=>{try{const r=await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||''));const d=await r.json();if(d.location){window.open('https://maps.google.com/?q='+d.location.lat+','+d.location.lon,'_blank');return;}}catch(e){}window.open('https://maps.google.com/?saddr=Faridabad&daddr=Knowledge+Park+Greater+Noida','_blank');};}</script><button id="sosBtn" style="position:fixed;bottom:90px;right:16px;z-index:9999;background:#dc2626;color:#fff;border:0;border-radius:24px;padding:12px 16px;font-weight:800">🆘 SOS</button><script>document.getElementById('sosBtn').onclick=function(){if(confirm('SOS: Riddhi Shiddhi Cab ko call karen?'))location.href='tel:+919810248288';};</script></body>
+  <script src="/app.js?v=20261231-7"></script>
+<script>document.getElementById('liveMapBtn').onclick=async()=>{try{const r=await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||''));const d=await r.json();if(d.location){window.open('https://maps.google.com/?q='+d.location.lat+','+d.location.lon,'_blank');}else{alert('Driver abhi live nahi hai. Booking ke baad driver ki live location yahan dikhegi.');}}catch(e){alert('Driver abhi live nahi hai.');}};</script><script>document.getElementById('hindiPill').onclick=function(e){e.stopPropagation();var map={'Home':'होम','Rides':'राइड','Profile':'प्रोफाइल','Live Map':'लाइव मैप','WhatsApp':'व्हाट्सएप','Choose Trip & Route':'यात्रा चुनें','Local City':'शहर के अंदर','Airport':'एयरपोर्ट','Outstation':'बाहर जाना','Hourly Rental':'घंटे के हिसाब से','PICKUP LOCATION':'कहाँ से लेना है','DROP DESTINATION':'कहाँ जाना है','WhatsApp Booking':'व्हाट्सएप बुकिंग'};document.querySelectorAll('span,button,h2,label,p').forEach(function(el){if(el.children.length===0&&map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];});document.querySelectorAll('.lang-pill').forEach(function(p){p.classList.remove('active')});this.classList.add('active');};</script><script>var mv=document.getElementById('mapViewport');if(mv){mv.style.cursor='pointer';mv.onclick=async()=>{try{const r=await fetch('/api/driver-location?booking='+(localStorage.getItem('lastBookingId')||''));const d=await r.json();if(d.location){window.open('https://maps.google.com/?q='+d.location.lat+','+d.location.lon,'_blank');return;}}catch(e){}window.open('https://maps.google.com/?saddr=Faridabad&daddr=Knowledge+Park+Greater+Noida','_blank');};}</script><button id="sosBtn" style="position:fixed;bottom:90px;right:16px;z-index:9999;background:#dc2626;color:#fff;border:0;border-radius:24px;padding:12px 16px;font-weight:800">🆘 SOS</button><script>document.getElementById('sosBtn').onclick=function(){if(confirm('SOS: Riddhi Shiddhi Cab ko call karen?'))location.href='tel:+919810248288';};</script></body>
 </html>
