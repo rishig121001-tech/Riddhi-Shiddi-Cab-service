@@ -1,34 +1,129 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Riddhi Shiddhi Admin</title>
-<style>body{margin:0;font-family:sans-serif;background:#061636;color:#fff;padding:16px}h1{font-size:22px;margin:8px 0}.card{background:#0b2450;border-radius:16px;padding:16px;margin:12px 0}button{background:#f97316;color:#fff;border:0;border-radius:24px;padding:14px 18px;font-weight:700;width:100%;margin:8px 0;font-size:16px}.green{background:#16a34a}input,select{width:100%;padding:14px;border-radius:12px;border:0;font-size:16px;box-sizing:border-box;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0b2450;border-radius:16px;padding:14px}.stat b{font-size:24px;display:block}.drv{display:flex;gap:12px;align-items:center}.drv img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f97316}a{color:#4ade80;font-weight:700}.small{opacity:.85;font-size:14px}</style>
-<meta name="theme-color" content="#f97316"><link rel="icon" href="/icon-192.png"></head>
-<body><div class="drv" style="margin:4px 0 8px"><img src="/assets/rishi.jpg" alt="Rishi Kumar" style="width:72px;height:72px"><div><h1 style="margin:0">👑 Riddhi Shiddhi Admin</h1><div style="font-weight:800;font-size:18px">Rishi Kumar</div><div class="small">📞 +91 8802807111</div></div></div><div class="small">Faridabad ↔ Greater Noida · All Colleges &amp; Knowledge Park · Sirf malik ke liye</div>
-<div class="card" id="login"><p style="font-weight:800;margin:0 0 8px">Admin PIN daalo</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button onclick="login()">Admin Kholo</button></div>
+<title>Riddhi Shiddhi Admin</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;padding:14px 14px 96px;min-height:100vh;background:radial-gradient(900px 500px at 85% -5%,rgba(249,115,22,.28),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(37,99,235,.25),transparent 60%),linear-gradient(180deg,#071a3d 0%,#04102a 55%,#020817 100%)}
+h1{font-size:21px;margin:0;letter-spacing:.2px}
+.brand{display:flex;align-items:center;gap:11px;margin:2px 0 14px}
+.brand img{width:46px;height:46px;border-radius:13px;object-fit:cover;box-shadow:0 0 18px rgba(249,115,22,.55);border:1px solid rgba(249,115,22,.6)}
+.brand .sub{color:#fb923c;font-size:11px;font-weight:800;letter-spacing:3px}
+.brand .tag{color:#93b4e8;font-size:12px}
+.card{background:linear-gradient(145deg,rgba(23,52,110,.92),rgba(8,25,61,.96));border:1px solid rgba(96,145,255,.28);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.glow{border-color:rgba(249,115,22,.65);box-shadow:0 0 0 1px rgba(249,115,22,.25),0 0 26px rgba(249,115,22,.28),0 14px 34px rgba(0,0,0,.5)}
+button{background:linear-gradient(180deg,#ff8a2a,#f97316);color:#fff;border:0;border-radius:16px;padding:14px 16px;font-weight:800;width:100%;margin:8px 0;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(249,115,22,.35)}
+button:active{transform:scale(.985)}
+.green{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 8px 20px rgba(22,163,74,.35)}
+.grey{background:linear-gradient(180deg,#334155,#1e293b);box-shadow:none}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(96,145,255,.35);background:rgba(3,12,34,.75);color:#fff;font-size:17px;margin:6px 0;outline:none}
+input::placeholder{color:#7d97c4}
+input:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
+.small{color:#a9c2ec;font-size:13.5px;line-height:1.45}
+.secTitle{font-size:17px;font-weight:800;margin:18px 2px 4px;display:flex;justify-content:space-between;align-items:center}
+.secTitle span{color:#7d97c4;font-size:12px;font-weight:600}
+/* profile hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(30,64,140,.95),rgba(10,28,68,.97) 55%,rgba(124,45,18,.55))}
+.hero:before{content:'';position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(249,115,22,.35);box-shadow:0 0 60px rgba(249,115,22,.35)}
+.profile{display:flex;gap:14px;align-items:center;position:relative}
+.profile img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid #f97316;box-shadow:0 0 22px rgba(249,115,22,.6)}
+.pname{font-size:23px;font-weight:800;line-height:1.15}
+.pill{display:inline-block;background:rgba(3,12,34,.7);border:1px solid rgba(96,145,255,.4);border-radius:999px;padding:4px 11px;font-size:12.5px;margin:5px 0;color:#cfe0ff}
+.onlineBox{margin-left:auto;text-align:center;position:relative;flex:0 0 auto}
+.onlineBox .lbl2{font-weight:900;letter-spacing:1px;font-size:14px;color:#ffb37a;margin-bottom:6px}
+.switch{width:84px;height:44px;border-radius:999px;background:#475569;position:relative;cursor:pointer;border:0;padding:0;margin:0;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.switch .knob{position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff;transition:left .22s;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.switch.on{background:linear-gradient(90deg,#f97316,#ff9a3d);box-shadow:0 0 18px rgba(249,115,22,.65)}
+.switch.on .knob{left:44px}
+.switch.greenOn.on{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 0 18px rgba(34,197,94,.6)}
+.switch span.lbl{position:absolute;top:13px;font-weight:900;font-size:12px}
+.switch .onLbl{left:12px}.switch .offLbl{right:10px}
+/* stats */
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:linear-gradient(150deg,rgba(23,52,110,.92),rgba(8,25,61,.96));border:1px solid rgba(96,145,255,.28);border-radius:18px;padding:13px 12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.stat .t{color:#93b4e8;font-size:11.5px;font-weight:700}
+.stat b{font-size:25px;display:block;margin-top:3px}
+.stat .ic{font-size:19px}
+/* live + map */
+.liveRow{display:flex;gap:12px}
+.liveCard{flex:1.25}
+.mapThumb{flex:1;border-radius:20px;min-height:118px;position:relative;overflow:hidden;border:1px solid rgba(96,145,255,.35);background:linear-gradient(rgba(96,145,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(96,145,255,.14) 1px,transparent 1px),radial-gradient(circle at 60% 45%,rgba(249,115,22,.35),transparent 45%),linear-gradient(150deg,#0a2350,#050f2c);background-size:26px 26px,26px 26px,100% 100%,100% 100%;cursor:pointer}
+.mapThumb:before{content:'';position:absolute;left:12%;bottom:8%;width:75%;height:60%;border-top:4px solid rgba(249,115,22,.85);border-right:4px solid rgba(249,115,22,.85);border-radius:0 60px 0 0;transform:rotate(-8deg)}
+.mapPin{position:absolute;left:56%;top:34%;width:18px;height:18px;border-radius:50%;background:#3b82f6;border:3px solid #fff;box-shadow:0 0 0 9px rgba(59,130,246,.3),0 0 22px rgba(59,130,246,.9)}
+.mapLbl{position:absolute;left:10px;bottom:9px;font-size:12px;font-weight:700;color:#cfe0ff;text-shadow:0 1px 4px #000}
+/* voice */
+.voiceRow{display:flex;gap:11px}
+.voiceCard{flex:1;border-radius:18px;padding:15px 10px;text-align:center;background:linear-gradient(150deg,rgba(23,52,110,.9),rgba(8,25,61,.95));border:1.5px solid rgba(96,145,255,.3);cursor:pointer;position:relative;margin:0;box-shadow:none;font-size:16px}
+.voiceCard .face{font-size:38px;display:block}
+.voiceCard small{display:block;color:#93b4e8;font-weight:600;margin-top:2px}
+.voiceCard.sel{border-color:#f97316;background:linear-gradient(150deg,rgba(154,52,18,.85),rgba(30,41,90,.95));box-shadow:0 0 22px rgba(249,115,22,.4)}
+.voiceCard .tick{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:#f97316;color:#fff;font-size:14px;line-height:24px;display:none}
+.voiceCard.sel .tick{display:block}
+/* booking */
+.bk{position:relative}
+.badge{display:inline-block;background:linear-gradient(90deg,#dc2626,#f97316);border-radius:9px;padding:5px 11px;font-weight:900;font-size:12.5px;letter-spacing:.6px;box-shadow:0 0 16px rgba(220,38,38,.55)}
+.badgeSt{background:rgba(37,99,235,.35);border:1px solid rgba(96,145,255,.5);box-shadow:none}
+.fareBig{font-size:40px;font-weight:900;margin:8px 0 2px}
+.route{margin:10px 0 4px}
+.rrow{display:flex;gap:11px;align-items:flex-start;padding:5px 0}
+.dot{width:13px;height:13px;border-radius:50%;margin-top:4px;flex:0 0 auto}
+.dot.g{background:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.9)}
+.dot.o{background:#f97316;box-shadow:0 0 10px rgba(249,115,22,.9)}
+.rlab{color:#4ade80;font-size:12px;font-weight:800}
+.rlab.o{color:#fb923c}
+.btnRow{display:flex;gap:11px}
+.btnRow button{flex:1}
+.reject{background:rgba(127,29,29,.35);border:1.5px solid #ef4444;color:#fca5a5;box-shadow:none}
+@keyframes alarmFlash{0%,100%{background:linear-gradient(150deg,#dc2626,#7f1d1d)}50%{background:linear-gradient(150deg,#991b1b,#450a0a)}}
+#alarmBanner{display:none;border-radius:20px;padding:17px;margin:12px 0;animation:alarmFlash .7s infinite;border:1px solid #f87171;box-shadow:0 0 30px rgba(220,38,38,.6)}
+#alarmBanner button{background:#fff;color:#b91c1c;font-size:18px;box-shadow:none}
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(4,13,36,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(96,145,255,.3);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;background:none;box-shadow:none;margin:0;padding:5px 0;font-size:11.5px;color:#8aa6d8;border-radius:12px}
+.bnav button .nic{display:block;font-size:21px;margin-bottom:1px}
+.bnav button.act{color:#fb923c}
+a{color:#4ade80;font-weight:700;text-decoration:none}
+.drv{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(96,145,255,.18)}
+.drv:first-of-type{border-top:0}
+.drv img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2.5px solid #f97316;box-shadow:0 0 14px rgba(249,115,22,.45)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<meta name="theme-color" content="#071a3d"><link rel="icon" href="/icon-192.png"></head>
+<body>
+<div class="brand"><img src="/icon-192.png" alt=""><div><h1>Riddhi Shiddhi</h1><div class="sub">A D M I N</div><div class="tag">Premium Cab Partner App</div></div></div>
+<div class="card hero" id="secHome"><div class="profile"><img src="/assets/rishi.jpg" alt="Rishi Kumar"><div><div class="pname">Rishi Kumar</div><span class="pill">👑 Malik · Admin</span><div class="small">📞 +91 8802807111</div><div class="small">Faridabad ↔ Greater Noida · All Colleges &amp; Knowledge Park</div></div></div></div>
+<div class="card glow" id="login"><p style="font-weight:800;font-size:19px;margin:0 0 8px">Admin PIN daalo</p><p class="small" style="margin:0 0 10px">Sirf malik ke liye hai.</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button onclick="login()">Admin Kholo →</button></div>
 <div id="main" style="display:none">
-<div class="grid">
-<div class="stat">Aaj ki Booking<b id="sToday">0</b></div>
-<div class="stat">Aaj ki Kamai<b id="sEarn">₹0</b><span class="small" id="sComm"></span></div>
-<div class="stat">Driver Online<b id="sOnline">0</b></div>
-<div class="stat">Chal rahi Ride<b id="sActive">0</b><span class="small" id="sPending"></span></div>
+<div class="grid2" id="secEarn">
+<div class="stat"><div class="t">📅 Aaj ki Booking</div><b id="sToday">0</b></div>
+<div class="stat" style="border-color:rgba(249,115,22,.6);box-shadow:0 0 20px rgba(249,115,22,.25)"><div class="t">💰 Aaj ki Kamai</div><b id="sEarn">₹0</b><span class="small" id="sComm"></span></div>
+<div class="stat"><div class="t">🟢 Driver Online</div><b id="sOnline">0</b></div>
+<div class="stat"><div class="t">🚖 Chal rahi Ride</div><b id="sActive">0</b><span class="small" id="sPending"></span></div>
 </div>
-<div class="card"><div style="font-weight:800;font-size:18px">📍 Live Driver — kon kahan hai</div><div id="liveList" class="small">Load ho raha hai...</div></div>
-<div class="card"><div style="font-weight:800;font-size:18px">🚖 Booking List</div><div id="bookingList" class="small">Load ho raha hai...</div></div>
-<div class="card"><div style="font-weight:800;font-size:18px">👨‍✈️ Driver List</div><div id="driverList" class="small">Load ho raha hai...</div></div>
-<div class="card"><div style="font-weight:800;font-size:18px">➕ Naya Driver Jodo</div>
+<div class="secTitle">📍 Live Driver <span>Kon kahan hai</span></div>
+<div class="card" style="margin-top:6px"><div id="liveList" class="small">Load ho raha hai...</div></div>
+<div class="secTitle" id="secBookings">🚖 Booking List <span>Har booking par 10%</span></div>
+<div class="card" style="margin-top:6px"><div id="bookingList" class="small">Load ho raha hai...</div></div>
+<div class="secTitle" id="secDrivers">👨‍✈️ Driver List</div>
+<div class="card" style="margin-top:6px"><div id="driverList" class="small">Load ho raha hai...</div></div>
+<div class="card glow"><div style="font-weight:800;font-size:18px;margin-bottom:8px">➕ Naya Driver Jodo</div>
 <input id="nName" placeholder="Driver ka naam">
 <input id="nMobile" type="tel" inputmode="numeric" placeholder="Mobile number (10 digit) — isi se login hoga">
 <input id="nCar" placeholder="Gaadi number (abhi khali chhod sakte ho)">
 <input id="nVehicle" placeholder="Gaadi ka naam (jaise Swift Dzire)">
 <input id="nPhoto" placeholder="Photo ka link (khali chhoda to aam photo lagegi)">
 <button class="green" onclick="addDriver()">Driver Jodo</button><div id="addMsg" class="small"></div></div>
-<button onclick="loadAll()">🔄 Dobara Check Karo</button>
+<button class="grey" onclick="loadAll()">🔄 Dobara Check Karo</button>
 </div>
+<nav class="bnav" id="bnav" style="display:none">
+<button class="act" onclick="goSec('secHome',this)"><span class="nic">🏠</span>Home</button>
+<button onclick="goSec('secDrivers',this)"><span class="nic">👨‍✈️</span>Drivers</button>
+<button onclick="goSec('secBookings',this)"><span class="nic">🧾</span>Bookings</button>
+<button onclick="goSec('secEarn',this)"><span class="nic">📊</span>Earnings</button>
+</nav>
 <script>
 let PIN='';
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function api(path,opts){const r=await fetch(path,{...(opts||{}),headers:{'Content-Type':'application/json','x-driver-pin':PIN,...((opts||{}).headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Galti ho gayi');return d;}
 async function login(){PIN=document.getElementById('pin').value.trim();try{await api('/api/admin-stats');}catch(e){alert('PIN galat hai');return;}
-document.getElementById('login').style.display='none';document.getElementById('main').style.display='block';loadAll();setInterval(loadAll,15000);}
+document.getElementById('login').style.display='none';document.getElementById('main').style.display='block';document.getElementById('bnav').style.display='flex';loadAll();setInterval(loadAll,15000);}
 async function loadAll(){try{
 const [st,dr,bk]=await Promise.all([api('/api/admin-stats'),api('/api/drivers'),api('/api/bookings')]);
 document.getElementById('sToday').textContent=st.todayBookings;
@@ -39,11 +134,13 @@ document.getElementById('sActive').textContent=st.activeRides;
 document.getElementById('sPending').textContent='Nayi booking intezaar mein: '+st.pendingBookings;
 document.getElementById('liveList').innerHTML=dr.drivers.length?dr.drivers.map(d=>`<div class="drv" style="margin:10px 0"><img src="${esc(d.photo)}" alt=""><div><b>${esc(d.name)}</b> ${d.online?'🟢 Online':'🔴 Offline'}<br>${esc(d.vehicleModel||'')}${d.carNumber?' · '+esc(d.carNumber):' · Gaadi number abhi nahi'}<br>${d.location?`<a target="_blank" href="https://maps.google.com/?q=${d.location.lat},${d.location.lon}">📍 Map par dekho kahan hai</a>`:'Location ON nahi hai'}</div></div>`).join(''):'Koi driver nahi hai';
 document.getElementById('driverList').innerHTML=dr.drivers.map(d=>`<div class="drv" style="margin:10px 0"><img src="${esc(d.photo)}" alt=""><div><b>${esc(d.name)}</b> · 📞 +91 ${esc(d.mobile)}<br>${esc(d.vehicleModel||'')}${d.carNumber?' · '+esc(d.carNumber):''}<br>Kamai ₹${d.earnings} · Tumhara 10% ₹${d.commission} · Driver ka ₹${d.driverShare} · Poori ride ${d.completedTrips}</div></div>`).join('');
-document.getElementById('bookingList').innerHTML=bk.bookings.length?bk.bookings.slice(0,30).map(b=>`<div style="border-top:1px solid #1e3a6e;padding:10px 0"><b>${esc(b.id)}</b> · ${esc(b.status)} · Kiraya ₹${b.fare?.total||''} (10% ₹${Math.round((b.fare?.total||0)*0.10)})<br>${esc(b.customerName)} · ${esc(b.customerPhone)}<br>${esc(b.pickup)} → ${esc(b.drop)}<br>Driver: ${esc(b.driver?.name||'—')}</div>`).join(''):'Abhi koi booking nahi hai';
+document.getElementById('bookingList').innerHTML=bk.bookings.length?bk.bookings.slice(0,30).map(b=>`<div class="drv" style="display:block"><span class="badge ${b.status==='pending'?'':'badgeSt'}">${esc(b.status)}</span> <b style="font-size:19px">₹${b.fare?.total||''}</b> <span class="small">tumhara 10% ₹${Math.round((b.fare?.total||0)*0.10)} · ${esc(b.id)}</span><div style="margin-top:6px">👤 ${esc(b.customerName)} · 📞 ${esc(b.customerPhone)}</div><div class="route"><div class="rrow"><span class="dot g"></span><div>${esc(b.pickup)}</div></div><div class="rrow"><span class="dot o"></span><div>${esc(b.drop)}</div></div></div><div class="small">Driver: ${esc(b.driver?.name||'—')}</div></div>`).join(''):'Abhi koi booking nahi hai';
 }catch(e){console.error(e);}}
 async function addDriver(){const msg=document.getElementById('addMsg');try{
 const d=await api('/api/drivers',{method:'POST',body:JSON.stringify({name:document.getElementById('nName').value,mobile:document.getElementById('nMobile').value,carNumber:document.getElementById('nCar').value,vehicleModel:document.getElementById('nVehicle').value,photo:document.getElementById('nPhoto').value})});
 msg.textContent='✓ '+d.driver.name+' jud gaya. Wo apne number + PIN se driver app mein login karega.';
 ['nName','nMobile','nCar','nVehicle','nPhoto'].forEach(id=>document.getElementById(id).value='');loadAll();
 }catch(e){msg.textContent='⚠️ '+e.message;}}
-</script><div style="text-align:center;opacity:.6;font-size:12px;margin:24px 0 70px">Riddhi Shiddhi Admin</div><!-- build v2026-12-31.15 admin rishi --></body></html>
+function goSec(id,btn){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.bnav button').forEach(x=>x.classList.remove('act'));if(btn)btn.classList.add('act');}
+</script>
+<!-- build v2026-12-31.16 premium admin --></body></html>
