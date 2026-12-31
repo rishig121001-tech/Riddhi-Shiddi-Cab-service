@@ -15,7 +15,7 @@
       metricRated: 'Cab Service',
       metricPickup: 'Avg Pickup ETA',
       metricHidden: 'Hidden Charges',
-      step1Title: 'Choose Trip & Route',
+      step1Title: 'Book Your Cab',
       onTimeBadge: '⚡ On Time Guarantee',
       modeLocal: 'Local City',
       modeAirport: 'Airport',
@@ -24,10 +24,10 @@
       labelPickup: 'PICKUP LOCATION',
       labelDrop: 'DROP DESTINATION',
       popularRoutes: 'Popular:',
-      step2Title: 'Select Your Cab',
-      step3Title: 'Passenger & Payment',
-      schedNow: 'Pick Up Now',
-      schedLater: 'Schedule Later',
+      step2Title: 'Select Vehicle',
+      step3Title: 'Passenger Details',
+      schedNow: 'Now',
+      schedLater: 'Date / Time',
       labelName: 'Passenger Full Name *',
       labelPhone: 'Mobile Number (WhatsApp / Call) *',
       labelPassengers: 'Passengers',
@@ -35,7 +35,7 @@
       applyBtn: 'Apply',
       labelNotes: 'Driver Instructions / Flight No. (Optional)',
       estTotal: 'Estimated Total',
-      confirmCta: 'Confirm Cab Booking',
+      confirmCta: 'Book Now',
       liveMapTitle: 'Live Fleet & Route Map',
       needInstantCab: 'Need Instant Dispatch by Phone?',
       dispatchSub: 'Direct Riddhi Shiddhi 24×7 Control Room',
@@ -64,7 +64,7 @@
       metricRated: 'Cab Service',
       metricPickup: 'Avg Pickup Samay',
       metricHidden: 'Chhupe Charges',
-      step1Title: 'Safar aur Route Chunein',
+      step1Title: 'Cab Book Karein',
       onTimeBadge: '⚡ Samay Par Guarantee',
       modeLocal: 'Local City',
       modeAirport: 'Airport Cab',
@@ -84,7 +84,7 @@
       applyBtn: 'Lagayein',
       labelNotes: 'Driver ke liye note / Flight No. (Optional)',
       estTotal: 'Kul Kiraya',
-      confirmCta: 'Cab Booking Confirm Karein',
+      confirmCta: 'Book Now',
       liveMapTitle: 'Live Cab aur Route Map',
       needInstantCab: 'Call Par Turant Cab Chahiye?',
       dispatchSub: 'Seedha Riddhi Shiddhi 24×7 Control Room',
@@ -114,7 +114,7 @@
     tripType: 'local',
     tripSubType: 'oneway',
     rentalPackage: '8hr_80km',
-    scheduleType: 'now',
+    scheduleType: 'scheduled',
     paymentMethod: 'cash',
     passengers: 2,
     promoCode: '',
@@ -1516,13 +1516,7 @@
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      if (state.tripType === 'outstation') {
-        if (!/jaipur|agra|chandigarh|haridwar|rishikesh/i.test($('dropInput').value)) {
-          $('dropInput').value = 'Jaipur (Pink City / MI Road)';
-        }
-      } else if (state.tripType === 'local' && /jaipur|agra|chandigarh|haridwar|rishikesh/i.test($('dropInput').value)) {
-        $('dropInput').value = 'IGI Airport Terminal 3';
-      }
+      // Trip type badalne par pickup/drop nahi badlega (customer ki jagah wahi rahegi)
       renderContextualBar();
       triggerEstimate();
     });
